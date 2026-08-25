@@ -14,19 +14,12 @@
     <string name="insert_tag_app_version">SmsF Version</string>
     <string name="insert_tag_call_type">Call Type</string>
     <string name="insert_tag_uid">UID</string>
-    <string name="insert_tag_ipv4">Public IPv4</string>
-    <string name="insert_tag_ipv6">Public IPv6</string>
-    <string name="insert_tag_net_type">Network Status</string>
     <string name="insert_tag_contact_name">Contact Name</string>
     <string name="insert_tag_phone_area">Phone Area</string>
     <string name="insert_tag_rule_title">Rule Title</string>
 
     <string name="status_param_option_enabled">Enabled</string>
     <string name="status_param_option_disabled">Disabled</string>
-    <string name="enable">Enabled</string>
-    <string name="disable">Disabled</string>
-    <string name="clone_type_option_network">Network</string>
-    <string name="clone_type_option_offline">Offline</string>
     <string name="app_type_option_user">User App</string>
     <string name="app_type_option_system">System App</string>
 
@@ -35,24 +28,16 @@
 
     <string name="menu_home">Home / Status</string>
     <string name="menu_logs">Forwarding Logs</string>
-    <string name="menu_senders">Bark Settings</string>
     <string name="menu_bark">Bark</string>
     <string name="menu_rules">Apps / Rules</string>
-    <string name="menu_settings">Runtime Settings</string>
     <string name="menu_runtime_settings">Runtime Settings</string>
     <string name="tab_home">Home</string>
     <string name="tab_rules">Rules</string>
     <string name="tab_bark">Bark</string>
     <string name="tab_logs">Logs</string>
 
-    <string name="menu_settings_step">Settings·Step-1</string>
-    <string name="menu_senders_step">Senders·Step-2</string>
-    <string name="menu_rules_step">Rules·Step-3</string>
-    <string name="menu_logs_step">Logs·Step-4</string>
 
     <string name="menu_apps">App List</string>
-    <string name="menu_logcat">Logcat</string>
-    <string name="menu_help">Help</string>
     <string name="menu_about">About NotifyBridge</string>
 
     <string name="notifybridge_flow">Android notifications → Bark → iPhone</string>
@@ -109,25 +94,13 @@
     <string name="runtime_open_bark">Open Bark settings</string>
 
     <string name="about_app_version">AppVer: %s</string>
-    <string name="about_app_version_tips" formatted="false">Version Name: %s\nVersion Code: %s\nBuild Time: %s\nGit Commit ID: %s</string>
-    <string name="about_cache_size">Cache Size: %s</string>
-    <string name="about_item_wechat_miniprogram" formatted="false">WeChat MiniProgram</string>
-    <string name="about_cache_purged">Cache cleared</string>
     <string name="about_copyright">© %1$s PPPSCN All rights reserved.</string>
     <string name="about_attribution">NotifyBridge is a focused refactor based on the open-source SmsForwarder project. Thanks to PPPSCN and all upstream contributors.</string>
     <string name="about_license_notice">The upstream project is licensed under the BSD 2-Clause License. Its LICENSE, copyright, and attribution are retained.</string>
     <string name="about_original_github">Upstream GitHub</string>
     <string name="about_original_gitee">Upstream Gitee</string>
-    <string name="about_item_open_source">OpenSource Repo</string>
-    <string name="about_item_github">GitHub</string>
-    <string name="about_item_gitee">Gitee</string>
-    <string name="about_item_donation_link">Reward List</string>
     <string name="url_project_github">https://github.com/pppscn/SmsForwarder</string>
     <string name="url_project_gitee">https://gitee.com/pp/SmsForwarder</string>
-    <string name="url_help">https://gitee.com/pp/SmsForwarder/wikis/pages</string>
-    <string name="url_donation_link">https://gitee.com/pp/SmsForwarder.wiki/raw/master/%E6%89%93%E8%B5%8F%E5%90%8D%E5%8D%95.md</string>
-    <string name="url_wechat_miniprogram">https://gitee.com/pp/SmsForwarder/raw/main/pic/wechat_miniprogram.jpg</string>
-    <string name="url_tips">https://gitee.com/pp/SmsForwarder.wiki/raw/master/tips_en.json</string>
 
     <string name="lab_yes">Yes</string>
     <string name="lab_no">No</string>
@@ -149,10 +122,6 @@
     <string name="title_user_protocol">User Agreement</string>
     <string name="title_privacy_protocol">Privacy Policy</string>
 
-    <string name="label_previous">Previous</string>
-    <string name="label_next">Next</string>
-    <string name="tip_ignore_message">Don\'t prompt for this kind of information in the future</string>
-    <string name="tip_title">Do you know?</string>
     <string name="refresh_web">Refresh Web</string>
     <string name="copy_link">Copy Link</string>
     <string name="share_web">Web Sharing</string>
@@ -160,33 +129,21 @@
     <string name="provided_by_agentweb">Technology provided by AgentWeb</string>
     <string name="logo">Logo</string>
 
-    <string name="action_save">Save config</string>
     <string name="action_back">Back to edit</string>
-    <string name="action_quit">Give up</string>
     <string name="action_test">Test rules</string>
-    <string name="tips_input_config_content">Please enter config content</string>
     <string name="tipSaveSuccess">Successfully saved</string>
-    <string name="tipRestoreSuccess">Successfully restored</string>
-    <string name="noName">unnamed</string>
-    <string name="copySuccess">Successfully copied</string>
-    <string name="tipWaitService">Starting service</string>
 
     <string name="app_name">NotifyBridge</string>
     <string name="notification_content">Android notifications → Bark → iPhone</string>
     <!--Common-->
-    <string name="cancel">Cancel</string>
     <string name="discard">Discard</string>
     <string name="del">Delete</string>
     <string name="save">Save</string>
     <string name="reset">Reset</string>
     <string name="search">Search</string>
-    <string name="submit">Submit</string>
-    <string name="send">Send</string>
     <string name="test">Test</string>
-    <string name="confirm">Confirm</string>
     <string name="all">All</string>
     <string name="select">Select</string>
-    <string name="clear_history">Clear History</string>
     <string name="app_rule">App rule</string>
     <string name="call_rule">Call rule</string>
     <string name="sms_rule">Sms rule</string>
@@ -197,7 +154,6 @@
     <string name="edit_sender">Edit sender</string>
     <string name="clone_sender">Clone sender</string>
     <!--AboutActivity-->
-    <string name="auto_startup">Auto Startup</string>
     <!--MainActivity-->
     <string name="delete_log_toast">The log entry is deleted.</string>
     <string name="delete_type_log_tips">Are you sure you want to delete all log records for this category?</string>
@@ -212,9 +168,7 @@
     <string name="delete_rule_tips">Are you sure to delete this rule?</string>
     <string name="delete_rule_toast">The rule has deleted.</string>
     <string name="new_sender_first">Please add a new sender and then choose it.</string>
-    <string name="new_rule_first">Please add a new rule and then choose it.</string>
     <string name="add_sender_first">Please add a sender first.</string>
-    <string name="add_rule_first">Please add a rule first.</string>
     <string name="rule_title">Rule Alias</string>
     <string name="rule_title_tips">Optional, e.g. Delivery verification codes</string>
     <string name="select_sender">Select Sender</string>
@@ -261,154 +215,36 @@
     <string name="delete_sender_title">Delete confirmation</string>
     <string name="delete_sender_tips">Are you sure to delete this sender?</string>
     <string name="delete_sender_toast">The sender is deleted.</string>
-    <string name="test_phone_num">19999999999</string>
     <string name="invalid_name">Channel name cannot be empty</string>
-    <string name="invalid_token">invalid token</string>
     <string name="invalid_bark_icon">The bark-icon is not a valid URL</string>
     <string name="invalid_bark_url">The bark-url is not a valid URL</string>
     <string name="invalid_bark_server">bark-server is empty or not a valid URL</string>
-    <string name="invalid_apiToken_or_chatId">Neither the robot\'s ApiToken nor the notified person\'s ChatId can be empty</string>
-    <string name="invalid_host_or_port">The proxy is enabled, the host name and port number cannot be empty</string>
-    <string name="invalid_username_or_password">Authentication is enabled, user and password cannot be empty at the same time</string>
-    <string name="invalid_sendkey">SendKey cannot be empty</string>
-    <string name="invalid_channel">Up to two channels, multiple channel values separated by a vertical bar |</string>
-    <string name="invalid_openid">Multiple openids are separated by ,</string>
-    <string name="invalid_webserver">WebServer is empty or invalid</string>
-    <string name="invalid_at_mobiles">toUser/toParty/toTag cannot be empty or select @all</string>
     <string name="invalid_multi_match">Malformed multiple match rule line %d</string>
     <string name="invalid_regex_replace">Incorrect format on line %d of regex replacement</string>
-    <string name="invalid_message_card">The Message Card Json is invalid.</string>
-    <string name="enable_ssl">Enable SSL</string>
-    <string name="enable_starttls">Enable StartTLS</string>
-    <string name="invalid_sender_keystore">Invalid Sender Signing Private Key</string>
-    <string name="keystore_base64">Specified Cert.</string>
-    <string name="keystore_base64_tips">Opt., Copy keystore to the Download dir</string>
-    <string name="keystore_password">Cert. Pwd.</string>
-    <string name="keystore_password_tips">Import password for `Private key`</string>
-    <string name="Customize_API">Customize API</string>
-    <string name="Corp_ID">Corp ID</string>
-    <string name="Agent_ID">Agent ID</string>
-    <string name="App_Secret">Secret</string>
-    <string name="is_at_all">Is At All</string>
-    <string name="specified_member">Specified Member</string>
-    <string name="touser">To User</string>
-    <string name="toparty">To Party</string>
-    <string name="totag">To Tag</string>
-    <string name="touser_tips">Tip: List of member IDs that receive messages (multiple recipients are separated by \'|\', up to 1000)</string>
-    <string name="toparty_tips">Tip: List of party IDs that receive messages (multiple recipients are separated by \'|\', up to 1000)</string>
-    <string name="totag_tips">Tip: List of tag IDs that receive messages (multiple recipients are separated by \'|\', up to 1000)</string>
-    <string name="customize_api_tips">Tip: Bypass IP whitelist restrictions using reverse proxy (proxy_pass).</string>
-    <string name="specified_member_tips2">Tip: The userid of the user who receives the message, up to 20 at a time (separated by \'|\')</string>
-    <string name="Method" formatted="false">Method</string>
-    <string name="parse_mode">Parse Mode</string>
-    <string name="parse_mode_text">Text</string>
-    <string name="parse_mode_html">Html</string>
-    <string name="parse_mode_markdown">MarkdownV2</string>
 
-    <string name="same_source">Same source</string>
-    <string name="OnlyNoNetwork">Enable only when no network</string>
     <!--SettingActivity-->
-    <string name="notify_content_label">Notification</string>
-    <string name="device_name">Device Name</string>
-    <string name="sim_sub_id">SIM SubId</string>
-    <string name="sim1_remark" tools:ignore="Typos">SIM1 SubId/Label</string>
-    <string name="sim2_remark" tools:ignore="Typos">SIM2 SubId/Label</string>
-    <string name="carrier_mobile" tools:ignore="Typos">Label of SIM,\neg. AT&amp;T_88888888</string>
-    <string name="tip_number_only_error_message">Number must be greater than 0!</string>
-    <string name="regexp_number_only" tools:ignore="TypographyDashes,Typos">^[1-9]?\\d+$</string>
-    <string name="retry_interval">Retry Interval</string>
-    <string name="retry_interval_tips">Disabled when times = 0,\nthe interval is incremented</string>
-    <string name="filtering_duplicate_messages">Filter Duplicate Messages</string>
-    <string name="filtering_duplicate_messages_tips">0=disabled, judge duplicate: type+source+content</string>
-    <string name="close_to_earpiece_turn_off_screen">Close to the earpiece and turn off the screen</string>
-    <string name="forward_app_notify">Forward App Notify</string>
-    <string name="forward_app_notify_tips">Main switch, requires permission to read notification.</string>
-    <string name="cancel_app_notify">Auto close Ntf.</string>
     <string name="enable_custom_templates">Global Custom Template</string>
     <string name="enable_custom_templates_tips">Priority: custom template for forwarding rules > Global custom template > System default</string>
     <string name="enable_regex_replace">Enable Regular Replacement Content</string>
     <string name="enable_regex_replace_tips">Format: RegularExpression===ReplacementResult,One rule per line.\ne.g. (\\d{3})\\d+(\\d{4})===$1****$2</string>
-    <string name="enable_exclude_from_recents">Hide from recent Apps</string>
-    <string name="enable_exclude_from_recents_tips">Please lock it first and then enable to hide</string>
-    <string name="custom_template">Custom templates</string>
     <string name="custom_template_tips">Tip: Insert labels as needed; Leave blank to apply default template</string>
-    <string name="insert_sender">Phone</string>
     <string name="unknown_number">Unknown Number</string>
     <string name="unknown_area">Unknown Area</string>
     <string name="unsupport">Your phone does not support this setting</string>
-    <string name="isIgnored">Set successfully!</string>
-    <string name="isIgnored2">Can not directly operate the system power saving optimization Settings</string>
     <!--Other-->
     <string name="sim1" tools:ignore="Typos">SIM1</string>
     <string name="sim2" tools:ignore="Typos">SIM2</string>
     <string name="mu_rule_sms_tips">Example of multiple matching rules: (see wiki for syntax)\n\nAND IS PHONE_NUM EQUALS 10086\n[space]OR IS PHONE_NUM EQUALS 10011\nAND IS MSG_CONTENT CONTAIN arrears\n\nThe above rule means: receive a text message, and (the mobile phone number is 10086 or the mobile phone number is 10010), and the content of the text message includes arrears When forwarding the text message\n\nNote: The space at the beginning of each line represents the level, too complex multiple rules may lead to a large memory usage!</string>
     <string name="mu_rule_call_tips">Example of multiple matching rules: (see wiki for syntax)\n\nAND IS PHONE_NUM EQUALS 10086\n[space]OR IS PHONE_NUM EQUALS 10011\nAND IS CALL_TYPE IS 3\n\nThe above rule means: receive a call, and (the mobile phone number is 10086 or 10010), and the call type is Missed When forwarding the call\n\nNote: The space at the beginning of each line represents the level, too complex multiple rules may lead to a large memory usage!\n\nCall types: 1.Incoming Ended 2.Outgoing Ended 3.Missed 4.Incoming Received 5.Incoming Answered 6.Outgoing Started</string>
     <string name="mu_rule_app_tips">Example of multiple matching rules: (see wiki for syntax)\n\nAND IS PACKAGE_NAME EQUALS com.tencent.mm\n[space]OR IS PACKAGE_NAME EQUALS com.tencent.mobileqq\nAND IS INFORM_CONTENT CONTAIN arrears\n\nThe above rules mean: Receive an APP notification, and (the APP package name is com.tencent.mm or the APP package name is com.tencent.mobileqq), and the content of the notification includes forwarding the notification when the payment is in arrears\n\nNote: The space at the beginning of each line represents the level, too complex multiple rules may lead to a large memory usage!</string>
-    <string name="post">POST</string>
-    <string name="get">GET</string>
-    <string name="put">PUT</string>
-    <string name="patch">PATCH</string>
-    <string name="udp">UDP</string>
-    <string name="tcp">TCP</string>
-    <string name="ssl">SSL</string>
     <!--CloneActivity-->
-    <string name="push">Push</string>
-    <string name="pull">Pull</string>
-    <string name="stop">Stop</string>
-    <string name="export">Export</string>
-    <string name="imports">Import</string>
-    <string name="server_ip">Server IP: </string>
-    <string name="server_port">Port: </string>
-    <string name="invalid_ip">Please enter a valid IP or domain</string>
-    <string name="invalid_port">Please enter a valid port</string>
-    <string name="no_network">Not connected to a network.</string>
     <string name="appicon">App Icon</string>
-    <string name="user_app">User App</string>
-    <string name="system_app">System App</string>
     <string name="tips_get_installed_apps">Please grant GET_INSTALLED_APPS permission</string>
     <string name="tips_notification">Allow NotifyBridge to post notifications so its background service can run reliably.</string>
     <string name="tips_notification_listener">Grant NotifyBridge notification access before app notifications can be read and forwarded.</string>
-    <string name="html">html</string>
-    <string name="wechat">wechat</string>
-    <string name="account">✱Account</string>
-    <string name="servers">✱Servers</string>
-    <string name="encryption_protocol">E2EE</string>
-    <string name="plain">Plain</string>
-    <string name="proxy_settings">Proxy Settings</string>
-    <string name="proxy_none">None</string>
-    <string name="proxy_http">HTTP</string>
-    <string name="proxy_socks">SOCKS</string>
-    <string name="hostname">Hostname</string>
-    <string name="port">Port</string>
-    <string name="proxy_authenticator">Proxy Authenticator</string>
-    <string name="username">Username</string>
-    <string name="password">Password</string>
-    <string name="in_charset">In Charset</string>
-    <string name="out_charset">Out Charset</string>
-    <string name="in_message_topic">In Message Topic</string>
-    <string name="in_message_topic_hint">Receive messages on the corresponding topic</string>
-    <string name="out_message_topic">Out Message Topic</string>
-    <string name="out_message_topic_hint">Send a message on the corresponding topic</string>
-    <string name="uri_type">Uri Type</string>
-    <string name="path">Path</string>
-    <string name="qos">QoS</string>
-    <string name="qos_0">At most once (0)</string>
-    <string name="qos_1">At least once (1)</string>
-    <string name="qos_2">Exactly once (2)</string>
-    <string name="retained">Retained Message</string>
-    <string name="path_hint">Used to set the uri when communicating using ws</string>
-    <string name="client_id">Client Id</string>
-    <string name="client_id_hint">Random value if empty</string>
     <string name="title_template">Title Template</string>
     <string name="auto_copy">Auto Copy</string>
-    <string name="priority">Priority（1 – 9）</string>
     <string name="bark">Bark</string>
-    <string name="_1">1</string>
-    <string name="forwarding_function">Forwarding Function</string>
-    <string name="forwarding_function_tips">Main switch: Enable the function as required</string>
-    <string name="extra_function">Extra Function</string>
-    <string name="extra_function_tips">Enable the extra function as required</string>
-    <string name="ring_duration">Ring duration: </string>
     <string name="type">Type: </string>
     <string name="mandatory_type">Call Type: </string>
     <string name="incoming_call_received">In Received</string>
@@ -418,24 +254,9 @@
     <string name="outgoing_call_ended">Out Ended</string>
     <string name="missed_call">Missed</string>
     <string name="unknown_call">Unknown</string>
-    <string name="optional_action">Opt.: </string>
-    <string name="optional_type">Opt.: </string>
-    <string name="keep_alive">Keep Alive</string>
-    <string name="keep_alive_tips">It is recommended to open the first three switch, do not disable the notification bar, to avoid APP being killed</string>
-    <string name="custom_settings">Custom Settings</string>
-    <string name="custom_settings_tips">Please fill in the remarks manually or click the refresh button to get it automatically</string>
-    <string name="times">times</string>
-    <string name="interval">Interval</string>
-    <string name="interval_label">Increasing Interval</string>
-    <string name="timeout_label">Single Timeout</string>
-    <string name="seconds">secs</string>
     <string name="seconds_n">%d sec</string>
-    <string name="retry_label">Max Retries</string>
     <string name="test_sender_sms">[%s] Congratulations, the sender test is successful, please continue to add forwarding rules!</string>
     <string name="test_sender_name">Test Channel</string>
-    <string name="test_sim_info" tools:ignore="Typos">SIM1_TestOperator_18888888888</string>
-    <string name="keep_reminding">Keep Reminding</string>
-    <string name="keep_reminding_tips">After exceeding the preset value, each change in battery level continues to trigger.</string>
     <string name="resend">Resend</string>
     <string name="rematch">Rematch</string>
     <string name="from">From: </string>
@@ -445,7 +266,6 @@
     <string name="rule">Rule: </string>
     <string name="time">Time: </string>
     <string name="result">Result:</string>
-    <string name="original_result">Ori. Result:</string>
     <string name="forward_status">Result:</string>
     <string name="success">Success</string>
     <string name="failed">Failed</string>
@@ -471,28 +291,9 @@
     <string name="rule_notcontain">NOT_CONTAIN</string>
     <string name="rule_regex">REGEX</string>
     <string name="package_name_copied">Package name copied:</string>
-    <string name="tips_compatible_solution">Compatible solution</string>
     <string name="contact">Contact:</string>
-    <string name="via_number">Via Number:</string>
-    <string name="toast_granted_all">Getting all required permissions succeeded!</string>
-    <string name="toast_granted_part">Some permissions are successfully obtained, but some permissions are not granted normally, and some functions of the APP may be limited!</string>
-    <string name="toast_denied_never">Permanently denied authorization, go to system settings to manually grant permissions?</string>
-    <string name="toast_denied">Failed to obtain necessary permissions, APP function may be limited!</string>
-    <string name="play_silence_music">Play Silent Music</string>
-    <string name="one_pixel_activity">One Pixel Activity</string>
-    <string name="optional">Opt.</string>
 
 
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-    <string name="refresh">Refresh</string>
-    <string name="tip_can_not_get_sim_infos">Please confirm that the app permission [Get mobile phone information] is [Always allow]</string>
-    <string name="tip_can_not_get_sim_info">The SIM card information in the card slot %d has not been obtained</string>
-    <string name="auto_check">Auto check</string>
-    <string name="check_update">Check</string>
-    <string name="join_preview_program">Join Preview Program</string>
-    <string name="join_preview_program_tips">Check out weekly builds of SmsF for early access to new features and bug fixes</string>
-    <string name="clear_cache">Clear</string>
 
     <string name="sender_name_status">Channel Name/Status</string>
 
@@ -511,7 +312,7 @@
     <string name="bark_badge">Message Badge</string>
     <string name="bark_badge_tips">Opt., e.g. 888</string>
     <string name="bark_url">Message Link</string>
-    <string name="bark_url_tips">Opt., e.g. https://github.com/pppscn/SmsForwarder</string>
+    <string name="bark_url_tips">Optional, e.g. https://example.com</string>
     <string name="bark_level">Notification Level</string>
     <string name="bark_level_critical">Critical alert: Rings even in silent mode</string>
     <string name="bark_level_active">Immediately display notifications</string>
@@ -532,24 +333,13 @@
     <string name="bark_encryption_key_error4">AES iv must be 16 characters or empty</string>
     <string name="bark_encryption_key_error5">GCM iv must be 12 characters or empty</string>
 
-    <string name="mail_pwd_hint">Fill in the login password or authorization code</string>
 
 
 
-    <string name="socket">Socket</string>
 
-    <string name="headers">Headers</string>
-    <string name="header_key">Key</string>
-    <string name="header_value">Value</string>
-    <string name="header_del">Del header</string>
     <string name="select_sender_type">Please select sender type</string>
-    <string name="choose_rule">Drop-down selection, keyword fuzzy match</string>
     <string name="choose_sender">Drop-down selection, keyword fuzzy match</string>
     <string name="choose_app">Installed Apps</string>
-    <string name="extra_app">Extra Apps</string>
-    <string name="extra_app_hint">One package name per line\nEnable async loading of the App list for selection.</string>
-    <string name="app_notify_blacklist">App Notification Keyword Blacklist</string>
-    <string name="app_notify_blacklist_hint">One keyword per line, regex supported\nSkip forwarding if the title or content matches any keyword.</string>
     <string name="choose_app_hint">Drop-down selection to get package name, keyword fuzzy matching APP name</string>
     <string name="regex_multi_match" tools:ignore="TypographyDashes">^\\s*(AND|OR|and|or)\\s(IS|NOTIS)\\s(PHONE_NUM|PACKAGE_NAME|MSG_CONTENT|INFORM_CONTENT|INFORM_TITLE|CARD_SLOT|CALL_TYPE|UID)\\s(EQUALS|CONTAIN|NOT_CONTAIN|START_WITH|END_WITH|REGEX)\\s(.*)$</string>
     <string name="privacy_content_1">Welcome to</string>
@@ -561,17 +351,10 @@
     <string name="privacy_content_7">Allow NotifyBridge to post notifications so its background service can run reliably.</string>
     <string name="request_succeeded">Request succeeded</string>
     <string name="request_failed">Request failed: </string>
-    <string name="request_failed_tips">Request failed: %s</string>
-    <string name="page_not_found">Page not found!</string>
     <string name="data_error">Data error!</string>
     <string name="cannot_open_with_browser">Can\'t open with browser</string>
     <string name="share_to">Share to</string>
     <string name="third_party_app_not_installed">The third-party app you opened is not installed!</string>
-    <string name="description">Description</string>
-    <string name="no_new_version">You have the latest version installed!</string>
-    <string name="download_failed_switch_download_url">The app download failed, do you consider switching to %s download?</string>
-    <string name="download_slow_switch_download_url">The app download failed, do you consider switching to %s download?</string>
-    <string name="update_cancelled">Update cancelled!</string>
     <string name="CONJUNCTION_AND">AND</string>
     <string name="CONJUNCTION_OR">OR</string>
     <string name="FILED_PHONE_NUM">PHONE_NUM</string>
@@ -590,205 +373,40 @@
     <string name="CHECK_START_WITH">START_WITH</string>
     <string name="CHECK_END_WITH">END_WITH</string>
     <string name="CHECK_REGEX">REGEX</string>
-    <string name="auto_start_unknown">Unknown brand: You need to check the settings yourself</string>
-    <string name="auto_start_huawei"><![CDATA[Huawei: Application startup management -> turn off the application switch -> turn on allow self-starting]]></string>
-    <string name="auto_start_honor"><![CDATA[Honor: Application startup management -> turn off the application switch -> turn on allow self-starting]]></string>
-    <string name="auto_start_xiaomi"><![CDATA[XiaoMi: Authorization Management -> Self-Start Management -> Allow Apps to Self-Start]]></string>
-    <string name="auto_start_oppo"><![CDATA[OPPO: Permissions Privacy -> Self-Start Management -> Allow Apps to Self-Start]]></string>
-    <string name="auto_start_vivo"><![CDATA[VIVO: Permission Management -> Self-Start -> Allow Apps to Self-Start]]></string>
-    <string name="auto_start_meizu"><![CDATA[MeiZu: Permission Management -> Background Management -> Click Apply -> Allow Background Running]]></string>
-    <string name="auto_start_letv"><![CDATA[LeTv: Self-starting management -> Allow applications to self-start]]></string>
-    <string name="auto_start_smartisan"><![CDATA[Smartisan: Permission management -> Self-starting permission management -> Click Apply -> Allow to be activated by the system]]></string>
-    <string name="need_to_restart">The APP needs to be restarted for this configuration item to take effect</string>
 
-    <string name="rsa_key_tips">Key pair generated and copied to clipboard</string>
-    <string name="rsa_key_tips2">Copied to clipboard</string>
-    <string name="sign_key_tips">Key generated and copied to clipboard</string>
-    <string name="copy" tools:ignore="PrivateResource">Copy</string>
-    <string name="random">Random</string>
-    <string name="enable_function">Enable Function</string>
-    <string name="disable_function">Disable Function</string>
 
-    <string name="sim_slot">Sim Slot</string>
-    <string name="msg_content_hint">Required, one entry within 70 characters, more than 70 characters, one entry for every additional 64 characters</string>
-    <string name="msg_content_regex">^.{1,390}$</string>
 
     <string name="battery_unlimited">unlimited</string>
-    <string name="battery_level">Level: %s</string>
-    <string name="battery_scale">Scale: %s</string>
-    <string name="battery_voltage">Voltage: %s</string>
-    <string name="battery_temperature">Temperature: %s</string>
-    <string name="battery_status">Status: %s</string>
-    <string name="battery_health">Health: %s</string>
-    <string name="battery_plugged">Plugged: %s</string>
-    <string name="condition_match_type_title">Match type</string>
-    <string name="condition_match_all">Match all</string>
-    <string name="condition_match_any">Match any</string>
 
-    <string name="successfully_deleted">Successfully deleted</string>
     <string name="sender_disabled_tips">[Note] The sender has been disabled, and its associated rules will not be sent even if they match!</string>
     <string name="sender_contains_tips">[Note] The sender is already in the list, no need to add it again!</string>
-    <string name="rule_contains_tips">[Note] The rule is already in the list, no need to add it again!</string>
-    <string name="clear">Clear</string>
-    <string name="storage_permission_tips">Unauthorized storage permission, this function cannot be used!</string>
-    <string name="write_settings_permission_tips">Unauthorized write settings permission, this function cannot be used!</string>
     <string name="contact_info" formatted="false">Name：%s\nPhone：%s</string>
     <string name="card_slot_does_not_match">Card slot does not match the rule</string>
     <string name="unmatched_rule">Unmatched rule</string>
-    <string name="matched_rule">Matched rule</string>
-    <string name="copied_to_clipboard">Copied to clipboard:\n%s</string>
-    <string name="search_keyword">Search Keyword: %s</string>
-    <string name="export_succeeded">Export configuration succeeded!</string>
-    <string name="export_failed">Export failed, please check write permission!</string>
-    <string name="export_failed_tips">Export failed: %s</string>
-    <string name="import_failed">Import failed: Please check for external storage access!</string>
-    <string name="import_failed_file_not_exist">Import failed: local backup file does not exist</string>
-    <string name="import_succeeded">Import configuration successful!</string>
-    <string name="import_failed_tips">Import failed: %s</string>
-    <string name="restore_failed">Restore failed</string>
-    <string name="below_level_min">[Battery Warning] The battery has been lower than the lower limit of the battery warning, please charge it in time!%s</string>
-    <string name="over_level_max">[Battery Warning] The battery warning limit has been exceeded, please unplug the charger!%s</string>
-    <string name="reach_level_min">[Battery Warning] The lower limit of the battery warning has been reached, please charge it in time!%s</string>
-    <string name="reach_level_max">[Battery Warning] The upper limit of battery warning has been reached, please unplug the charger!%s</string>
     <string name="no_indentation_allowed_on_the_first_line">No indentation allowed on the first line</string>
-    <string name="sign_required">The server enables the signing key, and the sign node required</string>
-    <string name="timestamp_required">The server enables the signing key, and the timestamp node required</string>
-    <string name="sign_verify_failed">Sign verify failed</string>
-    <string name="version_code_required">version_code required</string>
-    <string name="timestamp_verify_failed" formatted="false">The timestamp verification failed, and the difference with the server time (%s) cannot exceed %s sec. (diffTime=%s)</string>
 
-    <string name="main_title">Main title</string>
-    <string name="subtitle">Subtitle</string>
     <string name="logs_keyword_hint">Input keywords to fuzzy match</string>
-    <string name="debug_mode">Enable debug mode</string>
-    <string name="debug_mode_tips">Save Log.* to file for troubleshooting; export to download directory.</string>
-    <string name="optional_components">Opt.:</string>
-    <string name="enable_cactus">Enable Cactus Keep Alive</string>
-    <string name="enable_cactus_tips">Dual foreground service/JobScheduler/WorkManager/1px/silent music</string>
-    <string name="music_interval">Wakeup Interval</string>
-    <string name="load_app_list">Get installed app info async at startup</string>
-    <string name="load_app_list_tips">Used to speed up entering the application list/editing forwarding rules drop-down selection/replacement {{APP_NAME}}</string>
-    <string name="load_app_list_toast">A type must be selected when enabling asynchronous loading of the list of installed apps</string>
     <string name="select_time_period">Select Time Period</string>
     <string name="silent_time_period">Disable FW. Period</string>
     <string name="silent_time_period_tips">If the end time is less than the start time, it will span days; if it is equal, it will be disabled</string>
-    <string name="silent_time_period_logs">Save Logs</string>
-    <string name="appkey">AppKey</string>
-    <string name="appsecret">AppSecret</string>
-    <string name="sampleText">Text</string>
-    <string name="sampleMarkdown">Markdown</string>
-    <string name="mac_hint">Required, eg. AA:BB:CC:DD:EE:FF</string>
-    <string name="mac_error">Mac format is incorrect, eg. AA:BB:CC:DD:EE:FF</string>
-    <string name="mac_regex" tools:ignore="TypographyDashes">^((([a-fA-F0-9]{2}:){5})|(([a-fA-F0-9]{2}-){5}))[a-fA-F0-9]{2}$</string>
-    <string name="select_file">Select File</string>
-    <string name="download_first">Download and unzip to:\n%s</string>
-    <string name="download_music_first">Download music file to:\n%s</string>
-    <string name="download_certificate_first">Download certificate file to:\n%s</string>
-    <string name="root_directory">Root Directory:\n%s</string>
-    <string name="app_id">App ID</string>
-    <string name="app_secret">App Secret</string>
-    <string name="user_id">User ID</string>
 
     <string name="sender_disabled">Sender is disabled</string>
-    <string name="unknown_sender">Unknown sender</string>
-    <string name="network_type">Network Type</string>
     <string name="loading_app_list">Loading the list of apps, please wait…</string>
 
-    <string name="carrier_name">Carrier Name</string>
-    <string name="sim_slot_index">Sim Slot Index</string>
-    <string name="data_sim_index">Data Sim Slot</string>
-    <string name="number">Number</string>
-    <string name="country_iso">Country</string>
-    <string name="subscription_id">Subscription ID</string>
 
-    <string name="net_mobile">Mobile</string>
-    <string name="net_wifi">WiFi</string>
-    <string name="net_ethernet">Ethernet</string>
-    <string name="net_unknown">Unknown</string>
-    <string name="network_state">Network State: %s</string>
-    <string name="wifi_ssid">WiFi SSID</string>
-    <string name="wifi_ssid_hint">If left blank, it won\'t check the connected WiFi SSID.</string>
-    <string name="ipv4">IPv4</string>
-    <string name="ipv6">IPv6</string>
 
-    <string name="accuracy">Accuracy</string>
-    <string name="accuracy_fine">Fine</string>
-    <string name="accuracy_coarse">Coarse</string>
-    <string name="no_requirement">No Req.</string>
-    <string name="power_requirement">Power Needs</string>
-    <string name="power_requirement_low">Low</string>
-    <string name="power_requirement_medium">Medium</string>
-    <string name="power_requirement_high">High</string>
-    <string name="min_interval">Min Interval</string>
-    <string name="min_distance">Min Distance</string>
-    <string name="meter">m</string>
     <string name="uid">UID</string>
 
-    <string name="scan_interval">Scan Interval</string>
-    <string name="ignore_anonymous">Ignore Anonymous</string>
 
-    <string name="add_condition">Add Condition</string>
-    <string name="add_condition_tips" tools:ignore="StringFormatCount">Example: battery level below 20%</string>
-    <string name="add_action">Add Action</string>
-    <string name="add_action_tips">Example: Disable all forwarding</string>
 
     <string name="bottom_sheet_close">Close</string>
     <string name="task_sms_when">received SMS broadcast from %s</string>
     <string name="task_call_when">received CALL broadcast from %s</string>
     <string name="task_app_when">received APP notification</string>
 
-    <string name="second">Second</string>
-    <string name="minute">Minute</string>
-    <string name="hour">Hour</string>
-    <string name="day">Day</string>
-    <string name="month">Month</string>
-    <string name="week">Week</string>
-    <string name="year">Year</string>
-    <string name="every_second">Every Second</string>
-    <string name="every_minute">Every Minute</string>
-    <string name="every_hour">Every Hour</string>
-    <string name="every_day">Every Day</string>
-    <string name="every_month">Every Month</string>
-    <string name="every_week">Every Week</string>
-    <string name="every_year">Every Year</string>
-    <string name="cyclic">Cyclic</string>
-    <string name="cyclic_from">From</string>
-    <string name="cyclic_from_week">From week</string>
     <string name="cyclic_to">To</string>
-    <string name="start">Start</string>
     <string name="start_time">Start Time</string>
-    <string name="end">End</string>
     <string name="end_time">End Time</string>
-    <string name="interval_seconds_1">Starting from</string>
-    <string name="interval_seconds_2">second, execute every</string>
-    <string name="interval_seconds_3">seconds.</string>
-    <string name="interval_minutes_1">Starting from</string>
-    <string name="interval_minutes_2">minute, execute every</string>
-    <string name="interval_minutes_3">minutes.</string>
-    <string name="interval_hours_1">Starting from</string>
-    <string name="interval_hours_2">hour, execute every</string>
-    <string name="interval_hours_3">hours.</string>
-    <string name="interval_days_1">Starting from</string>
-    <string name="interval_days_2">day, execute every</string>
-    <string name="interval_days_3">days.</string>
-    <string name="interval_months_1">Starting from</string>
-    <string name="interval_months_2">month, execute every</string>
-    <string name="interval_months_3">months.</string>
-    <string name="interval_years_1">Starting from</string>
-    <string name="interval_years_2">year, execute every</string>
-    <string name="interval_years_3">years.</string>
-    <string name="assigned">Assigned</string>
-    <string name="not_assigned">Not Assigned</string>
-    <string name="recent_day">Recent Days</string>
-    <string name="recent_day_1">The nearest working day to the</string>
-    <string name="recent_day_2">day of each month.</string>
-    <string name="last_day_of_month">Last day of month</string>
-    <string name="last_day_of_month_recent_day">Last day of month recent days</string>
-    <string name="weeks_of_week_1">The</string>
-    <string name="weeks_of_week_2">th week\'s day</string>
-    <string name="last_week_of_month">The last [day of the week] of this month.</string>
-    <string name="last_week_of_month_1">The last week</string>
-    <string name="next_execution_times" formatted="false">The next %s execution times:\n%s</string>
 
 
 
@@ -796,65 +414,12 @@
     <string name="sim_1">SIM-1</string>
     <string name="sim_2">SIM-2</string>
 
-    <string name="time_after_screen_off">Time After Screen Off (Minutes)</string>
-    <string name="time_after_screen_off_description">%sAfter Screen Off</string>
-    <string name="time_after_screen_on">Time After Screen On (Minutes)</string>
-    <string name="time_after_screen_on_description">%sAfter Screen On</string>
-    <string name="time_after_screen_locked">Time After Screen Locked (Minutes)</string>
-    <string name="time_after_screen_locked_description">%sAfter Screen Locked</string>
-    <string name="time_after_screen_unlocked">Time After Screen Unlocked (Minutes)</string>
-    <string name="time_after_screen_unlocked_description">%sAfter Screen Unlocked</string>
-    <string name="duration_minute">%s minutes </string>
 
-    <string name="calc_type_distance">Calculate distance based on GPS coordinates.</string>
-    <string name="longitude">Longitude</string>
-    <string name="latitude">Latitude</string>
-    <string name="distance1">Create an e-fence:</string>
-    <string name="distance2">m radius</string>
-    <string name="current_coordinates">Current</string>
-    <string name="keyword">Keyword</string>
-    <string name="calc_type_distance_error">Latitude and longitude or distance cannot be empty.</string>
-    <string name="condition_already_exists">This type of condition already exists.</string>
-    <string name="action_already_exists">This type of action already exists.</string>
-    <string name="only_one_msg_condition">SMS/CALL/APP: mutually exclusive.</string>
-    <string name="msg_condition_must_be_trigger">SMS/CALL/APP: must be used as trigger.</string>
-    <string name="current_distance_from_center">, %s meters from the center.</string>
 
-    <string name="specified_rule">Specified Rule</string>
-    <string name="specified_sender">Specified Sender</string>
 
-    <string name="multi_languages">Multilingual</string>
-    <string name="multi_languages_tips">Default language shown in NotifyBridge at startup.</string>
-    <string name="multi_languages_toast">Need to restart the app to switch to your selected language.</string>
-    <string name="follow_system">Follow Sys.</string>
-    <string name="simplified_chinese">简体中文</string>
-    <string name="traditional_chinese">繁體中文</string>
-    <string name="english">English</string>
-    <string name="log_export_failed">Log Export Failed!</string>
-    <string name="log_export_success">Log exported successfully! Path:</string>
-    <string name="successful_execution">Execution successful: %s</string>
 
-    <string name="enable_accessibility_service">Enable Accessibility Service</string>
-    <string name="assists_description">Automate SMS confirmation and maintain app activity in the background.</string>
-    <string name="display_floating_controls">Floating Controls</string>
-    <string name="open_id">Open ID</string>
-    <string name="union_id">Union ID</string>
-    <string name="chat_id">Chat ID</string>
-    <string name="receive_id">Receive ID</string>
 
 
     <string name="invalid_tag" formatted="false">%s tag is invalid: %s</string>
-    <string name="invalid_conditions">Please add trigger conditions.</string>
-    <string name="invalid_actions">Please add execution actions.</string>
-    <string name="invalid_proxy_host">Proxy server hostname resolution failed: proxyHost=%s</string>
 
-    <string name="specified_state">Spec. St.</string>
-    <string name="state_on">On</string>
-    <string name="state_off">Off</string>
-    <string name="specified_result">Spec. Res.</string>
-    <string name="discovered">Discovered</string>
-    <string name="undiscovered">Undiscovered</string>
-    <string name="specified_device">Spec. Dev.</string>
-    <string name="start_discovery">Discovery</string>
-    <string name="auto_start_redmi"><![CDATA[RedMi: Authorization Management -> Self-Start Management -> Allow Apps to Self-Start]]></string>
 </resources>

@@ -72,7 +72,6 @@ android {
         targetSdkVersion build_versions.target_sdk
         versionCode build_versions.version_code
         versionName = "${build_versions.version_name}.${buildDate}"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField "String", "BUILD_TIME", "\"${buildTime}\""
         buildConfigField "String", "GIT_COMMIT_ID", "\"${gitCommitId}\""
 
@@ -200,7 +199,7 @@ android {
             def abiName = output.getFilter(com.android.build.OutputFile.ABI)
             if (abiName == null) abiName = "universal"
             output.versionCodeOverride = abiCodes.get(abiName, 0) * 100000 + variant.versionCode
-            output.outputFileName = "SmsF_${versionName}_${output.versionCode}_${abiName}_${variant.name}.apk"
+            output.outputFileName = "NotifyBridge_${versionName}_${abiName}_${variant.name}.apk"
 
             // 修改 output-metadata.json 追加编译日期、编译时间、Git Commit ID
             def assembleTaskName = "assemble${variant.name.capitalize()}"
@@ -223,11 +222,6 @@ android {
         }
     }
 
-    sourceSets {
-        main {
-            jniLibs.srcDirs = ['libs']
-        }
-    }
     lint {
         abortOnError false
     }
@@ -267,21 +261,12 @@ tasks.withType(Test).configureEach {
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
-    testImplementation deps.junit
-    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
-    androidTestImplementation deps.espresso.core
-
     //noinspection GradleDependency
     implementation 'androidx.core:core-ktx:1.9.0'
     //noinspection GradleDependency
-    implementation 'androidx.activity:activity-ktx:1.6.1'
-    //noinspection GradleDependency
     implementation 'androidx.fragment:fragment-ktx:1.5.5'
-    implementation "androidx.cardview:cardview:1.0.0"
     //noinspection GradleDependency
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.preference:preference-ktx:1.2.1'
 
     //分包
     implementation deps.androidx.multidex
@@ -304,15 +289,11 @@ dependencies {
     //预加载占位控件
     implementation 'me.samlss:broccoli:1.0.0'
 
-    //RichText：https://github.com/zzhoujay/RichText
-    implementation 'com.zzhoujay.richtext:richtext:3.0.8'
-
     //美团多渠道打包
     //implementation 'com.meituan.android.walle:library:1.1.6'
 
     def work_version = '2.8.1'
     //noinspection GradleDependency
-    api("androidx.work:work-multiprocess:$work_version")
     //noinspection GradleDependency
     api("androidx.work:work-runtime-ktx:$work_version")
 
@@ -329,31 +310,12 @@ dependencies {
     //noinspection KaptUsageInsteadOfKsp
     kapt "androidx.room:room-compiler:$room_version"
 
-    //CodeView：https://github.com/AmrDeveloper/CodeView
-    implementation 'io.github.amrdeveloper:codeview:1.3.9'
-
     //LiveEventBus：https://github.com/JeremyLiao/LiveEventBus
     implementation 'io.github.jeremyliao:live-event-bus-x:1.8.0'
-
-    //MarkdownView：https://github.com/tiagohm/MarkdownView
-    implementation 'com.github.pppscn.MarkdownView:library:0.19.0'
-    //implementation 'com.github.pppscn.MarkdownView:emoji:0.19.0'
-
-    def retrofit2_version = '2.9.0'
-    //noinspection GradleDependency
-    implementation "com.squareup.retrofit2:retrofit:$retrofit2_version"
-    //noinspection GradleDependency
-    implementation "com.squareup.retrofit2:converter-gson:$retrofit2_version"
-    //noinspection GradleDependency
-    implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit2_version"
 
     def paging_version = "3.1.1"
     //noinspection GradleDependency
     implementation "androidx.paging:paging-runtime-ktx:$paging_version"
-    // alternatively - without Android dependencies for tests
-    //noinspection GradleDependency
-    testImplementation "androidx.paging:paging-common-ktx:$paging_version"
-
     //权限请求框架：https://github.com/getActivity/XXPermissions
     implementation 'com.github.getActivity:XXPermissions:28.0'
     //语种切换框架：https://github.com/getActivity/MultiLanguages

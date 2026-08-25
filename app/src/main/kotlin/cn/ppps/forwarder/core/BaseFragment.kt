@@ -10,9 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.viewbinding.ViewBinding
 import cn.ppps.forwarder.App
-import cn.ppps.forwarder.core.http.loader.ProgressLoader
 import com.umeng.analytics.MobclickAgent
-import com.xuexiang.xhttp2.subsciber.impl.IProgressLoader
 import com.xuexiang.xpage.base.XPageActivity
 import com.xuexiang.xpage.base.XPageFragment
 import com.xuexiang.xpage.core.PageOption
@@ -37,8 +35,6 @@ import java.lang.reflect.Type
  */
 @Suppress("MemberVisibilityCanBePrivate", "EmptyMethod")
 abstract class BaseFragment<Binding : ViewBinding?> : XPageFragment() {
-    private var mIProgressLoader: IProgressLoader? = null
-
     /**
      * ViewBinding
      */
@@ -84,34 +80,6 @@ abstract class BaseFragment<Binding : ViewBinding?> : XPageFragment() {
 
     override fun initListeners() {}
 
-    /**
-     * 获取进度条加载者
-     *
-     * @return 进度条加载者
-     */
-    val progressLoader: IProgressLoader?
-        get() {
-            if (mIProgressLoader == null) {
-                mIProgressLoader = ProgressLoader.create(context)
-            }
-            return mIProgressLoader
-        }
-
-    /**
-     * 获取进度条加载者
-     *
-     * @param message 提示信息
-     * @return 进度条加载者
-     */
-    fun getProgressLoader(message: String?): IProgressLoader? {
-        if (mIProgressLoader == null) {
-            mIProgressLoader = ProgressLoader.create(context, message)
-        } else {
-            mIProgressLoader!!.updateMessage(message)
-        }
-        return mIProgressLoader
-    }
-
     override fun onConfigurationChanged(newConfig: Configuration) {
         //屏幕旋转时刷新一下title
         super.onConfigurationChanged(newConfig)
@@ -123,9 +91,6 @@ abstract class BaseFragment<Binding : ViewBinding?> : XPageFragment() {
     }
 
     override fun onDestroyView() {
-        if (mIProgressLoader != null) {
-            mIProgressLoader!!.dismissLoading()
-        }
         super.onDestroyView()
         binding = null
     }

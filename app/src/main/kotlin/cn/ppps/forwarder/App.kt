@@ -33,7 +33,6 @@ import cn.ppps.forwarder.utils.SettingUtils
 import cn.ppps.forwarder.utils.SharedPreference
 import cn.ppps.forwarder.utils.sdkinit.UMengInit
 import cn.ppps.forwarder.utils.sdkinit.XBasicLibInit
-import cn.ppps.forwarder.utils.sdkinit.XUpdateInit
 import com.gyf.cactus.Cactus
 import com.gyf.cactus.callback.CactusCallback
 import com.gyf.cactus.ext.cactus
@@ -66,7 +65,7 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
     val senderRepository by lazy { SenderRepository(database.senderDao()) }
 
     companion object {
-        const val TAG: String = "SmsForwarder"
+        const val TAG: String = "NotifyBridge"
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
@@ -204,7 +203,7 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
                     }
                     //切后台切换回调
                     addBackgroundCallback {
-                        Log.d(TAG, if (it) "SmsForwarder 切换到后台运行" else "SmsForwarder 切换到前台运行")
+                        Log.d(TAG, if (it) "NotifyBridge 切换到后台运行" else "NotifyBridge 切换到前台运行")
                     }
                 }
             }
@@ -229,8 +228,6 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
         Log.init(applicationContext)
         // 转发历史工具类初始化
         HistoryUtils.init(applicationContext)
-        // 版本更新初始化
-        XUpdateInit.init(this)
         // 运营统计数据
         UMengInit.init(this)
         // 初始化语种切换框架

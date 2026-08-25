@@ -14,19 +14,12 @@
     <string name="insert_tag_app_version">SmsF版本</string>
     <string name="insert_tag_call_type">通話類型</string>
     <string name="insert_tag_uid">用戶UID</string>
-    <string name="insert_tag_ipv4">公網IPv4</string>
-    <string name="insert_tag_ipv6">公網IPv6</string>
-    <string name="insert_tag_net_type">網路狀態</string>
     <string name="insert_tag_contact_name">來源姓名</string>
     <string name="insert_tag_phone_area">来源歸屬</string>
     <string name="insert_tag_rule_title">規則別名</string>
 
     <string name="status_param_option_enabled">已啟用</string>
     <string name="status_param_option_disabled">已禁用</string>
-    <string name="enable">啟用</string>
-    <string name="disable">禁用</string>
-    <string name="clone_type_option_network">網路模式</string>
-    <string name="clone_type_option_offline">離線模式</string>
     <string name="app_type_option_user">用戶應用</string>
     <string name="app_type_option_system">系統應用</string>
 
@@ -35,24 +28,16 @@
 
     <string name="menu_home">首頁 / 狀態</string>
     <string name="menu_logs">轉發日誌</string>
-    <string name="menu_senders">Bark 推送設定</string>
     <string name="menu_bark">Bark 推送</string>
     <string name="menu_rules">監聽應用 / 轉發規則</string>
-    <string name="menu_settings">運行設定</string>
     <string name="menu_runtime_settings">運行設定</string>
     <string name="tab_home">首頁</string>
     <string name="tab_rules">規則</string>
     <string name="tab_bark">Bark</string>
     <string name="tab_logs">日誌</string>
 
-    <string name="menu_settings_step">通用設置·第一步</string>
-    <string name="menu_senders_step">發送通道·第二步</string>
-    <string name="menu_rules_step">轉發規則·第三步</string>
-    <string name="menu_logs_step">轉發日誌·第四步</string>
 
     <string name="menu_apps">應用列表·複製包名</string>
-    <string name="menu_logcat">日誌抓取·Logcat</string>
-    <string name="menu_help">使用幫助</string>
     <string name="menu_about">關於 NotifyBridge</string>
 
     <string name="notifybridge_flow">Android 通知 → Bark → iPhone</string>
@@ -107,25 +92,13 @@
     <string name="runtime_open_bark">打開 Bark 設定</string>
 
     <string name="about_app_version">軟體版本：%s</string>
-    <string name="about_app_version_tips" formatted="false">版本名稱：%s\n版本代碼：%s\n構建時間：%s\nGit提交ID：%s</string>
-    <string name="about_cache_size">緩存大小：%s</string>
-    <string name="about_item_wechat_miniprogram" formatted="false">微信小程序</string>
-    <string name="about_cache_purged">已清理緩存</string>
     <string name="about_copyright">© %1$s PPPSCN 版權所有。</string>
     <string name="about_attribution">NotifyBridge 基於 SmsForwarder 開源專案進行重構，感謝 PPPSCN 及原專案貢獻者。</string>
     <string name="about_license_notice">原專案依據 BSD 2-Clause License 開源。LICENSE、原作者版權與專案歸屬聲明均予保留。</string>
     <string name="about_original_github">原專案 GitHub</string>
     <string name="about_original_gitee">原專案 Gitee</string>
-    <string name="about_item_open_source">開源倉庫</string>
-    <string name="about_item_github">GitHub</string>
-    <string name="about_item_gitee">Gitee</string>
-    <string name="about_item_donation_link">打賞名單</string>
     <string name="url_project_github">https://github.com/pppscn/SmsForwarder</string>
     <string name="url_project_gitee">https://gitee.com/pp/SmsForwarder</string>
-    <string name="url_help">https://gitee.com/pp/SmsForwarder/wikis/pages</string>
-    <string name="url_donation_link">https://gitee.com/pp/SmsForwarder.wiki/raw/master/%E6%89%93%E8%B5%8F%E5%90%8D%E5%8D%95.md</string>
-    <string name="url_wechat_miniprogram">https://gitee.com/pp/SmsForwarder/raw/main/pic/wechat_miniprogram.jpg</string>
-    <string name="url_tips">https://gitee.com/pp/SmsForwarder.wiki/raw/master/tips_tc.json</string>
 
     <string name="lab_yes">是</string>
     <string name="lab_no">否</string>
@@ -147,10 +120,6 @@
     <string name="title_user_protocol">用戶協議</string>
     <string name="title_privacy_protocol">隱私政策</string>
 
-    <string name="label_previous">上一條</string>
-    <string name="label_next">下一條</string>
-    <string name="tip_ignore_message">以後不再提示此類信息</string>
-    <string name="tip_title">你知道嗎？</string>
     <string name="refresh_web">刷新網頁</string>
     <string name="copy_link">複製鏈接</string>
     <string name="share_web">網頁分享</string>
@@ -159,33 +128,21 @@
     <string name="logo">標誌</string>
 
 
-    <string name="action_save">保存配置</string>
     <string name="action_back">返回編輯</string>
-    <string name="action_quit">放棄修改</string>
     <string name="action_test">測試規則</string>
-    <string name="tips_input_config_content">請輸入配置內容</string>
     <string name="tipSaveSuccess">保存成功</string>
-    <string name="tipRestoreSuccess">還原成功</string>
-    <string name="noName">未命名</string>
-    <string name="copySuccess">複製成功</string>
-    <string name="tipWaitService">正在啟動服務</string>
 
     <string name="app_name">NotifyBridge</string>
     <string name="notification_content">Android 通知 → Bark → iPhone</string>
     <!--Common-->
-    <string name="cancel">取消</string>
     <string name="discard">丟棄</string>
     <string name="del">刪除</string>
     <string name="save">儲存</string>
     <string name="reset">重置</string>
     <string name="search">搜索</string>
-    <string name="submit">提交</string>
-    <string name="send">發送</string>
     <string name="test">測試</string>
-    <string name="confirm">確認</string>
     <string name="all">全部</string>
     <string name="select">選擇</string>
-    <string name="clear_history">清空記錄</string>
     <string name="app_rule">通知轉發規則</string>
     <string name="call_rule">通話轉發規則</string>
     <string name="sms_rule">簡訊轉發規則</string>
@@ -196,7 +153,6 @@
     <string name="edit_sender">編輯發送通道</string>
     <string name="clone_sender">克隆發送通道</string>
     <!--AboutActivity-->
-    <string name="auto_startup">開機啟動</string>
     <!--MainActivity-->
     <string name="delete_log_toast">該條日誌記錄已刪除！</string>
     <string name="delete_type_log_tips">確定刪除該分類的所有日誌記錄?</string>
@@ -211,9 +167,7 @@
     <string name="delete_rule_tips">刪除轉發規則後會級聯刪除其相關的轉發日誌的所有記錄！\n\n確定刪除該條規則?</string>
     <string name="delete_rule_toast">該條規則已刪除！</string>
     <string name="new_sender_first">請選擇發送通道（若無，請先添加）</string>
-    <string name="new_rule_first">請選擇轉發規則（若無，請先添加）</string>
     <string name="add_sender_first">請先去設置發送通道頁面添加</string>
-    <string name="add_rule_first">請先去設置轉發規則頁面添加</string>
     <string name="rule_title">規則別名</string>
     <string name="rule_title_tips">可選，例如：快遞驗證碼通知</string>
     <string name="select_sender">發送通道</string>
@@ -260,154 +214,36 @@
     <string name="delete_sender_title">發送通道操作確認</string>
     <string name="delete_sender_tips">刪除發送通道後會級聯刪除其相關的轉發規則、轉發日誌的所有記錄！\n\n確定刪除該條發送通道？</string>
     <string name="delete_sender_toast">該條發送通道已經刪除！</string>
-    <string name="test_phone_num">19999999999</string>
     <string name="invalid_name">通道名稱不能為空</string>
-    <string name="invalid_token">token不合法</string>
     <string name="invalid_bark_icon">消息圖標不是有效URL</string>
     <string name="invalid_bark_url">消息鏈接不是有效URL</string>
     <string name="invalid_bark_server">bark-server為空 或 不是有效URL</string>
-    <string name="invalid_apiToken_or_chatId">機器人的ApiToken 和 被通知人的ChatId 都不能為空</string>
-    <string name="invalid_host_or_port">已開啟代理，主機名和端口號都不能為空</string>
-    <string name="invalid_username_or_password">已開啟身份驗證，用戶和密碼不能同時為空</string>
-    <string name="invalid_sendkey">Server醬·Turbo版的 SendKey 不能為空</string>
-    <string name="invalid_channel">最多兩個通道，多個通道值用縱線|隔開</string>
-    <string name="invalid_openid">多個 openid 用 , 隔開</string>
-    <string name="invalid_webserver">WebServer為空 或 不是有效URL</string>
-    <string name="invalid_at_mobiles">指定成員/指定部門/指定標籤 不能為空 或者 選擇@all</string>
     <string name="invalid_multi_match">多重匹配規則的第 %d 行格式有誤</string>
     <string name="invalid_regex_replace">正則替換內容的第 %d 行格式有誤</string>
-    <string name="invalid_message_card">自定義消息卡片Json不合法</string>
-    <string name="enable_ssl">開啟SSL</string>
-    <string name="enable_starttls">開啟StartTLS</string>
-    <string name="invalid_sender_keystore">發件人簽名私鑰無效</string>
-    <string name="keystore_base64">指定證書</string>
-    <string name="keystore_base64_tips">可選，下載證書文件到 Download 目錄</string>
-    <string name="keystore_password">證書密碼</string>
-    <string name="keystore_password_tips">「私鑰證書」相對應的導入密碼</string>
-    <string name="Customize_API">自定義API</string>
-    <string name="Corp_ID">企業ID</string>
-    <string name="Agent_ID">AgentId</string>
-    <string name="App_Secret">Secret</string>
-    <string name="is_at_all">是否@所有人</string>
-    <string name="specified_member">指定成員</string>
-    <string name="touser">指定成員</string>
-    <string name="toparty">指定部門</string>
-    <string name="totag">指定標籤</string>
-    <string name="touser_tips">Tip：接收消息的成員ID列表（多個用‘|’分隔，最多支持1000個）</string>
-    <string name="toparty_tips">Tip：接收消息的部門ID列表（多個用‘|’分隔，最多支持1000個）</string>
-    <string name="totag_tips">Tip：接收消息的標籤ID列表（多個用‘|’分隔，最多支持1000個）</string>
-    <string name="customize_api_tips">Tip：通過反向代理(proxy_pass)繞過IP白名單限制</string>
-    <string name="specified_member_tips2">Tip：接收用戶的userid，每次最多傳20個（用‘|’分隔）</string>
-    <string name="Method" formatted="false">請求方式</string>
-    <string name="parse_mode">解析模式</string>
-    <string name="parse_mode_text">Text</string>
-    <string name="parse_mode_html">Html</string>
-    <string name="parse_mode_markdown">MarkdownV2</string>
 
-    <string name="same_source">原進原出</string>
-    <string name="OnlyNoNetwork">僅當無網路時啟用</string>
     <!--SettingActivity-->
-    <string name="notify_content_label">通知欄文案</string>
-    <string name="device_name">裝置名稱</string>
-    <string name="sim_sub_id">卡槽主鍵</string>
-    <string name="sim1_remark" tools:ignore="Typos">SIM1主鍵/備註</string>
-    <string name="sim2_remark" tools:ignore="Typos">SIM2主鍵/備註</string>
-    <string name="carrier_mobile">序號/運營商_手機號</string>
-    <string name="tip_number_only_error_message">數字必須大於0！</string>
-    <string name="regexp_number_only" tools:ignore="TypographyDashes,Typos">^[1-9]?\\d+$</string>
-    <string name="retry_interval">請求重試機制</string>
-    <string name="retry_interval_tips">次數=0禁用,逐次遞增</string>
-    <string name="filtering_duplicate_messages">自動過濾多久內重複消息</string>
-    <string name="filtering_duplicate_messages_tips">0=禁用，判斷重複：類型+來源+內容</string>
-    <string name="close_to_earpiece_turn_off_screen">靠近聽筒關屏</string>
-    <string name="forward_app_notify">轉發應用通知</string>
-    <string name="forward_app_notify_tips">請授予通知使用權再開啟；開啟“自動消除”可避免多條通知堆疊</string>
-    <string name="cancel_app_notify">自動消除通知</string>
     <string name="enable_custom_templates">啟用自定義模版</string>
     <string name="enable_custom_templates_tips">優先級：轉發規則的自定義模板 > 全局自定義模版 > 默認</string>
     <string name="enable_regex_replace">啟用正則替換內容</string>
     <string name="enable_regex_replace_tips">格式：正則表達式===替換結果，每行一個規則.\n例如：(\\d{3})\\d{4}(\\d{4})===$1****$2</string>
-    <string name="enable_exclude_from_recents">在最近任務列表中隱藏</string>
-    <string name="enable_exclude_from_recents_tips">請先鎖定後再開啟隱藏，有效避免手動誤殺進程</string>
-    <string name="custom_template">轉發信息模版</string>
     <string name="custom_template_tips">Tip：按需插入內容標籤；留空使用默認模版</string>
-    <string name="insert_sender">來源號碼</string>
     <string name="unknown_number">未知號碼</string>
     <string name="unknown_area">未知歸屬地</string>
     <string name="unsupport">您的手機不支持此設置</string>
-    <string name="isIgnored">已將省電優化設置為無限制(不優化)！</string>
-    <string name="isIgnored2">本界面無法直接操作系統的省電優化設置</string>
     <!--Other-->
     <string name="sim1" tools:ignore="Typos">SIM1</string>
     <string name="sim2" tools:ignore="Typos">SIM2</string>
     <string name="mu_rule_sms_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 手機號 相等 10086\n[空格]或者 是 手機號 相等 10011\n並且 是 簡訊內容 包含 欠費\n\n以上規則表示：收到簡訊，並且（手機號是10086 或者 手機號是10010），並且 簡訊內容 包含 欠費 時轉發簡訊\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！</string>
     <string name="mu_rule_call_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 手機號 相等 10086\n[空格]或者 是 手機號 相等 10011\n並且 是 通話類型 相等 3\n\n以上規則表示：收到來電，並且（手機號是10086 或者 手機號是10010），並且 通話類型 是 未接來電 時轉發提醒\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！\n\n通話類型：1.來電掛機 2.去電掛機 3.未接來電 4.來電提醒 5.來電接通 6.去電撥出</string>
     <string name="mu_rule_app_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 APP包名 相等 com.tencent.mm\n[空格]或者 是 APP包名 相等 com.tencent.mobileqq\n並且 是 通知內容 包含 欠費\n\n以上規則表示：收到APP通知，並且（APP包名是com.tencent.mm 或者 APP包名是com.tencent.mobileqq），並且 通知內容 包含 欠費 時轉發通知\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！</string>
-    <string name="post">POST</string>
-    <string name="get">GET</string>
-    <string name="put">PUT</string>
-    <string name="patch">PATCH</string>
-    <string name="udp">UDP</string>
-    <string name="tcp">TCP</string>
-    <string name="ssl">SSL</string>
     <!--CloneActivity-->
-    <string name="push">推送</string>
-    <string name="pull">拉取</string>
-    <string name="stop">停止</string>
-    <string name="export">導出</string>
-    <string name="imports">導入</string>
-    <string name="server_ip">服務端IP：</string>
-    <string name="server_port">端口：</string>
-    <string name="invalid_ip">請輸入合法的IP或域名</string>
-    <string name="invalid_port">請輸入合法的端口號</string>
-    <string name="no_network">沒有網絡</string>
     <string name="appicon">應用圖標</string>
-    <string name="user_app">用戶應用</string>
-    <string name="system_app">系統應用</string>
     <string name="tips_get_installed_apps">請先授予獲取應用列表權限</string>
     <string name="tips_notification">請授予 NotifyBridge 發送通知權限，以便後台服務穩定運行。</string>
     <string name="tips_notification_listener">請授予 NotifyBridge 通知使用權，否則無法讀取和轉發應用通知。</string>
-    <string name="html">html</string>
-    <string name="wechat">wechat</string>
-    <string name="account">✱帳戶管理</string>
-    <string name="servers">✱伺服器信息</string>
-    <string name="encryption_protocol">端對端加密</string>
-    <string name="plain">明文</string>
-    <string name="proxy_settings">代理設置</string>
-    <string name="proxy_none">無代理</string>
-    <string name="proxy_http">HTTP</string>
-    <string name="proxy_socks">SOCKS</string>
-    <string name="hostname">主機名</string>
-    <string name="port">端口號</string>
-    <string name="proxy_authenticator">代理身份驗證</string>
-    <string name="username">用戶</string>
-    <string name="password">密碼</string>
-    <string name="in_charset">輸入編碼</string>
-    <string name="out_charset">輸出編碼</string>
-    <string name="in_message_topic">輸入消息主題</string>
-    <string name="in_message_topic_hint">接收對應主題的消息</string>
-    <string name="out_message_topic">輸出消息主題</string>
-    <string name="out_message_topic_hint">發送對應主題的消息</string>
-    <string name="uri_type">通信方式</string>
-    <string name="path">通信路徑</string>
-    <string name="qos">QoS服務品質</string>
-    <string name="qos_0">最多一次 (0)</string>
-    <string name="qos_1">最少一次 (1)</string>
-    <string name="qos_2">只一次 (2)</string>
-    <string name="retained">保留訊息（Retained Message）</string>
-    <string name="path_hint">用於在使用ws進行通信時設置uri</string>
-    <string name="client_id">客戶端ID</string>
-    <string name="client_id_hint">如果為空則為隨機值</string>
     <string name="title_template">標題模板</string>
     <string name="auto_copy">自動複製</string>
-    <string name="priority">優先級（1 – 9）</string>
     <string name="bark">Bark</string>
-    <string name="_1">1</string>
-    <string name="forwarding_function">轉發功能</string>
-    <string name="forwarding_function_tips">總開關，請根據實際需要，啟用對應的轉發功能</string>
-    <string name="extra_function">增強功能</string>
-    <string name="extra_function_tips">請根據實際需要，啟用對應的增強設置</string>
-    <string name="ring_duration">響鈴時長：</string>
     <string name="type">類型：</string>
     <string name="mandatory_type">通話類型：</string>
     <string name="incoming_call_received">來電提醒</string>
@@ -417,24 +253,9 @@
     <string name="outgoing_call_ended">去電掛機</string>
     <string name="missed_call">未接來電</string>
     <string name="unknown_call">未知通話</string>
-    <string name="optional_action">可選操作：</string>
-    <string name="optional_type">可選類型：</string>
-    <string name="keep_alive">保活措施</string>
-    <string name="keep_alive_tips">開啟前三項授權或設置，不禁用通知欄，避免應用被殺</string>
-    <string name="custom_settings">個性設置</string>
-    <string name="custom_settings_tips">請手動填寫備註 或 點擊刷新按鈕自動獲取</string>
-    <string name="times">次</string>
-    <string name="interval">間隔</string>
-    <string name="interval_label">遞增間隔</string>
-    <string name="timeout_label">單次超時</string>
-    <string name="seconds">秒</string>
     <string name="seconds_n">%d秒</string>
-    <string name="retry_label">最多重試</string>
     <string name="test_sender_sms">【%s】恭喜您，該發送通道測試成功，請繼續添加轉發規則！</string>
     <string name="test_sender_name">測試通道</string>
-    <string name="test_sim_info" tools:ignore="Typos">SIM1_測試運營商_</string>
-    <string name="keep_reminding">持續提醒</string>
-    <string name="keep_reminding_tips">超過預設值之後，每次電量變化繼續觸發</string>
     <string name="resend">重發消息</string>
     <string name="rematch">重新匹配規則</string>
     <string name="from">來源：</string>
@@ -444,7 +265,6 @@
     <string name="rule">規則：</string>
     <string name="time">時間：</string>
     <string name="result">轉發結果：</string>
-    <string name="original_result">原轉發狀態：</string>
     <string name="forward_status">狀態：</string>
     <string name="success">成功</string>
     <string name="failed">失敗</string>
@@ -470,28 +290,9 @@
     <string name="rule_notcontain">不包含</string>
     <string name="rule_regex">正則匹配</string>
     <string name="package_name_copied">已復制包名：</string>
-    <string name="tips_compatible_solution">兼容方案</string>
     <string name="contact">通訊錄名：</string>
-    <string name="via_number">被呼號碼：</string>
-    <string name="toast_granted_all">獲取所有必需的權限成功！</string>
-    <string name="toast_granted_part">獲取部分權限成功，但部分權限未正常授予，應用部分功能可能受限！</string>
-    <string name="toast_denied_never">被永久拒絕授權，前往系統設定手動授權權限？</string>
-    <string name="toast_denied">獲取必需的權限失敗，應用功能可能受限！</string>
-    <string name="play_silence_music">後台播放無聲音樂</string>
-    <string name="one_pixel_activity">1像素透明Activity</string>
-    <string name="optional">可選</string>
 
 
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-    <string name="refresh">刷新</string>
-    <string name="tip_can_not_get_sim_infos">無法獲取卡槽信息，請確認應用權限【獲取手機信息】為【始終允許】</string>
-    <string name="tip_can_not_get_sim_info">未獲取到卡槽%d中的SIM卡信息</string>
-    <string name="auto_check">啟動時檢查</string>
-    <string name="check_update">檢查更新</string>
-    <string name="join_preview_program">加入SmsF預覽體驗計劃</string>
-    <string name="join_preview_program_tips">檢查SmsF每周構建版更新，率先體驗新功能與Bug修復</string>
-    <string name="clear_cache">清理緩存</string>
 
     <string name="sender_name_status">通道名稱/狀態</string>
 
@@ -510,7 +311,7 @@
     <string name="bark_badge">消息角標</string>
     <string name="bark_badge_tips">可選，例：888</string>
     <string name="bark_url">消息鏈接</string>
-    <string name="bark_url_tips">可選，例：https://github.com/pppscn/SmsForwarder</string>
+    <string name="bark_url_tips">可選，例：https://example.com</string>
     <string name="bark_level">通知級別</string>
     <string name="bark_level_critical">重要警告：靜音模式下也會響鈴</string>
     <string name="bark_level_active">立即亮屏顯示通知</string>
@@ -531,24 +332,13 @@
     <string name="bark_encryption_key_error4">偏移向量必須是16位 或 留空</string>
     <string name="bark_encryption_key_error5">GCM偏移向量必須是12位 或 留空</string>
 
-    <string name="mail_pwd_hint">填寫登錄密碼 或 授權碼</string>
 
 
 
-    <string name="socket">Socket</string>
 
-    <string name="headers">Headers</string>
-    <string name="header_key">Key</string>
-    <string name="header_value">Value</string>
-    <string name="header_del">刪除Header</string>
     <string name="select_sender_type">請選擇發送通道類型</string>
-    <string name="choose_rule">下拉選擇，關鍵字模糊匹配</string>
     <string name="choose_sender">下拉選擇，關鍵字模糊匹配</string>
     <string name="choose_app">已裝APP列表</string>
-    <string name="extra_app">額外消除應用通知</string>
-    <string name="extra_app_hint">一行一個包名\n開啟異步加載App列表以便選擇</string>
-    <string name="app_notify_blacklist">APP通知關鍵詞黑名單</string>
-    <string name="app_notify_blacklist_hint">一行一個關鍵詞，支持正則表達式\n通知標題或內容命中任一關鍵詞則不轉發</string>
     <string name="choose_app_hint">下拉選擇獲取包名，關鍵字模糊匹配APP名稱</string>
     <string name="regex_multi_match" tools:ignore="TypographyDashes">^\\s*(並且|或者)\\s(是|不是)\\s(手機號|APP包名|簡訊內容|通知內容|通知標題|卡槽信息|通話類型|UID)\\s(相等|包含|不包含|開頭|結尾|正則匹配)\\s(.*)$</string>
     <string name="privacy_content_1">歡迎使用</string>
@@ -560,17 +350,10 @@
     <string name="privacy_content_7">請授予 NotifyBridge 發送通知權限，以便後台服務穩定運行。</string>
     <string name="request_succeeded">請求成功</string>
     <string name="request_failed">請求失敗：</string>
-    <string name="request_failed_tips">請求失敗：%s</string>
-    <string name="page_not_found">頁面未找到！</string>
     <string name="data_error">數據出錯！</string>
     <string name="cannot_open_with_browser">無法使用瀏覽器打開</string>
     <string name="share_to">分享到</string>
     <string name="third_party_app_not_installed">您所打開的第三方App未安裝！</string>
-    <string name="description">描述信息</string>
-    <string name="no_new_version">您已經安裝的是最新版本！</string>
-    <string name="download_failed_switch_download_url">應用下載失敗，是否考慮切換到 %s 下載？</string>
-    <string name="download_slow_switch_download_url">應用下載失敗，是否考慮切換到 %s 下載？</string>
-    <string name="update_cancelled">已取消更新</string>
     <string name="CONJUNCTION_AND">並且</string>
     <string name="CONJUNCTION_OR">或者</string>
     <string name="FILED_PHONE_NUM">手機號</string>
@@ -589,205 +372,40 @@
     <string name="CHECK_START_WITH">開頭</string>
     <string name="CHECK_END_WITH">結尾</string>
     <string name="CHECK_REGEX">正則匹配</string>
-    <string name="auto_start_unknown">未知手機品牌：需要自主查看設置操作</string>
-    <string name="auto_start_huawei"><![CDATA[華為手機：應用啟動管理 -> 關閉應用開關 -> 打開允許自啟動]]></string>
-    <string name="auto_start_honor"><![CDATA[榮耀手機：應用啟動管理 -> 關閉應用開關 -> 打開允許自啟動]]></string>
-    <string name="auto_start_xiaomi"><![CDATA[小米手機：授權管理 -> 自啟動管理 -> 允許應用自啟動]]></string>
-    <string name="auto_start_oppo"><![CDATA[OPPO手機：權限隱私 -> 自啟動管理 -> 允許應用自啟動]]></string>
-    <string name="auto_start_vivo"><![CDATA[vivo手機：權限管理 -> 自啟動 -> 允許應用自啟動]]></string>
-    <string name="auto_start_meizu"><![CDATA[魅族手機：權限管理 -> 後台管理 -> 點擊應用 -> 允許後台運行]]></string>
-    <string name="auto_start_letv"><![CDATA[樂視手機：自啟動管理 -> 允許應用自啟動]]></string>
-    <string name="auto_start_smartisan"><![CDATA[鎚子手機：權限管理 -> 自啟動權限管理 -> 點擊應用 -> 允許被系統啟動]]></string>
-    <string name="need_to_restart">需要手動重新啟動APP，才能生效該配置項</string>
 
-    <string name="copy" tools:ignore="PrivateResource">複製</string>
-    <string name="random">隨機生成</string>
-    <string name="rsa_key_tips">已生成公私鑰對，並複製公鑰到剪貼板</string>
-    <string name="rsa_key_tips2">已複製公鑰到剪貼板</string>
-    <string name="sign_key_tips">已生成密鑰，並複製到剪貼板</string>
-    <string name="enable_function">啟用功能</string>
-    <string name="disable_function">禁用功能</string>
 
-    <string name="sim_slot">發送卡槽</string>
-    <string name="msg_content_hint">必填，70個字符內算一條，超過70個字符，每增加64字符累加1條</string>
-    <string name="msg_content_regex">^.{1,390}$</string>
 
     <string name="battery_unlimited">不限</string>
-    <string name="battery_level">剩餘電量：%s</string>
-    <string name="battery_scale">充滿電量：%s</string>
-    <string name="battery_voltage">當前電壓：%s</string>
-    <string name="battery_temperature">當前溫度：%s</string>
-    <string name="battery_status">電池狀態：%s</string>
-    <string name="battery_health">健康度：%s</string>
-    <string name="battery_plugged">充電器：%s</string>
-    <string name="condition_match_type_title">條件組合方式</string>
-    <string name="condition_match_all">全部滿足</string>
-    <string name="condition_match_any">任一滿足</string>
 
-    <string name="successfully_deleted">刪除成功</string>
     <string name="sender_disabled_tips">【注意】該發送通道已經禁用，其關聯的規則即便匹配上也不會發送！</string>
     <string name="sender_contains_tips">【注意】該發送通道已經在列表中，無需重複添加！</string>
-    <string name="rule_contains_tips">【注意】該轉發規則已經在列表中，無需重複添加！</string>
-    <string name="clear">清除</string>
-    <string name="storage_permission_tips">未授權儲存權限，該功能無法使用！</string>
-    <string name="write_settings_permission_tips">未授權修改系統設置權限，該功能無法使用！</string>
     <string name="contact_info" formatted="false">姓名：%s\n號碼：%s</string>
     <string name="card_slot_does_not_match">卡槽未匹配中規則</string>
     <string name="unmatched_rule">未匹配中規則</string>
-    <string name="matched_rule">匹配中規則</string>
-    <string name="copied_to_clipboard">已複製到剪貼板:\n%s</string>
-    <string name="search_keyword">搜索關鍵字: %s</string>
-    <string name="export_succeeded">導出配置成功！</string>
-    <string name="export_failed">導出失敗，請檢查寫入權限！</string>
-    <string name="export_failed_tips">導出失敗: %s</string>
-    <string name="import_failed">導入失敗：請檢查是否有外部存儲訪問權限！</string>
-    <string name="import_failed_file_not_exist">導入失敗：本地備份文件不存在！</string>
-    <string name="import_succeeded">導入配置成功！\n需要重啟APP以便生效！\n重啟後請再次核對所有配置項！</string>
-    <string name="import_failed_tips">導入失敗: %s</string>
-    <string name="restore_failed">還原失敗</string>
-    <string name="below_level_min">【電量預警】已低於電量預警下限，請及時充電！%s</string>
-    <string name="over_level_max">【電量預警】已高於電量預警上限，請拔掉充電器！%s</string>
-    <string name="reach_level_min">【電量預警】已達到電量預警下限，請及時充電！%s</string>
-    <string name="reach_level_max">【電量預警】已達到電量預警上限，請拔掉充電器！%s</string>
     <string name="no_indentation_allowed_on_the_first_line">第一行不允許縮進</string>
-    <string name="sign_required">服務端啟用簽名密鑰，sign節點必傳</string>
-    <string name="timestamp_required">服務端啟用簽名密鑰，timestamp節點必傳</string>
-    <string name="sign_verify_failed">簽名驗證失敗</string>
-    <string name="version_code_required">version_code節點必傳</string>
-    <string name="timestamp_verify_failed" formatted="false">timestamp校驗失敗，與服務器時間(%s)誤差不能超過%s秒(diffTime=%s)</string>
 
-    <string name="main_title">主標題</string>
-    <string name="subtitle">副標題</string>
     <string name="logs_keyword_hint">輸入關鍵字模糊匹配</string>
-    <string name="debug_mode">开啟調試模式</string>
-    <string name="debug_mode_tips">將 Log.* 寫入檔案，以便排查問題；可匯出至下載目錄</string>
-    <string name="optional_components">可選組件：</string>
-    <string name="enable_cactus">啟用 Cactus 增強保活措施（會增加耗電）</string>
-    <string name="enable_cactus_tips">雙進程前台服務/JobScheduler/WorkManager/1像素/無聲音樂</string>
-    <string name="music_interval">喚醒間隔</string>
-    <string name="load_app_list">啟動時異步獲取已安裝App列表</string>
-    <string name="load_app_list_tips">用於加速進入應用列表/編輯轉發規則下拉選擇/替換{{APP_NAME}}</string>
-    <string name="load_app_list_toast">開啟異步獲取已安裝App列表時必選一個類型</string>
     <string name="select_time_period">時間段選擇</string>
     <string name="silent_time_period">免打擾(禁用轉發)時間段</string>
     <string name="silent_time_period_tips">結束時間小於開始則跨天；相等則禁用</string>
-    <string name="silent_time_period_logs">記錄日誌</string>
-    <string name="appkey">AppKey</string>
-    <string name="appsecret">AppSecret</string>
-    <string name="sampleText">文本類型</string>
-    <string name="sampleMarkdown">Markdown類型</string>
-    <string name="mac_hint">必填，例如：AA:BB:CC:DD:EE:FF</string>
-    <string name="mac_error">格式錯誤，例如：AA:BB:CC:DD:EE:FF</string>
-    <string name="mac_regex" tools:ignore="TypographyDashes">^((([a-fA-F0-9]{2}:){5})|(([a-fA-F0-9]{2}-){5}))[a-fA-F0-9]{2}$</string>
-    <string name="select_file">選擇文件</string>
-    <string name="download_first">請先下載Web客戶端並解壓到：\n%s</string>
-    <string name="download_music_first">請先下載音樂文件到：\n%s</string>
-    <string name="download_certificate_first">請先下載證書文件到：\n%s</string>
-    <string name="root_directory">根目錄：\n%s</string>
-    <string name="app_id">App ID</string>
-    <string name="app_secret">App Secret</string>
-    <string name="user_id">User ID</string>
 
     <string name="sender_disabled">發送通道已停用</string>
-    <string name="unknown_sender">未知的發送通道</string>
-    <string name="network_type">網絡類型</string>
     <string name="loading_app_list">正在加載應用程式清單，請稍候…</string>
 
-    <string name="carrier_name">運營商名</string>
-    <string name="sim_slot_index">卡槽索引</string>
-    <string name="data_sim_index">數據卡槽</string>
-    <string name="number">手機號碼</string>
-    <string name="country_iso">國家代碼</string>
-    <string name="subscription_id">訂閱標識</string>
 
-    <string name="net_mobile">移動網絡</string>
-    <string name="net_wifi">WiFi</string>
-    <string name="net_ethernet">有線網絡</string>
-    <string name="net_unknown">未知網絡</string>
-    <string name="network_state">網絡狀態：%s</string>
-    <string name="wifi_ssid">WiFi名稱</string>
-    <string name="wifi_ssid_hint">留空則不判斷連接的WiFi-SSID</string>
-    <string name="ipv4">IPv4</string>
-    <string name="ipv6">IPv6</string>
 
-    <string name="accuracy">位置精度</string>
-    <string name="accuracy_fine">精確位置</string>
-    <string name="accuracy_coarse">模糊位置</string>
-    <string name="no_requirement">不要求</string>
-    <string name="power_requirement">電量消耗</string>
-    <string name="power_requirement_low">低</string>
-    <string name="power_requirement_medium">中</string>
-    <string name="power_requirement_high">高</string>
-    <string name="min_interval">最小時間間隔</string>
-    <string name="min_distance">最小距離間隔</string>
-    <string name="meter">米</string>
     <string name="uid">UID</string>
 
-    <string name="scan_interval">掃描間隔</string>
-    <string name="ignore_anonymous">忽略匿名裝置</string>
 
-    <string name="add_condition">添加條件</string>
-    <string name="add_condition_tips">例如：如果電量低於20%時</string>
-    <string name="add_action">添加動作</string>
-    <string name="add_action_tips">例如：禁用所有轉發通道</string>
 
     <string name="bottom_sheet_close">關  閉</string>
     <string name="task_sms_when">接收到%s簡訊廣播</string>
     <string name="task_call_when">接收到%s通話廣播</string>
     <string name="task_app_when">接收到APP通知</string>
 
-    <string name="second">秒</string>
-    <string name="minute">分</string>
-    <string name="hour">時</string>
-    <string name="day">日</string>
-    <string name="month">月</string>
-    <string name="week">週</string>
-    <string name="year">年</string>
-    <string name="every_second">每秒鐘</string>
-    <string name="every_minute">每分鐘</string>
-    <string name="every_hour">每小時</string>
-    <string name="every_day">每日</string>
-    <string name="every_month">每月</string>
-    <string name="every_week">每週</string>
-    <string name="every_year">每年</string>
-    <string name="cyclic">週期</string>
-    <string name="cyclic_from">從</string>
-    <string name="cyclic_from_week">從星期</string>
     <string name="cyclic_to">到</string>
-    <string name="start">起始</string>
     <string name="start_time">起始时间</string>
-    <string name="end">结束</string>
     <string name="end_time">结束时间</string>
-    <string name="interval_seconds_1">從</string>
-    <string name="interval_seconds_2">秒開始，每</string>
-    <string name="interval_seconds_3">秒鐘執行一次</string>
-    <string name="interval_minutes_1">從</string>
-    <string name="interval_minutes_2">分開始，每隔</string>
-    <string name="interval_minutes_3">分鐘執行一次</string>
-    <string name="interval_hours_1">從</string>
-    <string name="interval_hours_2">時開始，每隔</string>
-    <string name="interval_hours_3">小時執行一次</string>
-    <string name="interval_days_1">從</string>
-    <string name="interval_days_2">日開始，每隔</string>
-    <string name="interval_days_3">天執行一次</string>
-    <string name="interval_months_1">從</string>
-    <string name="interval_months_2">月開始，每隔</string>
-    <string name="interval_months_3">月執行一次</string>
-    <string name="interval_years_1">從</string>
-    <string name="interval_years_2">年開始，每隔</string>
-    <string name="interval_years_3">年執行一次</string>
-    <string name="assigned">指定</string>
-    <string name="not_assigned">不指定</string>
-    <string name="recent_day">最近工作日</string>
-    <string name="recent_day_1">每月</string>
-    <string name="recent_day_2">號最近的那個工作日</string>
-    <string name="last_day_of_month">本月最後一天</string>
-    <string name="last_day_of_month_recent_day">本月最後一個工作日</string>
-    <string name="weeks_of_week_1">第</string>
-    <string name="weeks_of_week_2">週的星期</string>
-    <string name="last_week_of_month">本月最後</string>
-    <string name="last_week_of_month_1">本月最後一個星期</string>
-    <string name="next_execution_times" formatted="false">最近 %s 次運行時間：\n%s</string>
 
 
 
@@ -795,66 +413,13 @@
     <string name="sim_1">SIM-1</string>
     <string name="sim_2">SIM-2</string>
 
-    <string name="time_after_screen_off">屏幕息屏後多長時間(分鐘)</string>
-    <string name="time_after_screen_off_description">屏幕息屏%s後</string>
-    <string name="time_after_screen_on">屏幕開屏後多長時間(分鐘)</string>
-    <string name="time_after_screen_on_description">屏幕開屏%s後</string>
-    <string name="time_after_screen_locked">屏幕鎖定後多長時間(分鐘)</string>
-    <string name="time_after_screen_locked_description">屏幕鎖定%s后</string>
-    <string name="time_after_screen_unlocked">屏幕解鎖後多長時間(分鐘)</string>
-    <string name="time_after_screen_unlocked_description">屏幕解鎖%s后</string>
-    <string name="duration_minute">%s分鐘</string>
 
-    <string name="calc_type_distance">根據GPS坐標計算距離</string>
-    <string name="longitude">經度</string>
-    <string name="latitude">緯度</string>
-    <string name="distance1">以經緯度為中心，</string>
-    <string name="distance2">米半徑建立電子圍欄</string>
-    <string name="current_coordinates">當前坐標</string>
-    <string name="keyword">關鍵字</string>
-    <string name="calc_type_distance_error">經緯度或距離都不能為空</string>
-    <string name="condition_already_exists">已添加過該類型條件</string>
-    <string name="action_already_exists">已添加過該類型動作</string>
-    <string name="only_one_msg_condition">簡訊廣播/通話廣播/APP通知 類型條件互斥</string>
-    <string name="msg_condition_must_be_trigger">簡訊廣播/通話廣播/APP通知 類型條件只能作為觸發條件</string>
-    <string name="current_distance_from_center">, 當前距離中心%s米</string>
 
-    <string name="specified_rule">指定規則</string>
-    <string name="specified_sender">指定通道</string>
 
-    <string name="multi_languages">多語言設置</string>
-    <string name="multi_languages_tips">NotifyBridge 啟動時界面預設顯示的語言</string>
-    <string name="multi_languages_toast">需要重新啟動應用程式以切換至您選擇的語言</string>
-    <string name="follow_system">跟隨系統</string>
-    <string name="simplified_chinese">简体中文</string>
-    <string name="traditional_chinese">繁體中文</string>
-    <string name="english">English</string>
-    <string name="log_export_failed">日誌匯出失敗！</string>
-    <string name="log_export_success">日誌匯出成功！儲存路徑：</string>
-    <string name="successful_execution">執行成功：%s</string>
 
-    <string name="enable_accessibility_service">啟用無障礙服務</string>
-    <string name="assists_description">實現自動確認發送簡訊與應用程式後台保持活躍</string>
-    <string name="display_floating_controls">顯示操作浮窗</string>
-    <string name="open_id">Open ID</string>
-    <string name="union_id">Union ID</string>
-    <string name="chat_id">Chat ID</string>
-    <string name="receive_id">訊息接收者ID</string>
 
 
 
     <string name="invalid_tag" formatted="false">%s 標籤無效：%s</string>
-    <string name="invalid_conditions">請添加觸發條件</string>
-    <string name="invalid_actions">請添加執行動作</string>
-    <string name="invalid_proxy_host">代理伺服器主機名解析失敗：proxyHost=%s</string>
 
-    <string name="specified_state">指定狀態</string>
-    <string name="state_on">已開啟</string>
-    <string name="state_off">已關閉</string>
-    <string name="specified_result">指定結果</string>
-    <string name="discovered">已發現</string>
-    <string name="undiscovered">未發現</string>
-    <string name="specified_device">指定裝置</string>
-    <string name="start_discovery">搜索裝置</string>
-    <string name="auto_start_redmi"><![CDATA[紅米手機：授權管理 -> 自啟動管理 -> 允許應用自啟動]]></string>
 </resources>

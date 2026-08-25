@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
 
     <string-array name="menu_titles">
         <item>@string/menu_home</item>
@@ -58,28 +58,10 @@
         <item>@string/status_param_option_disabled</item>
     </string-array>
 
-    <!--克隆类型-->
-    <string-array name="clone_type_option">
-        <item>@string/clone_type_option_network</item>
-        <item>@string/clone_type_option_offline</item>
-    </string-array>
-
     <!--APP类型-->
     <string-array name="app_type_option">
         <item>@string/app_type_option_user</item>
         <item>@string/app_type_option_system</item>
-    </string-array>
-
-    <string-array name="charsets">
-        <item>UTF-8</item>
-        <item>US-ASCII</item>
-        <item tools:ignore="TypographyDashes">ISO-8859-1</item>
-        <item>UTF-16</item>
-        <item>UTF-16BE</item>
-        <item>UTF-16LE</item>
-        <item>UTF-32</item>
-        <item>UTF-32LE</item>
-        <item>UTF-32BE</item>
     </string-array>
 
 </resources>
