@@ -18,10 +18,11 @@ import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.NotificationDedupKey
 import cn.ppps.forwarder.utils.SendUtils
 import cn.ppps.forwarder.utils.SettingUtils
-import cn.ppps.forwarder.utils.TYPE_SMS
+import cn.ppps.forwarder.utils.TYPE_BARK
 import cn.ppps.forwarder.utils.Worker
 import com.xuexiang.xutil.resource.ResUtils
 import com.xuexiang.xutil.security.CipherUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -34,6 +35,7 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
     override suspend fun doWork(): Result {
 
         return withContext(Dispatchers.IO) {
+            var activeLogId = 0L
             try {
                 val msgInfoJson = inputData.getString(Worker.SEND_MSG_INFO)
                 if (msgInfoJson.isNullOrBlank()) {
@@ -97,11 +99,11 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     return@withContext Result.failure(workDataOf("send" to "failed"))
                 }
 
-                // TYPE_SMS is retained as a persisted legacy enum, but its sender
-                // implementation no longer exists. Remove it from in-memory rules so an
-                // imported legacy association cannot block a following Bark sender.
+                // Historical sender IDs remain persisted, but only Bark may enter the
+                // runtime chain. Filter before creating Logs so sender_id matches the
+                // Bark sender that actually executes.
                 val ruleListExecutable = ruleListMatched.filter { rule ->
-                    rule.senderList = rule.senderList.filterNot { it.type == TYPE_SMS }
+                    rule.senderList = rule.senderList.filter { it.type == TYPE_BARK }
                     rule.senderList.isNotEmpty()
                 }
                 if (ruleListExecutable.isEmpty()) {
@@ -120,6 +122,7 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     appUid = msgInfo.uid,
                 )
                 val msgId = Core.msg.insert(msg)
+                var allBarkAttemptsSucceeded = true
                 for (rule in ruleListExecutable) {
                     val sender = rule.senderList[0]
                     if (isSilentPeriod) {
@@ -129,10 +132,23 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     }
                     val log = Logs(0, msgInfo.type, msgId, rule.id, sender.id)
                     val logId = Core.logs.insert(log)
-                    SendUtils.sendMsgSender(msgInfo, rule, 0, logId, msgId)
+                    activeLogId = logId
+                    val result = SendUtils.sendMsgSenderAwait(msgInfo, rule, 0, logId, msgId)
+                    activeLogId = 0L
+                    if (!result.isSuccess) allBarkAttemptsSucceeded = false
+                }
+                if (!allBarkAttemptsSucceeded) {
+                    return@withContext Result.failure(
+                        workDataOf("send" to "one or more Bark attempts failed")
+                    )
                 }
 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
+                if (activeLogId > 0L) {
+                    Core.logs.updateStatus(activeLogId, 0, "SendWorker failed before Bark completion")
+                }
                 e.printStackTrace()
                 Log.e(TAG, "SendWorker error: ${e.message}")
                 return@withContext Result.failure(workDataOf("send" to e.message.toString()))

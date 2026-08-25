@@ -6,6 +6,7 @@ object Worker {
     const val RULE = "rule"
     const val SENDER_INDEX = "sender_index"
     const val MSG_ID = "msg_id"
+    const val LOG_ID = "log_id"
 }
 
 //服务相关

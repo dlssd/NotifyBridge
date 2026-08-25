@@ -4,23 +4,27 @@ import android.text.TextUtils
 import android.util.Base64
 import cn.ppps.forwarder.database.entity.Rule
 import cn.ppps.forwarder.entity.MsgInfo
-import cn.ppps.forwarder.entity.result.BarkResult
 import cn.ppps.forwarder.entity.setting.BarkSetting
+import cn.ppps.forwarder.utils.CancellationHandle
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.RandomUtils
 import cn.ppps.forwarder.utils.SendUtils
 import cn.ppps.forwarder.utils.SettingUtils
+import cn.ppps.forwarder.utils.awaitCallback
 import cn.ppps.forwarder.utils.interceptor.BasicAuthInterceptor
 import cn.ppps.forwarder.utils.interceptor.LoggingInterceptor
 import com.google.gson.Gson
 import com.xuexiang.xhttp2.XHttp
 import com.xuexiang.xhttp2.callback.SimpleCallBack
 import com.xuexiang.xhttp2.exception.ApiException
+import io.reactivex.disposables.Disposable
 import java.net.URLEncoder
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 
 @Suppress("RegExpRedundantEscape", "UselessCallOnNotNull", "CanUnescapeDollarLiteral")
 class BarkUtils {
@@ -34,8 +38,9 @@ class BarkUtils {
             rule: Rule? = null,
             senderIndex: Int = 0,
             logId: Long = 0L,
-            msgId: Long = 0L
-        ) {
+            msgId: Long = 0L,
+            onResult: ((BarkSendResult) -> Unit)? = null,
+        ): Disposable {
             //Log.i(TAG, "sendMsg setting:$setting msgInfo:$msgInfo rule:$rule senderIndex:$senderIndex logId:$logId msgId:$msgId")
             val title: String = if (rule != null) {
                 msgInfo.getTitleForSend(setting.title, rule.regexReplace, rule.title)
@@ -116,35 +121,102 @@ class BarkUtils {
                 request.headers("Content-Type", "application/x-www-form-urlencoded")
             }
 
-            request.ignoreHttpsCert() //忽略https证书
+            val timeoutMillis = requestTimeoutMillis()
+            return request.ignoreHttpsCert() //忽略https证书
                 .keepJson(true)
-                .retryCount(SettingUtils.requestRetryTimes) //超时重试的次数
-                .retryDelay(SettingUtils.requestDelayTime * 1000) //超时重试的延迟时间
-                .retryIncreaseDelay(SettingUtils.requestDelayTime * 1000) //超时重试叠加延时
+                .timeOut(timeoutMillis)
+                // Bark has no idempotency key. A timeout may mean the server accepted the
+                // push but the response was lost, so automatic HTTP retries are unsafe.
+                .retryCount(0)
                 .timeStamp(true) //url自动追加时间戳，避免缓存
                 .addInterceptor(LoggingInterceptor(logId)) //增加一个log拦截器, 记录请求日志
                 .execute(object : SimpleCallBack<String>() {
 
                     override fun onError(e: ApiException) {
                         Log.e(TAG, e.detailMessage)
-                        val status = 0
-                        SendUtils.updateLogs(logId, status, e.displayMessage)
-                        SendUtils.senderLogic(status, msgInfo, rule, senderIndex, msgId)
+                        deliverResult(
+                            classifyApiError(e),
+                            msgInfo,
+                            rule,
+                            senderIndex,
+                            logId,
+                            msgId,
+                            onResult,
+                        )
                     }
 
                     override fun onSuccess(response: String) {
                         Log.i(TAG, response)
-
-                        val resp = Gson().fromJson(response, BarkResult::class.java)
-                        val status = if (resp?.code == 200L) 2 else 0
-                        SendUtils.updateLogs(logId, status, response)
-                        SendUtils.senderLogic(status, msgInfo, rule, senderIndex, msgId)
-
+                        deliverResult(
+                            BarkSendResult.fromResponse(response),
+                            msgInfo,
+                            rule,
+                            senderIndex,
+                            logId,
+                            msgId,
+                            onResult,
+                        )
                     }
 
                 })
 
         }
+
+        suspend fun sendMsgAwait(
+            setting: BarkSetting,
+            msgInfo: MsgInfo,
+            rule: Rule,
+            senderIndex: Int,
+            logId: Long,
+            msgId: Long,
+        ): BarkSendResult {
+            val timeoutMillis = requestTimeoutMillis()
+            return try {
+                withTimeout(timeoutMillis + REQUEST_COMPLETION_GRACE_MILLIS) {
+                    awaitCallback { callback ->
+                        val disposable = sendMsg(
+                            setting = setting,
+                            msgInfo = msgInfo,
+                            rule = rule,
+                            senderIndex = senderIndex,
+                            logId = logId,
+                            msgId = msgId,
+                            onResult = { callback(Result.success(it)) },
+                        )
+                        CancellationHandle { disposable.dispose() }
+                    }
+                }
+            } catch (_: TimeoutCancellationException) {
+                BarkSendResult.timeout("Bark request exceeded the overall timeout")
+            }
+        }
+
+        private fun deliverResult(
+            result: BarkSendResult,
+            msgInfo: MsgInfo,
+            rule: Rule?,
+            senderIndex: Int,
+            logId: Long,
+            msgId: Long,
+            onResult: ((BarkSendResult) -> Unit)?,
+        ) {
+            if (onResult != null) {
+                onResult(result)
+                return
+            }
+            SendUtils.updateLogs(logId, result.logStatus, result.detail)
+            SendUtils.senderLogic(result.logStatus, msgInfo, rule, senderIndex, msgId)
+        }
+
+        private fun classifyApiError(exception: ApiException): BarkSendResult = when (exception.code) {
+            ApiException.ERROR.TIMEOUT_ERROR -> BarkSendResult.timeout(exception.displayMessage)
+            ApiException.ERROR.REQUEST_CANCEL -> BarkSendResult.cancelled(exception.displayMessage)
+            ApiException.ERROR.PARSE_ERROR -> BarkSendResult.parseFailure(exception.displayMessage)
+            else -> BarkSendResult.networkFailure(exception.displayMessage)
+        }
+
+        private fun requestTimeoutMillis(): Long =
+            SettingUtils.requestTimeout.toLong().coerceIn(MIN_TIMEOUT_SECONDS, MAX_TIMEOUT_SECONDS) * 1000L
 
         fun encrypt(plainText: String, transformation: String, key: String, iv: String): String {
             //Log.d(TAG, "plainText: $plainText, transformation: $transformation, key: $key, iv: $iv")
@@ -184,6 +256,10 @@ class BarkUtils {
             val decryptedBytes = cipher.doFinal(encryptedBytes)
             return String(decryptedBytes, Charsets.UTF_8)
         }
+
+        private const val MIN_TIMEOUT_SECONDS = 1L
+        private const val MAX_TIMEOUT_SECONDS = 300L
+        private const val REQUEST_COMPLETION_GRACE_MILLIS = 1_000L
 
     }
 }
