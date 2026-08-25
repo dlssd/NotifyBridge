@@ -32,7 +32,7 @@
                 android:id="@+id/iv_image"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@drawable/icon_dingtalk"
+                android:src="@drawable/auto_task_icon_notification"
                 tools:ignore="ContentDescription" />
 
             <ImageView
@@ -52,7 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
             android:layout_weight="1"
-            android:text="@string/dingtalk_robot"
+            android:text="@string/bark"
             android:textSize="@dimen/text_size_small"
             android:textStyle="bold" />
 

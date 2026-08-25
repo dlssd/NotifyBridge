@@ -3,15 +3,11 @@ package cn.ppps.forwarder
 import android.annotation.SuppressLint
 import android.app.Application
 import android.app.PendingIntent
-import android.bluetooth.BluetoothAdapter
-import android.bluetooth.BluetoothDevice
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.location.Geocoder
-import android.net.ConnectivityManager
-import android.net.wifi.WifiManager
 import android.os.Build
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.multidex.MultiDex
 import androidx.work.Configuration
@@ -19,47 +15,30 @@ import androidx.work.WorkManager
 import cn.ppps.forwarder.activity.MainActivity
 import cn.ppps.forwarder.core.Core
 import cn.ppps.forwarder.database.AppDatabase
-import cn.ppps.forwarder.database.repository.FrpcRepository
 import cn.ppps.forwarder.database.repository.LogsRepository
 import cn.ppps.forwarder.database.repository.MsgRepository
 import cn.ppps.forwarder.database.repository.RuleRepository
 import cn.ppps.forwarder.database.repository.SenderRepository
-import cn.ppps.forwarder.database.repository.TaskRepository
-import cn.ppps.forwarder.entity.SimInfo
-import cn.ppps.forwarder.receiver.BatteryReceiver
-import cn.ppps.forwarder.receiver.BluetoothReceiver
 import cn.ppps.forwarder.receiver.CactusReceiver
-import cn.ppps.forwarder.receiver.LockScreenReceiver
-import cn.ppps.forwarder.receiver.NetworkChangeReceiver
-import cn.ppps.forwarder.service.BluetoothScanService
 import cn.ppps.forwarder.service.ForegroundService
-import cn.ppps.forwarder.service.HttpServerService
-import cn.ppps.forwarder.service.LocationService
 import cn.ppps.forwarder.utils.ACTION_START
 import cn.ppps.forwarder.utils.AppInfo
 import cn.ppps.forwarder.utils.CactusSave
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_ID
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_NAME
 import cn.ppps.forwarder.utils.FRONT_NOTIFY_ID
-import cn.ppps.forwarder.utils.FRPC_LIB_VERSION
 import cn.ppps.forwarder.utils.HistoryUtils
-import cn.ppps.forwarder.utils.HttpServerUtils
 import cn.ppps.forwarder.utils.Log
-import cn.ppps.forwarder.utils.ProximitySensorScreenHelper
 import cn.ppps.forwarder.utils.SettingUtils
 import cn.ppps.forwarder.utils.SharedPreference
 import cn.ppps.forwarder.utils.sdkinit.UMengInit
 import cn.ppps.forwarder.utils.sdkinit.XBasicLibInit
 import cn.ppps.forwarder.utils.sdkinit.XUpdateInit
-import cn.ppps.forwarder.utils.tinker.TinkerLoadLibrary
 import com.gyf.cactus.Cactus
 import com.gyf.cactus.callback.CactusCallback
 import com.gyf.cactus.ext.cactus
 import com.hjq.language.MultiLanguages
 import com.hjq.language.OnLanguageListener
-import com.king.location.LocationClient
-import com.xuexiang.xutil.file.FileUtils
-import frpclib.Frpclib
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
@@ -81,12 +60,10 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
 
     val applicationScope = CoroutineScope(SupervisorJob())
     val database by lazy { AppDatabase.getInstance(this) }
-    val frpcRepository by lazy { FrpcRepository(database.frpcDao()) }
     val msgRepository by lazy { MsgRepository(database.msgDao()) }
     val logsRepository by lazy { LogsRepository(database.logsDao()) }
     val ruleRepository by lazy { RuleRepository(database.ruleDao()) }
     val senderRepository by lazy { SenderRepository(database.senderDao()) }
-    val taskRepository by lazy { TaskRepository(database.taskDao()) }
 
     companion object {
         const val TAG: String = "SmsForwarder"
@@ -99,9 +76,6 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
         var SMS_TAG_MAP: MutableMap<String, String> = mutableMapOf()
         var CALL_TAG_MAP: MutableMap<String, String> = mutableMapOf()
         var APP_TAG_MAP: MutableMap<String, String> = mutableMapOf()
-        var LOCATION_TAG_MAP: MutableMap<String, String> = mutableMapOf()
-        var BATTERY_TAG_MAP: MutableMap<String, String> = mutableMapOf()
-        var NETWORK_TAG_MAP: MutableMap<String, String> = mutableMapOf()
 
         //通话类型：1.来电挂机 2.去电挂机 3.未接来电 4.来电提醒 5.来电接通 6.去电拨出
         var CALL_TYPE_MAP: MutableMap<String, String> = mutableMapOf()
@@ -111,9 +85,6 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
         var FORWARD_STATUS_MAP: MutableMap<Int, String> = mutableMapOf()
         var BARK_LEVEL_MAP: MutableMap<String, String> = mutableMapOf()
         var BARK_ENCRYPTION_ALGORITHM_MAP: MutableMap<String, String> = mutableMapOf()
-
-        //已插入SIM卡信息
-        var SimInfoList: MutableMap<Int, SimInfo> = mutableMapOf()
 
         //已安装App信息
         var LoadingAppList = false
@@ -131,14 +102,6 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
         val mTimer = MutableLiveData<String>() //存活时间
         val mStatus = MutableLiveData<Boolean>().apply { value = true } //运行状态
         var mDisposable: Disposable? = null
-
-        //Location相关
-        val LocationClient by lazy { LocationClient(context) }
-        val Geocoder by lazy { Geocoder(context) }
-        val DateFormat by lazy { SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()) }
-
-        //Frpclib是否已经初始化
-        var FrpclibInited = false
 
         //是否需要在拼接字符串时添加空格
         var isNeedSpaceBetweenWords = false
@@ -180,23 +143,8 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
             context = applicationContext
             initLibs()
 
-            //纯客户端模式
-            if (SettingUtils.enablePureClientMode) return
-
             //初始化WorkManager
             WorkManager.initialize(this, Configuration.Builder().build())
-
-            //动态加载FrpcLib
-            val libPath = filesDir.absolutePath + "/libs"
-            val soFile = File(libPath)
-            if (soFile.exists()) {
-                try {
-                    TinkerLoadLibrary.installNativeLibraryPath(classLoader, soFile)
-                    FrpclibInited = FileUtils.isFileExists(filesDir.absolutePath + "/libs/libgojni.so") && FRPC_LIB_VERSION == Frpclib.getVersion()
-                } catch (throwable: Throwable) {
-                    Log.e("APP", throwable.message.toString())
-                }
-            }
 
             //启动前台服务
             val foregroundServiceIntent = Intent(this, ForegroundService::class.java)
@@ -207,74 +155,20 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
                 startService(foregroundServiceIntent)
             }
 
-            //启动HttpServer
-            if (HttpServerUtils.enableServerAutorun) {
-                Intent(this, HttpServerService::class.java).also {
-                    startService(it)
-                }
-            }
-
-            //启动LocationService
-            if (SettingUtils.enableLocation) {
-                val locationServiceIntent = Intent(this, LocationService::class.java)
-                locationServiceIntent.action = ACTION_START
-                startService(locationServiceIntent)
-            }
-
-            //监听电量&充电状态变化
-            val batteryReceiver = BatteryReceiver()
-            val batteryFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-            registerReceiver(batteryReceiver, batteryFilter)
-
-            //监听蓝牙状态变化
-            val bluetoothReceiver = BluetoothReceiver()
-            val filter = IntentFilter().apply {
-                addAction(BluetoothDevice.ACTION_FOUND)
-                addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
-                addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
-                addAction(BluetoothAdapter.ACTION_SCAN_MODE_CHANGED)
-                addAction(BluetoothAdapter.ACTION_LOCAL_NAME_CHANGED)
-                addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED)
-                addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
-                addAction(BluetoothDevice.ACTION_ACL_CONNECTED)
-                addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED)
-            }
-            registerReceiver(bluetoothReceiver, filter)
-            if (SettingUtils.enableBluetooth) {
-                val bluetoothScanServiceIntent = Intent(this, BluetoothScanService::class.java)
-                bluetoothScanServiceIntent.action = ACTION_START
-                startService(bluetoothScanServiceIntent)
-            }
-
-            //监听网络变化
-            val networkReceiver = NetworkChangeReceiver()
-            val networkFilter = IntentFilter().apply {
-                addAction(ConnectivityManager.CONNECTIVITY_ACTION)
-                addAction(WifiManager.WIFI_STATE_CHANGED_ACTION)
-                addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION)
-                //addAction("android.intent.action.DATA_CONNECTION_STATE_CHANGED")
-            }
-            registerReceiver(networkReceiver, networkFilter)
-
-            //监听锁屏&解锁
-            val lockScreenReceiver = LockScreenReceiver()
-            val lockScreenFilter = IntentFilter().apply {
-                addAction(Intent.ACTION_SCREEN_OFF)
-                addAction(Intent.ACTION_SCREEN_ON)
-                addAction(Intent.ACTION_USER_PRESENT)
-            }
-            registerReceiver(lockScreenReceiver, lockScreenFilter)
-            //靠近听筒关屏
-            ProximitySensorScreenHelper.refresh(this)
             //Cactus 集成双进程前台服务，JobScheduler，onePix(一像素)，WorkManager，无声音乐
             if (SettingUtils.enableCactus) {
                 //注册广播监听器
-                registerReceiver(CactusReceiver(), IntentFilter().apply {
-                    addAction(Cactus.CACTUS_WORK)
-                    addAction(Cactus.CACTUS_STOP)
-                    addAction(Cactus.CACTUS_BACKGROUND)
-                    addAction(Cactus.CACTUS_FOREGROUND)
-                })
+                ContextCompat.registerReceiver(
+                    this,
+                    CactusReceiver(),
+                    IntentFilter().apply {
+                        addAction(Cactus.CACTUS_WORK)
+                        addAction(Cactus.CACTUS_STOP)
+                        addAction(Cactus.CACTUS_BACKGROUND)
+                        addAction(Cactus.CACTUS_FOREGROUND)
+                    },
+                    ContextCompat.RECEIVER_NOT_EXPORTED
+                )
                 //设置通知栏点击事件
                 val activityIntent = Intent(this, MainActivity::class.java)
                 val flags = if (Build.VERSION.SDK_INT >= 30) PendingIntent.FLAG_IMMUTABLE else PendingIntent.FLAG_UPDATE_CURRENT
@@ -447,35 +341,6 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
                 getString(R.string.tag_rule_title) to getString(R.string.insert_tag_rule_title),
             )
         )
-        LOCATION_TAG_MAP.clear()
-        LOCATION_TAG_MAP.putAll(
-            mapOf(
-                getString(R.string.tag_location) to getString(R.string.insert_tag_location),
-                getString(R.string.tag_location_longitude) to getString(R.string.insert_tag_location_longitude),
-                getString(R.string.tag_location_latitude) to getString(R.string.insert_tag_location_latitude),
-                getString(R.string.tag_location_address) to getString(R.string.insert_tag_location_address),
-            )
-        )
-        BATTERY_TAG_MAP.clear()
-        BATTERY_TAG_MAP.putAll(
-            mapOf(
-                getString(R.string.tag_battery_pct) to getString(R.string.insert_tag_battery_pct),
-                getString(R.string.tag_battery_status) to getString(R.string.insert_tag_battery_status),
-                getString(R.string.tag_battery_plugged) to getString(R.string.insert_tag_battery_plugged),
-                getString(R.string.tag_battery_info) to getString(R.string.insert_tag_battery_info),
-                getString(R.string.tag_battery_info_simple) to getString(R.string.insert_tag_battery_info_simple),
-            )
-        )
-        NETWORK_TAG_MAP.clear()
-        NETWORK_TAG_MAP.putAll(
-            mapOf(
-                getString(R.string.tag_ipv4) to getString(R.string.insert_tag_ipv4),
-                getString(R.string.tag_ipv6) to getString(R.string.insert_tag_ipv6),
-                getString(R.string.tag_ip_list) to getString(R.string.insert_tag_ip_list),
-                getString(R.string.tag_net_type) to getString(R.string.insert_tag_net_type),
-            )
-        )
-
         CALL_TYPE_MAP.clear()
         CALL_TYPE_MAP.putAll(
             mapOf(

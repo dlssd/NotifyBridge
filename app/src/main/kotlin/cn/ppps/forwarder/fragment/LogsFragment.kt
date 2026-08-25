@@ -39,7 +39,6 @@ import com.xuexiang.xui.widget.picker.widget.builder.TimePickerBuilder
 import com.xuexiang.xui.widget.picker.widget.configure.TimePickerType
 import com.xuexiang.xutil.data.DateUtils
 import com.xuexiang.xutil.resource.ResUtils.getColors
-import com.xuexiang.xutil.resource.ResUtils.getStringArray
 import com.xuexiang.xutil.tip.ToastUtils
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -57,7 +56,7 @@ class LogsFragment : BaseFragment<FragmentLogsBinding?>(), MsgPagingAdapter.OnIt
     private var titleBar: TitleBar? = null
     private var adapter = MsgPagingAdapter(this)
     private val viewModel by viewModels<MsgViewModel> { BaseViewModelFactory(context) }
-    private var currentType: String = "sms"
+    private val currentType: String = "app"
 
     //日志筛选
     private var currentFilter: MutableMap<String, Any> = mutableMapOf()
@@ -121,17 +120,9 @@ class LogsFragment : BaseFragment<FragmentLogsBinding?>(), MsgPagingAdapter.OnIt
         viewPool.setMaxRecycledViews(0, 10)
         binding!!.recyclerView.isFocusableInTouchMode = false
 
-        binding!!.tabBar.setTabTitles(getStringArray(R.array.type_param_option))
-        binding!!.tabBar.setOnTabClickListener { _, position ->
-            //XToastUtils.toast("点击了$title--$position")
-            currentType = when (position) {
-                1 -> "call"
-                2 -> "app"
-                else -> "sms"
-            }
-            initLogsFilterDialog(true)
-            reloadData()
-        }
+        // NotifyBridge 第一版只展示 Android 应用通知的转发记录。
+        binding!!.tabBar.visibility = View.GONE
+        viewModel.setType(currentType)
     }
 
     override fun initListeners() {

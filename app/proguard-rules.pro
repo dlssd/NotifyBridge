@@ -271,7 +271,6 @@
 -keep class cn.ppps.forwarder.core.http.entity.** {*;}
 -keep class cn.ppps.forwarder.database.entity.** {*;}
 -keep class cn.ppps.forwarder.entity.** {*;}
--keep class cn.ppps.forwarder.server.model.** {*;}
 
 # javax.mail
 -dontwarn com.sun.**
@@ -280,10 +279,8 @@
 -keep class com.sun.** { *;}
 -keep class javax.mail.** { *;}
 -keep class javax.activation.** { *;}
--keep class com.smailnet.emailkit.** { *;}
 -keep class cn.ppps.forwarder.utils.mail.** {*;}
 -keep class com.gitee.xuankaicat.kmnkt.** {*;}
--keep class org.eclipse.paho.client.** {*;}
 
 -keep public class com.xuexiang.xrouter.routes.**{*;}
 -keep class * implements com.xuexiang.xrouter.facade.template.ISyringe{*;}
@@ -308,9 +305,6 @@
 # MultiLanguages
 -keep class com.hjq.language.** {*;}
 
-# crontab解析
--keep class gatewayapps.crondroid.** { *; }
--keep class net.redhogs.cronparser.** { *; }
 
 # 忽略所有 R8 stack map warnings
 -ignorewarnings

@@ -67,7 +67,7 @@ class LogcatFragment : BaseFragment<FragmentLogcatBinding?>() {
         lst.add("-v")
         lst.add("time")
         lst.add("-s")
-        lst.add("GoLog,cn.ppps.forwarder.ForegroundService,cn.ppps.forwarder.server.ServerService")
+        lst.add("GoLog,cn.ppps.forwarder.service.ForegroundService")
         Observable.create { emitter: ObservableEmitter<String?> ->
             if (flush) {
                 val lst2: HashSet<String> = LinkedHashSet()

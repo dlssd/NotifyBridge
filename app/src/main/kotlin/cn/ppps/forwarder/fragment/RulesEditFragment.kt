@@ -69,6 +69,7 @@ import cn.ppps.forwarder.utils.SP_RULE_TEST_SIM_SLOT
 import cn.ppps.forwarder.utils.SP_RULE_TEST_TITLE
 import cn.ppps.forwarder.utils.STATUS_OFF
 import cn.ppps.forwarder.utils.STATUS_ON
+import cn.ppps.forwarder.utils.TYPE_BARK
 import cn.ppps.forwarder.utils.SendUtils
 import cn.ppps.forwarder.utils.SettingUtils
 import cn.ppps.forwarder.utils.SharedPreference
@@ -120,6 +121,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
     //已选发送通道列表
     private var senderId = 0L
     private var senderListSelected = mutableListOf<Sender>()
+    private var hiddenLegacySenderList = mutableListOf<Sender>()
     private lateinit var senderRecyclerView: RecyclerView
     private lateinit var senderRecyclerAdapter: SenderRecyclerAdapter
 
@@ -456,14 +458,15 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
 
             @SuppressLint("NotifyDataSetChanged")
             override fun onSuccess(senderList: List<Sender>) {
-                if (senderList.isEmpty()) {
+                val barkSenderList = senderList.filter { it.type == TYPE_BARK }
+                if (barkSenderList.isEmpty()) {
                     XToastUtils.error(R.string.add_sender_first)
                     return
                 }
 
                 senderSpinnerList.clear()
-                senderListAll = senderList as MutableList<Sender>
-                for (sender in senderList) {
+                senderListAll = barkSenderList.toMutableList()
+                for (sender in barkSenderList) {
                     val name = if (sender.name.length > 20) sender.name.substring(0, 19) else sender.name
                     senderSpinnerList.add(SenderSpinnerItem(name, getDrawable(sender.imageId), sender.id, sender.status))
                 }
@@ -544,8 +547,13 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
             override fun onSuccess(rule: Rule) {
                 Log.d(TAG, rule.senderList.toString())
                 rule.senderList.forEach {
-                    senderId = it.id
-                    senderListSelected.add(it)
+                    if (it.type == TYPE_BARK) {
+                        senderId = it.id
+                        senderListSelected.add(it)
+                    } else {
+                        // 历史非 Bark 关联不在 UI 中展示，但保存时原样保留。
+                        hiddenLegacySenderList.add(it)
+                    }
                     Log.d(TAG, it.toString())
                 }
 
@@ -703,7 +711,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
             simSlot,
             status,
             Date(),
-            senderListSelected,
+            senderListSelected + hiddenLegacySenderList,
             senderLogic,
             silentPeriodStart,
             silentPeriodEnd,

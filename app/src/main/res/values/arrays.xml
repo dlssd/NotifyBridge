@@ -2,34 +2,20 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <string-array name="menu_titles">
-        <item>@string/menu_logs_step</item>
-        <item>@string/menu_rules_step</item>
-        <item>@string/menu_senders_step</item>
-        <item>@string/menu_settings_step</item>
-        <item />
-        <item>@string/menu_tasks</item>
-        <item>@string/menu_server</item>
-        <item>@string/menu_client</item>
-        <item>@string/menu_frpc</item>
-        <item>@string/menu_apps</item>
-        <item />
-        <item>@string/menu_help</item>
+        <item>@string/menu_home</item>
+        <item>@string/menu_rules</item>
+        <item>@string/menu_bark</item>
+        <item>@string/menu_logs</item>
+        <item>@string/menu_runtime_settings</item>
         <item>@string/menu_about</item>
     </string-array>
 
     <array name="menu_icons">
-        <item>@drawable/ic_menu_logs</item>
+        <item>@drawable/ic_menu_home</item>
         <item>@drawable/ic_menu_rule</item>
         <item>@drawable/ic_menu_send</item>
+        <item>@drawable/ic_menu_logs</item>
         <item>@drawable/ic_menu_settings</item>
-        <item />
-        <item>@drawable/ic_menu_task</item>
-        <item>@drawable/ic_menu_server</item>
-        <item>@drawable/ic_menu_client</item>
-        <item>@drawable/ic_menu_frpc</item>
-        <item>@drawable/ic_menu_app</item>
-        <item />
-        <item>@drawable/ic_menu_help</item>
         <item>@drawable/ic_menu_about</item>
     </array>
 
@@ -66,30 +52,10 @@
         <item>bayimob.com</item>
     </string-array>
 
-    <!--转发分类-->
-    <string-array name="type_param_option">
-        <item>@string/type_param_sms</item>
-        <item>@string/type_param_call</item>
-        <item>@string/type_param_app</item>
-    </string-array>
-
     <!--启用状态-->
     <string-array name="status_param_option">
         <item>@string/status_param_option_enabled</item>
         <item>@string/status_param_option_disabled</item>
-    </string-array>
-
-    <!--短信类型-->
-    <string-array name="sms_type_option">
-        <item>@string/sms_type_option_receive</item>
-        <item>@string/sms_type_option_send</item>
-    </string-array>
-
-    <!--电话类型-->
-    <string-array name="call_type_option">
-        <item>@string/call_type_option_missed</item>
-        <item>@string/call_type_option_call_out</item>
-        <item>@string/call_type_option_received</item>
     </string-array>
 
     <!--克隆类型-->
@@ -102,28 +68,6 @@
     <string-array name="app_type_option">
         <item>@string/app_type_option_user</item>
         <item>@string/app_type_option_system</item>
-    </string-array>
-
-    <!--任务类型-->
-    <string-array name="task_type_option">
-        <item>@string/task_type_option_mine</item>
-        <item>@string/task_type_option_fixed</item>
-    </string-array>
-
-    <string-array name="MailType">
-        <item>\@qq.com</item>
-        <item>\@foxmail.com</item>
-        <item>\@exmail.qq.com</item>
-        <item>\@gmail.com</item>
-        <item>\@yeah.net</item>
-        <item>\@163.com</item>
-        <item>\@126.com</item>
-        <item>\@sina.com</item>
-        <item>\@sina.cn</item>
-        <item>\@139.com</item>
-        <item>\@189.cn</item>
-        <item>\@icloud.com</item>
-        <item>@string/other_mail_type</item><!--注意这里不能修改-->
     </string-array>
 
     <string-array name="charsets">

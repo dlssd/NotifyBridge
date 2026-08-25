@@ -1,39 +1,19 @@
 package cn.ppps.forwarder.core
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.viewbinding.ViewBinding
-import cn.ppps.forwarder.R
-import cn.ppps.forwarder.utils.XToastUtils
-import com.xuexiang.xrouter.annotation.AutoWired
-import com.xuexiang.xrouter.annotation.Router
-import com.xuexiang.xrouter.launcher.XRouter
-import com.xuexiang.xutil.common.StringUtils
+import cn.ppps.forwarder.activity.MainActivity
 
 /**
- * https://xuexiangjys.club/xpage/transfer?pageName=xxxxx&....
- * applink的中转
- *
- * @author xuexiang
- * @since 2019-07-06 9:37
+ * 保留旧类名用于兼容，但不再提供按 pageName 打开任意 XPage 的路由能力。
  */
-@Router(path = "/xpage/transfer")
 class XPageTransferActivity : BaseActivity<ViewBinding?>() {
-
-    @JvmField
-    @AutoWired(name = "pageName")
-    var pageName: Nothing? = null
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        XRouter.getInstance().inject(this)
-        if (!StringUtils.isEmpty(pageName)) {
-            if (openPage(pageName, intent.extras) == null) {
-                XToastUtils.error(getString(R.string.page_not_found))
-                finish()
-            }
-        } else {
-            XToastUtils.error(getString(R.string.page_not_found))
-            finish()
-        }
+        startActivity(Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        })
+        finish()
     }
 }

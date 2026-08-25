@@ -12,6 +12,7 @@ import androidx.room.Update
 import androidx.sqlite.db.SupportSQLiteQuery
 import cn.ppps.forwarder.database.entity.Logs
 import cn.ppps.forwarder.database.entity.LogsAndRuleAndSender
+import cn.ppps.forwarder.database.entity.RecentForwardRecord
 import io.reactivex.Completable
 import io.reactivex.Single
 
@@ -72,4 +73,21 @@ interface LogsDao {
     @Transaction
     @RawQuery(observedEntities = [Logs::class])
     fun getLogsRaw(query: SupportSQLiteQuery): List<Logs>
+
+    @Query(
+        """
+        SELECT Msg.`from` AS source_package,
+               Msg.sim_info AS notification_title,
+               Msg.content AS notification_content,
+               Logs.time AS forward_time,
+               Logs.forward_status AS forward_status
+        FROM Logs
+        INNER JOIN Msg ON Msg.id = Logs.msg_id
+        INNER JOIN Sender ON Sender.id = Logs.sender_id
+        WHERE Msg.type = 'app' AND Sender.type = :senderType
+        ORDER BY Logs.id DESC
+        LIMIT :limit
+        """
+    )
+    fun getRecentAppForwards(senderType: Int, limit: Int): List<RecentForwardRecord>
 }

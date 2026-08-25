@@ -4,9 +4,6 @@ import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import cn.ppps.forwarder.R
-import cn.ppps.forwarder.utils.STATUS_OFF
-import cn.ppps.forwarder.utils.task.TaskUtils
 import kotlinx.parcelize.Parcelize
 import java.util.Date
 
@@ -22,18 +19,4 @@ data class Task(
     @ColumnInfo(name = "status", defaultValue = "1") var status: Int = 1, // 任务状态
     @ColumnInfo(name = "last_exec_time") var lastExecTime: Date = Date(), // 上次执行时间
     @ColumnInfo(name = "next_exec_time") var nextExecTime: Date = Date(), // 下次执行时间
-) : Parcelable {
-
-    val imageId: Int
-        get() = TaskUtils.getTypeImageId(type)
-
-    val greyImageId: Int
-        get() = TaskUtils.getTypeGreyImageId(type)
-
-    val statusImageId: Int
-        get() = when (status) {
-            STATUS_OFF -> R.drawable.ic_stop
-            else -> R.drawable.ic_start
-        }
-
-}
+) : Parcelable

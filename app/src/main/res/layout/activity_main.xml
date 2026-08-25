@@ -27,7 +27,7 @@
         app:tabBackground="@null"
         app:tabGravity="fill"
         app:tabIndicatorColor="@color/xui_config_color_transparent"
-        app:tabMinWidth="300dp"
+        app:tabMinWidth="0dp"
         app:tabMode="fixed"
         app:tabPaddingTop="2dp"
         app:tabTextAppearance="@style/TabText.Explain" />

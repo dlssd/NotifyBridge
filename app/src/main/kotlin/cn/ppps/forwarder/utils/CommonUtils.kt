@@ -23,11 +23,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
 import cn.ppps.forwarder.App
 import cn.ppps.forwarder.App.Companion.APP_TAG_MAP
-import cn.ppps.forwarder.App.Companion.BATTERY_TAG_MAP
 import cn.ppps.forwarder.App.Companion.CALL_TAG_MAP
 import cn.ppps.forwarder.App.Companion.COMMON_TAG_MAP
-import cn.ppps.forwarder.App.Companion.LOCATION_TAG_MAP
-import cn.ppps.forwarder.App.Companion.NETWORK_TAG_MAP
 import cn.ppps.forwarder.App.Companion.SMS_TAG_MAP
 import cn.ppps.forwarder.R
 import cn.ppps.forwarder.core.webview.AgentWebActivity
@@ -247,14 +244,6 @@ class CommonUtils private constructor() {
             return regex.matches(url)
         }
 
-        //是否合法的URL Scheme
-        fun checkUrlScheme(url: String?, emptyResult: Boolean = false): Boolean {
-            if (url.isNullOrEmpty()) return emptyResult
-
-            val regex = Regex("^[a-zA-Z\\d]+://\\S+\$")
-            return regex.matches(url)
-        }
-
         //是否合法的IP地址
         fun checkIP(ip: String): String {
             if (TextUtils.isEmpty(ip)) return "Neither"
@@ -282,11 +271,6 @@ class CommonUtils private constructor() {
             if (TextUtils.isEmpty(port)) return false
             val pattenPort = Pattern.compile("^((6[0-4]\\d{3}|65[0-4]\\d{2}|655[0-2]\\d|6553[0-5])|[0-5]?\\d{0,4})$")
             return pattenPort.matcher(port).matches()
-        }
-
-        fun checkEmail(email: String): Boolean {
-            val emailRegex = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\$")
-            return emailRegex.matches(email)
         }
 
         //是否启用通知监听服务
@@ -368,13 +352,6 @@ class CommonUtils private constructor() {
                 else -> CALL_TAG_MAP + SMS_TAG_MAP + APP_TAG_MAP
             }.toMutableMap()
 
-            if (SettingUtils.enableLocation) {
-                allButtons += LOCATION_TAG_MAP
-            }
-            if (scene == "all") {
-                allButtons += BATTERY_TAG_MAP
-                allButtons += NETWORK_TAG_MAP
-            }
             allButtons += COMMON_TAG_MAP
 
             val btnBackground = getDrawable(R.drawable.rounded_button)

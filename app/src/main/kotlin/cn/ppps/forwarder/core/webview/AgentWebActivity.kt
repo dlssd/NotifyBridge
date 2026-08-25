@@ -7,9 +7,6 @@ import android.view.KeyEvent
 import androidx.appcompat.app.AppCompatActivity
 import cn.ppps.forwarder.R
 import cn.ppps.forwarder.utils.XToastUtils
-import com.xuexiang.xrouter.facade.Postcard
-import com.xuexiang.xrouter.facade.callback.NavCallback
-import com.xuexiang.xrouter.launcher.XRouter
 import com.xuexiang.xui.widget.slideback.SlideBack
 
 /**
@@ -26,21 +23,14 @@ class AgentWebActivity : AppCompatActivity() {
             .haveScroll(true)
             .callBack { finish() }
             .register()
-        val uri = intent.data
-        if (uri != null) {
-            XRouter.getInstance().build(uri).navigation(this, object : NavCallback() {
-                override fun onArrival(postcard: Postcard) {
-                    finish()
-                }
-
-                override fun onLost(postcard: Postcard) {
-                    loadUrl(uri.toString())
-                }
-            })
-        } else {
-            val url = intent.getStringExtra(AgentWebFragment.KEY_URL)
-            loadUrl(url)
+        // NotifyBridge 的内置浏览器只接受应用内通过 goWeb() 传入的显式 URL。
+        // 不再把外部 data URI 交给 XRouter，避免 /xpage/transfer 打开任意 @Page 页面。
+        if (intent.data != null) {
+            XToastUtils.error(getString(R.string.data_error))
+            finish()
+            return
         }
+        loadUrl(intent.getStringExtra(AgentWebFragment.KEY_URL))
     }
 
     private fun loadUrl(url: String?) {

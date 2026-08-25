@@ -73,7 +73,7 @@ class RuleRecyclerAdapter(
             val icon = when (rule.type) {
                 "sms" -> R.drawable.auto_task_icon_sms
                 "call" -> R.drawable.auto_task_icon_incall
-                "app" -> R.drawable.auto_task_icon_start_activity
+                "app" -> R.drawable.auto_task_icon_notification
                 else -> R.drawable.auto_task_icon_sms
             }
             image.setImageResource(icon)

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/notifybridge_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/notifybridge_hero"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/colorPrimaryDark"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/notifybridge_flow"
+                    android:textColor="@color/notifybridge_text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/home_intro"
+                    android:textColor="@color/notifybridge_text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/NotifyBridge.SectionTitle"
+            android:text="@string/home_runtime_status" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/row_permission"
+                    style="@style/NotifyBridge.StatusRow">
+
+                    <TextView
+                        style="@style/NotifyBridge.StatusLabel"
+                        android:text="@string/home_notification_access" />
+
+                    <TextView
+                        android:id="@+id/status_permission"
+                        style="@style/NotifyBridge.StatusValue"
+                        tools:text="已启用" />
+                </LinearLayout>
+
+                <View style="@style/NotifyBridge.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/row_service"
+                    style="@style/NotifyBridge.StatusRow">
+
+                    <TextView
+                        style="@style/NotifyBridge.StatusLabel"
+                        android:text="@string/home_background_service" />
+
+                    <TextView
+                        android:id="@+id/status_service"
+                        style="@style/NotifyBridge.StatusValue"
+                        tools:text="运行中" />
+                </LinearLayout>
+
+                <View style="@style/NotifyBridge.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/row_bark"
+                    style="@style/NotifyBridge.StatusRow">
+
+                    <TextView
+                        style="@style/NotifyBridge.StatusLabel"
+                        android:text="@string/home_bark_status" />
+
+                    <TextView
+                        android:id="@+id/status_bark"
+                        style="@style/NotifyBridge.StatusValue"
+                        android:text="@string/status_checking" />
+                </LinearLayout>
+
+                <View style="@style/NotifyBridge.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/row_battery"
+                    style="@style/NotifyBridge.StatusRow">
+
+                    <TextView
+                        style="@style/NotifyBridge.StatusLabel"
+                        android:text="@string/home_battery_status" />
+
+                    <TextView
+                        android:id="@+id/status_battery"
+                        style="@style/NotifyBridge.StatusValue"
+                        tools:text="后台运行已就绪" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/NotifyBridge.SectionTitle"
+            android:text="@string/home_listening_apps" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_rules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/rules_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/notifybridge_text_secondary"
+                    android:textSize="13sp"
+                    tools:text="2 条规则正在监听" />
+
+                <TextView
+                    android:id="@+id/rules_empty"
+                    style="@style/NotifyBridge.EmptyText"
+                    android:text="@string/home_no_rules" />
+
+                <LinearLayout
+                    android:id="@+id/rules_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/NotifyBridge.ActionText"
+                    android:text="@string/home_manage_rules" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/NotifyBridge.SectionTitle"
+            android:text="@string/home_recent_forwards" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_recent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/recent_empty"
+                    style="@style/NotifyBridge.EmptyText"
+                    android:text="@string/home_no_recent" />
+
+                <LinearLayout
+                    android:id="@+id/recent_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/NotifyBridge.ActionText"
+                    android:text="@string/home_view_logs" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

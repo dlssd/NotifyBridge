@@ -8,7 +8,6 @@ plugins {
     id 'kotlin-kapt'
     id 'kotlin-parcelize'
     id 'img-optimizer'
-    id 'com.yanzhenjie.andserver'
     //AspectJX: https://github.com/wurensen/gradle_plugin_android_aspectjx
     //id "io.github.wurensen.android-aspectjx" version "3.3.2"
 }
@@ -184,18 +183,10 @@ android {
     }
     def abiCodes = ['universal': 1, 'armeabi-v7a': 2, 'arm64-v8a': 3, 'x86': 4, 'x86_64': 5]
     packagingOptions {
-        //去除FrpcLib的so，用时下载并动态加载
-        if (excludeFrpclib.toBoolean()) {
-            exclude 'lib/armeabi-v7a/libgojni.so'
-            exclude 'lib/arm64-v8a/libgojni.so'
-            exclude 'lib/x86/libgojni.so'
-            exclude 'lib/x86_64/libgojni.so'
-        }
         jniLibs {
             excludes += ["kotlin/**"]
         }
         resources {
-            merge 'META-INF/mailcap'
             pickFirst 'META-INF/LICENSE.md'
             pickFirst 'META-INF/NOTICE.md'
             excludes += ['META-INF/DEPENDENCIES.txt', 'META-INF/LICENSE.txt', 'META-INF/NOTICE.txt', 'META-INF/NOTICE', 'META-INF/LICENSE', 'META-INF/DEPENDENCIES', 'META-INF/notice.txt', 'META-INF/license.txt', 'META-INF/dependencies.txt', 'META-INF/LGPL2.1']
@@ -277,12 +268,6 @@ tasks.withType(Test).configureEach {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    //frpc
-    implementation files('libs/frpclib.aar')
-
-    //MQTT协议
-    implementation("org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5")
-
     testImplementation deps.junit
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     androidTestImplementation deps.espresso.core
@@ -374,42 +359,9 @@ dependencies {
     //语种切换框架：https://github.com/getActivity/MultiLanguages
     implementation 'com.github.getActivity:MultiLanguages:10.2'
 
-    // https://jakartaee.github.io/mail-api/Android
-    implementation "com.sun.mail:jakarta.mail:2.0.2"
-    implementation "com.sun.activation:jakarta.activation:2.0.1"
-
-    //国密算法SM4 的JAVA实现(基于BC实现)
-    def bouncycastle_version = '1.77'
-    //noinspection GradleDependency
-    api "org.bouncycastle:bcprov-jdk18on:$bouncycastle_version"
-    //邮件 S/MIME 加密和签名
-    //implementation "org.spongycastle:bcmail-jdk18on:$bouncycastle_version" //Android下报错
-    //noinspection GradleDependency
-    implementation "org.bouncycastle:bcpkix-jdk18on:$bouncycastle_version"
-    //implementation "org.bouncycastle:bctls-jdk18on:$bouncycastle_version"
-    //邮件 PGP 加密和签名
-    //implementation "org.bouncycastle:bcpg-jdk18on:$bouncycastle_version" //Thunderbird无法解密
-    //PGPainless: https://github.com/pgpainless/pgpainless
-    //noinspection GradleDependency
-    implementation 'org.pgpainless:pgpainless-core:1.6.7'
-    //OpenKeychain OpenPGP API：https://github.com/open-keychain/openpgp-api
-    implementation 'org.sufficientlysecure:openpgp-api:10.0'
-
     //Android Keep Alive(安卓保活)，Cactus 集成双进程前台服务，JobScheduler，onePix(一像素)，WorkManager，无声音乐
     //https://github.com/gyf-dev/Cactus
     implementation 'com.gyf.cactus:cactus:1.1.3-beta13'
-
-    //HTTP服务器：https://github.com/yanzhenjie/AndServer
-    implementation 'cn.ppps.andserver:api:2.1.12'
-    kapt 'cn.ppps.andserver:processor:2.1.12'
-
-    //Location 是一个通过 Android 自带的 LocationManager 来实现的定位功能：https://github.com/jenly1314/Location
-    implementation 'com.github.pppscn:location:1.0.0'
-
-    //Partial implementation of Quartz Cron Java for Android: https://github.com/gatewayapps/crondroid
-    implementation 'gatewayapps.crondroid:crondroid:1.0.0'
-    //Java Parser For Cron Expressions: https://github.com/grahamar/cron-parser
-    implementation 'net.redhogs.cronparser:cron-parser-core:3.5'
 
     //侧边栏菜单：https://github.com/yarolegovich/SlidingRootNav
     implementation 'com.yarolegovich:sliding-root-nav:1.1.1'

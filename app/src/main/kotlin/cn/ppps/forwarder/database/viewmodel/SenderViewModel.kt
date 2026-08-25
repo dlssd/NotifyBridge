@@ -9,6 +9,7 @@ import androidx.paging.cachedIn
 import cn.ppps.forwarder.database.dao.SenderDao
 import cn.ppps.forwarder.database.entity.Sender
 import cn.ppps.forwarder.database.ext.ioThread
+import cn.ppps.forwarder.utils.TYPE_BARK
 import kotlinx.coroutines.flow.Flow
 
 class SenderViewModel(private val dao: SenderDao) : ViewModel() {
@@ -26,7 +27,7 @@ class SenderViewModel(private val dao: SenderDao) : ViewModel() {
             initialLoadSize = 10
         )
     ) {
-        dao.pagingSource(status)
+        dao.pagingSource(status, TYPE_BARK)
     }.flow.cachedIn(viewModelScope)
 
     fun insertOrUpdate(sender: Sender) = ioThread {

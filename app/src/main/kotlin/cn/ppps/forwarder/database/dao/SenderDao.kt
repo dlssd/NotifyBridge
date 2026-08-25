@@ -50,8 +50,11 @@ interface SenderDao {
     @Query("SELECT count(*) FROM Sender where type=:type and status=:status")
     fun count(type: String, status: Int): Single<Int>
 
-    @Query("SELECT * FROM Sender where status=:status ORDER BY id DESC")
-    fun pagingSource(status: Int): PagingSource<Int, Sender>
+    @Query("SELECT * FROM Sender where status=:status and type=:type ORDER BY id DESC")
+    fun pagingSource(status: Int, type: Int): PagingSource<Int, Sender>
+
+    @Query("SELECT COUNT(*) FROM Sender where status=1 and type=:type")
+    fun countEnabledByType(type: Int): Int
 
     @Query("SELECT * FROM Sender ORDER BY id DESC")
     fun getAll(): Single<List<Sender>>
