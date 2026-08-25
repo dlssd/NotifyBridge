@@ -10,7 +10,6 @@ import androidx.sqlite.db.SimpleSQLiteQuery
 import cn.ppps.forwarder.database.dao.MsgDao
 import cn.ppps.forwarder.database.entity.MsgAndLogs
 import cn.ppps.forwarder.database.ext.ioThread
-import cn.ppps.forwarder.utils.Log
 import com.xuexiang.xutil.data.DateUtils
 import kotlinx.coroutines.flow.Flow
 
@@ -44,7 +43,6 @@ class MsgViewModel(private val dao: MsgDao) : ViewModel() {
                 append(" ORDER BY id DESC")
             }
 
-            //Log.d("MsgViewModel", "sql: $sb")
             val query = SimpleSQLiteQuery(sb.toString())
             dao.pagingSource(query)
         }
@@ -63,7 +61,6 @@ class MsgViewModel(private val dao: MsgDao) : ViewModel() {
             }
         }
 
-        Log.d("MsgViewModel", "sql: $sb")
         val query = SimpleSQLiteQuery(sb.toString())
         dao.deleteAll(query)
     }

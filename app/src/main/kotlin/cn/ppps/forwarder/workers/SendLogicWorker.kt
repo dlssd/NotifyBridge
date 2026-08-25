@@ -49,7 +49,7 @@ class SendLogicWorker(context: Context, params: WorkerParameters) : CoroutineWor
             if (logId > 0L) {
                 Core.logs.updateStatus(logId, 0, "SendLogicWorker failed before Bark completion")
             }
-            Log.e("SendLogicWorker", "SendLogicWorker failed: ${exception.javaClass.simpleName}: ${exception.message}")
+            Log.e("SendLogicWorker", "SendLogicWorker failed: ${exception.javaClass.simpleName}")
             return@withContext Result.failure()
         }
     }

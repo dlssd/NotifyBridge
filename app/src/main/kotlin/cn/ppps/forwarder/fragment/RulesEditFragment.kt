@@ -363,7 +363,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                 R.id.btn_save -> {
                     val ruleNew = checkForm()
                     if (isClone) ruleNew.id = 0
-                    Log.d(TAG, ruleNew.toString())
+                    Log.d(TAG, "Saving rule: id=${ruleNew.id} type=${ruleNew.type}")
                     viewModel.insertOrUpdate(ruleNew)
                     XToastUtils.success(R.string.tipSaveSuccess)
                     popToBack()
@@ -372,8 +372,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
             }
         } catch (e: Exception) {
             XToastUtils.error(e.message.toString())
-            e.printStackTrace()
-            Log.e(TAG, e.toString())
+            Log.e(TAG, "Rule action failed: ${e.javaClass.simpleName}")
         }
     }
 
@@ -436,7 +435,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
             override fun onDragFinished() {
                 senderListSelected = senderRecyclerAdapter.itemList
                 //senderRecyclerAdapter.notifyDataSetChanged()
-                Log.d(TAG, "onDragFinished: $senderListSelected")
+                Log.d(TAG, "Sender order updated: count=${senderListSelected.size}")
             }
         })
         val senderTouchHelper = ItemTouchHelper(senderMoveCallback)
@@ -553,12 +552,11 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
             override fun onSubscribe(d: Disposable) {}
 
             override fun onError(e: Throwable) {
-                e.printStackTrace()
-                Log.e(TAG, e.toString())
+                Log.e(TAG, "Unable to load rule: ${e.javaClass.simpleName}")
             }
 
             override fun onSuccess(rule: Rule) {
-                Log.d(TAG, rule.senderList.toString())
+                Log.d(TAG, "Rule loaded: id=${rule.id} senderCount=${rule.senderList.size}")
                 rule.senderList.forEach {
                     if (it.type == TYPE_BARK) {
                         senderId = it.id
@@ -567,7 +565,6 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                         // 历史非 Bark 关联不在 UI 中展示，但保存时原样保留。
                         hiddenLegacySenderList.add(it)
                     }
-                    Log.d(TAG, it.toString())
                 }
 
                 if (isClone) {
@@ -576,8 +573,6 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                 } else {
                     titleBar?.setSubTitle(getString(R.string.edit_rule))
                 }
-                Log.d(TAG, rule.toString())
-
                 checkSenderLogicShow()
                 binding!!.rgSenderLogic.check(rule.getSenderLogicCheckId())
                 binding!!.rgSimSlot.check(rule.getSimSlotCheckId())
@@ -742,7 +737,6 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
         var lineNum = 1
         val lineArray = ruleStr?.split("\\n".toRegex())?.toTypedArray()
         for (line in lineArray!!) {
-            Log.d(TAG, line)
             if (!line.matches(regex)) return lineNum
             lineNum++
         }
@@ -891,7 +885,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                         SendUtils.sendMsgSender(msgInfo, rule)
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        Log.e(TAG, e.toString())
+                        Log.e(TAG, "Invalid replacement regex: ${e.javaClass.simpleName}")
                         LiveEventBus.get(EVENT_TOAST_ERROR, String::class.java).post(e.message.toString())
                     }
                 }.start()

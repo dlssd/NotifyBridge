@@ -79,12 +79,6 @@ abstract class AppDatabase : RoomDatabase() {
                     MIGRATION_21_22,
                 )
 
-            /*if (BuildConfig.DEBUG) {
-                builder.setQueryCallback({ sqlQuery, bindArgs ->
-                    println("SQL_QUERY: $sqlQuery\nBIND_ARGS: $bindArgs")
-                }, Executors.newSingleThreadExecutor())
-            }*/
-
             return builder.build()
         }
 

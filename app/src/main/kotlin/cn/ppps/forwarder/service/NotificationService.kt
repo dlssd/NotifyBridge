@@ -166,7 +166,7 @@ class NotificationService : NotificationListenerService() {
             WorkManager.getInstance(applicationContext).enqueue(request)
 
         } catch (e: Exception) {
-            Log.e(TAG, "Parsing Notification failed: " + e.message.toString())
+            Log.e(TAG, "Parsing notification failed: ${e.javaClass.simpleName}")
         }
 
     }

@@ -30,8 +30,7 @@ class PhoneUtils private constructor() {
             return try {
                 Settings.Secure.getString(XUtil.getContentResolver(), "bluetooth_name")
             } catch (e: Exception) {
-                e.printStackTrace()
-                Log.e(TAG, "getDeviceName:", e)
+                Log.e(TAG, "getDeviceName: ${e.javaClass.simpleName}")
                 Build.BRAND + " " + Build.MODEL
             }
         }
@@ -58,7 +57,7 @@ class PhoneUtils private constructor() {
                     selectionArgs.add("%$name%")
                 }
                 Log.d(TAG, "selection = $selection")
-                Log.d(TAG, "selectionArgs = $selectionArgs")
+                Log.d(TAG, "contact query argument count=${selectionArgs.size}")
 
                 val cursor = Core.app.contentResolver.query(
                     ContactsContract.CommonDataKinds.Phone.CONTENT_URI, null, selection, selectionArgs.toTypedArray(), ContactsContract.CommonDataKinds.Phone.SORT_KEY_PRIMARY
@@ -79,7 +78,6 @@ class PhoneUtils private constructor() {
                             cursor.getString(displayNameIndex),  //姓名
                             cursor.getString(mobileNoIndex),  //号码
                         )
-                        Log.d(TAG, contactInfo.toString())
                         contactInfoList.add(contactInfo)
                         if (limit == 1) {
                             cursor.close()
@@ -89,7 +87,7 @@ class PhoneUtils private constructor() {
                     if (!cursor.isClosed) cursor.close()
                 }
             } catch (e: java.lang.Exception) {
-                Log.e(TAG, "getContactInfoList:", e)
+                Log.e(TAG, "getContactInfoList: ${e.javaClass.simpleName}")
             }
 
             return contactInfoList
@@ -110,7 +108,6 @@ class PhoneUtils private constructor() {
                         val response = client.newCall(request).execute()
                         if (response.isSuccessful) {
                             val responseData = response.body()?.string()
-                            Log.i(TAG, "getPhoneArea: $responseData")
                             if (responseData != null) {
                                 val jsonObject = JSONObject(responseData)
                                 val data = jsonObject.getJSONObject("data")
@@ -121,7 +118,7 @@ class PhoneUtils private constructor() {
                             }
                         }
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        Log.e(TAG, "getPhoneArea: ${e.javaClass.simpleName}")
                     }
                 }
                 job.join() // 等待协程执行完毕

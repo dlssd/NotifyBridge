@@ -15,7 +15,6 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.DownloadListener
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -29,7 +28,6 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.PopupMenu
 import androidx.fragment.app.Fragment
-import cn.ppps.forwarder.App
 import cn.ppps.forwarder.R
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.XToastUtils
@@ -37,17 +35,9 @@ import com.just.agentweb.action.PermissionInterceptor
 import com.just.agentweb.core.AgentWeb
 import com.just.agentweb.core.client.MiddlewareWebChromeBase
 import com.just.agentweb.core.client.MiddlewareWebClientBase
-import com.just.agentweb.core.client.WebListenerManager
 import com.just.agentweb.core.web.AbsAgentWebSettings
-import com.just.agentweb.core.web.AgentWebConfig
 import com.just.agentweb.core.web.IAgentWebSettings
-import com.just.agentweb.download.AgentWebDownloader.Extra
-import com.just.agentweb.download.DefaultDownloadImpl
-import com.just.agentweb.download.DownloadListenerAdapter
-import com.just.agentweb.download.DownloadingService
-import com.just.agentweb.utils.LogUtils
 import com.just.agentweb.widget.IWebLayout
-import com.xuexiang.xutil.net.JsonUtil
 
 /**
  * 通用WebView页面
@@ -70,7 +60,6 @@ class AgentWebFragment : Fragment(), FragmentKeyDown {
     private var mAgentWeb: AgentWeb? = null
     private var mMoreImageView: ImageView? = null
     private var mPopupMenu: PopupMenu? = null
-    private var mDownloadingService: DownloadingService? = null
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -106,10 +95,6 @@ class AgentWebFragment : Fragment(), FragmentKeyDown {
             .ready() //设置 WebSettings。
             //WebView载入该url地址的页面并显示。
             .go(url)
-        if (App.isDebug) {
-            AgentWebConfig.debug()
-        }
-
         // 得到 AgentWeb 最底层的控件
         addBackgroundChild(mAgentWeb!!.webCreator.webParentLayout)
         initView(view)
@@ -183,143 +168,14 @@ class AgentWebFragment : Fragment(), FragmentKeyDown {
          * @param action
          * @return true 该Url对应页面请求权限进行拦截 ，false 表示不拦截。
          */
-        Log.i(
-            TAG,
-            "mUrl:" + url + "  permission:" + JsonUtil.toJson(permissions) + " action:" + action
-        )
+        Log.i(TAG, "Web permission requested: count=${permissions.size} action=$action")
         false
     }
-    //=====================下载============================//
-    /**
-     * 更新于 AgentWeb 4.0.0，下载监听
-     */
-    protected var mDownloadListenerAdapter: DownloadListenerAdapter =
-        object : DownloadListenerAdapter() {
-            /**
-             *
-             * @param url                下载链接
-             * @param userAgent          UserAgent
-             * @param contentDisposition ContentDisposition
-             * @param mimetype           资源的媒体类型
-             * @param contentLength      文件长度
-             * @param extra              下载配置 ， 用户可以通过 Extra 修改下载icon ， 关闭进度条 ， 是否强制下载。
-             * @return true 表示用户处理了该下载事件 ， false 交给 AgentWeb 下载
-             */
-            override fun onStart(
-                url: String,
-                userAgent: String,
-                contentDisposition: String,
-                mimetype: String,
-                contentLength: Long,
-                extra: Extra,
-            ): Boolean {
-                LogUtils.i(TAG, "onStart:$url")
-                // 是否开启断点续传
-                extra.setOpenBreakPointDownload(true) //下载通知的icon
-                    .setIcon(R.drawable.ic_file_download_black_24dp) // 连接的超时时间
-                    .setConnectTimeOut(6000) // 以8KB位单位，默认60s ，如果60s内无法从网络流中读满8KB数据，则抛出异常
-                    .setBlockMaxTime(10 * 60 * 1000) // 下载的超时时间
-                    .setDownloadTimeOut(Long.MAX_VALUE) // 串行下载更节省资源哦
-                    .setParallelDownload(false) // false 关闭进度通知
-                    .setEnableIndicator(true) // 自定义请求头
-                    .addHeader("Cookie", "xx") // 下载完成自动打开
-                    .setAutoOpen(true).isForceDownload = true
-                return false
-            }
-
-            /**
-             *
-             * 不需要暂停或者停止下载该方法可以不必实现
-             * @param url
-             * @param downloadingService  用户可以通过 DownloadingService#shutdownNow 终止下载
-             */
-            override fun onBindService(url: String, downloadingService: DownloadingService) {
-                super.onBindService(url, downloadingService)
-                mDownloadingService = downloadingService
-                LogUtils.i(TAG, "onBindService:$url  DownloadingService:$downloadingService")
-            }
-
-            /**
-             * 回调onUnbindService方法，让用户释放掉 DownloadingService。
-             * @param url
-             * @param downloadingService
-             */
-            override fun onUnbindService(url: String, downloadingService: DownloadingService) {
-                super.onUnbindService(url, downloadingService)
-                mDownloadingService = null
-                LogUtils.i(TAG, "onUnbindService:$url")
-            }
-
-            /**
-             *
-             * @param url  下载链接
-             * @param loaded  已经下载的长度
-             * @param length    文件的总大小
-             * @param usedTime   耗时 ，单位ms
-             * 注意该方法回调在子线程 ，线程名 AsyncTask #XX 或者 AgentWeb # XX
-             */
-            override fun onProgress(url: String, loaded: Long, length: Long, usedTime: Long) {
-                val mProgress = (loaded / java.lang.Float.valueOf(length.toFloat()) * 100).toInt()
-                LogUtils.i(TAG, "onProgress:$mProgress")
-                super.onProgress(url, loaded, length, usedTime)
-            }
-
-            /**
-             *
-             * @param path 文件的绝对路径
-             * @param url  下载地址
-             * @param throwable    如果异常，返回给用户异常
-             * @return true 表示用户处理了下载完成后续的事件 ，false 默认交给AgentWeb 处理
-             */
-            override fun onResult(path: String, url: String, throwable: Throwable): Boolean {
-                //下载成功
-                //if (null == throwable) {
-                //do you work
-                //} else { //下载失败
-                //}
-                // true  不会发出下载完成的通知 , 或者打开文件
-                return false
-            }
-        }
-    /**
-     * AgentWeb 4.0.0 内部删除了 DownloadListener 监听 ，以及相关API ，将 Download 部分完全抽离出来独立一个库，
-     * 如果你需要使用 AgentWeb Download 部分 ， 请依赖上 compile 'com.just.agentweb:download:4.0.0 ，
-     * 如果你需要监听下载结果，请自定义 AgentWebSetting ， New 出 DefaultDownloadImpl，传入DownloadListenerAdapter
-     * 实现进度或者结果监听，例如下面这个例子，如果你不需要监听进度，或者下载结果，下面 setDownloader 的例子可以忽略。
-     * @return WebListenerManager
-     */
-    /**
-     * @return IAgentWebSettings
-     */
+    // About/external-link pages intentionally do not install AgentWeb's file downloader.
     val settings: IAgentWebSettings<*>
         get() = object : AbsAgentWebSettings() {
-            private val mAgentWeb: AgentWeb? = null
             override fun bindAgentWebSupport(agentWeb: AgentWeb) {
-                this.mAgentWeb = agentWeb
-            }
-
-            /**
-             * AgentWeb 4.0.0 内部删除了 DownloadListener 监听 ，以及相关API ，将 Download 部分完全抽离出来独立一个库，
-             * 如果你需要使用 AgentWeb Download 部分 ， 请依赖上 compile 'com.just.agentweb:download:4.0.0 ，
-             * 如果你需要监听下载结果，请自定义 AgentWebSetting ， New 出 DefaultDownloadImpl，传入DownloadListenerAdapter
-             * 实现进度或者结果监听，例如下面这个例子，如果你不需要监听进度，或者下载结果，下面 setDownloader 的例子可以忽略。
-             * @return WebListenerManager
-             */
-            override fun setDownloader(
-                webView: WebView,
-                downloadListener: DownloadListener?,
-            ): WebListenerManager {
-                return super.setDownloader(
-                    webView,
-                    DefaultDownloadImpl
-                        .create(
-                            requireActivity(),
-                            webView,
-                            mDownloadListenerAdapter,
-                            mDownloadListenerAdapter,
-                            this.mAgentWeb.permissionInterceptor
-                        )
-                )
+                // AgentWeb invokes this after creating the WebView. No extra support is needed.
             }
         }
     //===================WebChromeClient 和 WebViewClient===========================//
@@ -388,7 +244,7 @@ class AgentWebFragment : Fragment(), FragmentKeyDown {
         }
 
         override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
-            Log.i(TAG, "mUrl:$url onPageStarted  target:$url")
+            Log.i(TAG, "Web page started")
             timer[url] = System.currentTimeMillis()
             //if (url == url) {
             //    pageNavigator(View.GONE)
@@ -402,7 +258,7 @@ class AgentWebFragment : Fragment(), FragmentKeyDown {
             if (timer[url] != null) {
                 val overTime = System.currentTimeMillis()
                 val startTime = timer[url]
-                Log.i(TAG, "  page mUrl:" + url + "  used time:" + (overTime - startTime!!))
+                Log.i(TAG, "Web page finished: durationMs=${overTime - startTime!!}")
             }
         }
 

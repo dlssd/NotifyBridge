@@ -92,7 +92,6 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
                 val ruleListMatched: MutableList<Rule> = mutableListOf()
                 for (rule in ruleList) {
-                    Log.d(TAG, rule.toString())
                     if (rule.checkMsg(msgInfo)) ruleListMatched.add(rule)
                 }
                 if (ruleListMatched.isEmpty()) {
@@ -149,9 +148,8 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 if (activeLogId > 0L) {
                     Core.logs.updateStatus(activeLogId, 0, "SendWorker failed before Bark completion")
                 }
-                e.printStackTrace()
-                Log.e(TAG, "SendWorker error: ${e.message}")
-                return@withContext Result.failure(workDataOf("send" to e.message.toString()))
+                Log.e(TAG, "SendWorker error: ${e.javaClass.simpleName}")
+                return@withContext Result.failure(workDataOf("send" to "worker failed"))
             }
 
             return@withContext Result.success()

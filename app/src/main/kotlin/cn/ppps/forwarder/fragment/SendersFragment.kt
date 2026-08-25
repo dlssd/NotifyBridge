@@ -148,7 +148,7 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
     }
 
     override fun onItemClicked(view: View?, item: Sender) {
-        Log.e(TAG, item.toString())
+        Log.d(TAG, "Sender selected: id=${item.id} type=${item.type}")
         when (view?.id) {
             R.id.iv_copy -> {
                 PageOption.to(getFragment())
@@ -196,8 +196,7 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
                 .open(this)
             dialog.dismiss()
         } catch (e: Exception) {
-            e.printStackTrace()
-            Log.e(TAG, "onItemClick error: ${e.message}")
+            Log.e(TAG, "onItemClick error: ${e.javaClass.simpleName}")
             XToastUtils.error(e.message.toString())
         }
     }

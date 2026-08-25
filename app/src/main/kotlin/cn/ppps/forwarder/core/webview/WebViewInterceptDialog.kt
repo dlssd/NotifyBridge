@@ -54,8 +54,7 @@ class WebViewInterceptDialog : AppCompatActivity(), DialogInterface.OnDismissLis
             val intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
             return intent.scheme
         } catch (e: URISyntaxException) {
-            e.printStackTrace()
-            Log.e("WebViewInterceptDialog", e.toString())
+            Log.e("WebViewInterceptDialog", "Unable to open intercepted link: ${e.javaClass.simpleName}")
         }
         return ""
     }

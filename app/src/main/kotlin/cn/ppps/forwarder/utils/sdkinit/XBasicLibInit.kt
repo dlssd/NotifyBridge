@@ -60,21 +60,17 @@ class XBasicLibInit private constructor() {
         private fun initXHttp2(application: Application) {
             //初始化网络请求框架，必须首先执行
             XHttpSDK.init(application)
-            //需要调试的时候执行
-            if (App.isDebug) {
-                XHttpSDK.debug()
-            }
+            // HTTP bodies can contain Bark credentials and notification text. Keep the
+            // transport logger disabled even when the rest of the app is in debug mode.
             //设置网络请求的全局基础地址
             XHttpSDK.setBaseUrl("https://gitee.com/")
-            //设置自定义的日志打印拦截器
-            //XHttpSDK.debug(LoggingInterceptor())
             //设置动态参数添加拦截器
             //XHttpSDK.addInterceptor(CustomDynamicInterceptor())
             //请求失效校验拦截器
             //XHttpSDK.addInterceptor(CustomExpiredInterceptor())
             //设置全局超时时间
             XHttp.getInstance()
-                .debug(App.isDebug)
+                .debug(false)
                 .setCacheMode(CacheMode.NO_CACHE)
                 .setTimeout(SettingUtils.requestTimeout * 1000L) //单次超时时间
             //.setRetryCount(SettingUtils.requestRetryTimes) //超时重试的次数

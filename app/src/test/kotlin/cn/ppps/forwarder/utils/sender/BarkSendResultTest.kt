@@ -19,12 +19,14 @@ class BarkSendResultTest {
 
     @Test
     fun explicitBarkFailureIsNotWorkerSuccessOrRetry() {
-        val result = BarkSendResult.fromResponse("""{"code":400,"message":"invalid"}""")
+        val sensitiveMessage = "invalid device-key-123"
+        val result = BarkSendResult.fromResponse("""{"code":400,"message":"$sensitiveMessage"}""")
 
         assertEquals(BarkSendOutcome.BUSINESS_FAILURE, result.outcome)
         assertEquals(0, result.logStatus)
         assertFalse(result.isSuccess)
         assertFalse(result.shouldRetry)
+        assertFalse(result.detail.contains(sensitiveMessage))
     }
 
     @Test

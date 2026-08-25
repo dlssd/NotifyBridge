@@ -2,7 +2,6 @@ package cn.ppps.forwarder.core.webview
 
 import android.app.Activity
 import android.os.Handler
-import cn.ppps.forwarder.utils.Log
 import android.webkit.WebView
 import com.just.agentweb.core.web.AgentWebUIControllerImplBase
 import java.lang.ref.WeakReference
@@ -19,7 +18,6 @@ class UIController(activity: Activity) : AgentWebUIControllerImplBase() {
     private val mActivity: WeakReference<Activity> = WeakReference(activity)
     override fun onShowMessage(message: String, from: String) {
         super.onShowMessage(message, from)
-        Log.i(TAG, "message:$message")
     }
 
     override fun onSelectItemsPrompt(

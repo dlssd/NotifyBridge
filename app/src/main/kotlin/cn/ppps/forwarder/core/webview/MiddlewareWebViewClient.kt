@@ -51,20 +51,14 @@ import java.util.Locale
 open class MiddlewareWebViewClient : MiddlewareWebClientBase() {
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-        Log.i(
-            "Info",
-            "MiddlewareWebViewClient -- >  shouldOverrideUrlLoading:" + request.url.toString() + "  c:" + count++
-        )
+        Log.i("Info", "MiddlewareWebViewClient shouldOverrideUrlLoading: count=${count++}")
         return if (shouldOverrideUrlLoadingByApp(view, request.url.toString())) {
             true
         } else super.shouldOverrideUrlLoading(view, request)
     }
 
     override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
-        Log.i(
-            "Info",
-            "MiddlewareWebViewClient -- >  shouldOverrideUrlLoading:" + url + "  c:" + count++
-        )
+        Log.i("Info", "MiddlewareWebViewClient shouldOverrideUrlLoading: count=${count++}")
         return if (shouldOverrideUrlLoadingByApp(view, url)) {
             true
         } else super.shouldOverrideUrlLoading(view, url)

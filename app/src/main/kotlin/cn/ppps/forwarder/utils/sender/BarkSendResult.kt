@@ -33,9 +33,12 @@ data class BarkSendResult(
                 val result = Gson().fromJson(response, BarkResult::class.java)
                     ?: return BarkSendResult(BarkSendOutcome.PARSE_FAILURE, "Bark response was empty")
                 if (result.code == 200L) {
-                    BarkSendResult(BarkSendOutcome.SUCCESS, response)
+                    BarkSendResult(BarkSendOutcome.SUCCESS, "Bark request succeeded (code=200)")
                 } else {
-                    BarkSendResult(BarkSendOutcome.BUSINESS_FAILURE, response)
+                    BarkSendResult(
+                        BarkSendOutcome.BUSINESS_FAILURE,
+                        "Bark server rejected the request (code=${result.code})",
+                    )
                 }
             } catch (exception: Exception) {
                 BarkSendResult(

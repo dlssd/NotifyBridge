@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.viewbinding.ViewBinding
 import cn.ppps.forwarder.App
-import com.umeng.analytics.MobclickAgent
 import com.xuexiang.xpage.base.XPageActivity
 import com.xuexiang.xpage.base.XPageFragment
 import com.xuexiang.xpage.core.PageOption
@@ -95,15 +94,6 @@ abstract class BaseFragment<Binding : ViewBinding?> : XPageFragment() {
         binding = null
     }
 
-    override fun onResume() {
-        super.onResume()
-        MobclickAgent.onPageStart(pageName)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        MobclickAgent.onPageEnd(pageName)
-    }
     //==============================页面跳转api===================================//
     /**
      * 打开一个新的页面【建议只在主tab页使用】

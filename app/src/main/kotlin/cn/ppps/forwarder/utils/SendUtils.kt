@@ -96,7 +96,7 @@ object SendUtils {
         try {
             val sender = rule.senderList[senderIndex]
             if (sender.status != 1) {
-                Log.d(TAG, "sender = $sender is disabled")
+                Log.d(TAG, "senderId=${sender.id} is disabled")
                 updateLogs(logId, 0, getString(R.string.sender_disabled))
                 senderLogic(0, msgInfo, rule, senderIndex, msgId)
                 return
@@ -122,9 +122,8 @@ object SendUtils {
             val settingVo = Gson().fromJson(sender.jsonSetting, BarkSetting::class.java)
             BarkUtils.sendMsg(settingVo, msgInfo, rule, senderIndex, logId, msgId)
         } catch (e: Exception) {
-            e.printStackTrace()
-            Log.e(TAG, "sendMsgSender: ${e.message}")
-            updateLogs(logId, 0, e.message.toString())
+            Log.e(TAG, "sendMsgSender: ${e.javaClass.simpleName}")
+            updateLogs(logId, 0, "Bark request setup failed")
             senderLogic(0, msgInfo, rule, senderIndex, msgId)
         }
     }
@@ -153,7 +152,7 @@ object SendUtils {
             }
             throw exception
         } catch (exception: Exception) {
-            Log.e(TAG, "sendMsgSenderAwait: ${exception.javaClass.simpleName}: ${exception.message}")
+            Log.e(TAG, "sendMsgSenderAwait: ${exception.javaClass.simpleName}")
             BarkSendResult.configurationFailure(
                 "Bark request setup failed: ${exception.javaClass.simpleName}",
             )

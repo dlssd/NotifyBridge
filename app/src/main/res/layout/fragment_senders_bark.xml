@@ -81,11 +81,23 @@
                     android:id="@+id/et_server"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:inputType="textPassword"
                     android:singleLine="true"
                     app:met_errorMessage="@string/bark_server_error"
                     app:met_passWordButton="true"
                     app:met_regexp="@string/bark_server_regex"
                     app:met_validateOnFocusLost="true" />
+
+                <TextView
+                    android:id="@+id/tv_server_security_warning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/bark_http_insecure_warning"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/text_size_mini"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
 
             </LinearLayout>
 
@@ -388,6 +400,7 @@
                     android:layout_marginStart="5dp"
                     android:layout_weight="1"
                     android:hint="@string/bark_encryption_key_tips"
+                    android:inputType="textPassword"
                     android:singleLine="true"
                     app:met_clearButton="true"
                     app:met_passWordButton="true" />
@@ -413,6 +426,7 @@
                     android:layout_marginStart="5dp"
                     android:layout_weight="1"
                     android:hint="@string/bark_encryption_iv_tips"
+                    android:inputType="textPassword"
                     android:singleLine="true"
                     app:met_clearButton="true"
                     app:met_passWordButton="true" />

@@ -78,8 +78,6 @@ class AppListSpinnerAdapter<T> : BaseEditSpinnerAdapter<T>, EditSpinnerFilter {
 
     override fun onFilter(keyword: String): Boolean {
         mDisplayData.clear()
-        Log.d("AppListSpinnerAdapter", "keyword = $keyword")
-        Log.d("AppListSpinnerAdapter", "mIndexs.indices = ${mIndexs.indices}")
         if (TextUtils.isEmpty(keyword)) {
             initDisplayData(mDataSource)
             for (i in mIndexs.indices) {
@@ -98,11 +96,9 @@ class AppListSpinnerAdapter<T> : BaseEditSpinnerAdapter<T>, EditSpinnerFilter {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
-                Log.e("AppListSpinnerAdapter", "onFilter: ${e.message}")
+                Log.e("AppListSpinnerAdapter", "onFilter: ${e.javaClass.simpleName}")
             }
         }
-        Log.d("AppListSpinnerAdapter", "mDisplayData = $mDisplayData")
         notifyDataSetChanged()
         return mDisplayData.size > 0
     }

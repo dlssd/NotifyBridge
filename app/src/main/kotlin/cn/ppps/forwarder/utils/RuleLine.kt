@@ -33,14 +33,14 @@ class RuleLine(line: String, lineNum: Int, beforeRuleLine: RuleLine?) {
         val CHECK_LIST: MutableList<String> = ArrayList()
 
         const val TAG = "RuleLine"
-        private var START_LOG = true
+        private var START_LOG = false
         fun startLog(startLog: Boolean) {
             START_LOG = startLog
         }
 
         fun logg(msg: String?) {
             if (START_LOG) {
-                Log.i(TAG, msg!!)
+                Log.i(TAG, "Rule parser trace event")
             }
         }
 

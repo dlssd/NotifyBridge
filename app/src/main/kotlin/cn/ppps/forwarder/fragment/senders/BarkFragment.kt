@@ -4,6 +4,7 @@ import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.viewModels
 import com.google.gson.Gson
 import cn.ppps.forwarder.App.Companion.BARK_ENCRYPTION_ALGORITHM_MAP
@@ -19,6 +20,8 @@ import cn.ppps.forwarder.entity.MsgInfo
 import cn.ppps.forwarder.entity.setting.BarkSetting
 import cn.ppps.forwarder.utils.CommonUtils
 import cn.ppps.forwarder.utils.EVENT_TOAST_ERROR
+import cn.ppps.forwarder.utils.EndpointSecurity
+import cn.ppps.forwarder.utils.EndpointTransport
 import cn.ppps.forwarder.utils.KEY_SENDER_CLONE
 import cn.ppps.forwarder.utils.KEY_SENDER_ID
 import cn.ppps.forwarder.utils.KEY_SENDER_TEST
@@ -140,8 +143,7 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
             override fun onSubscribe(d: Disposable) {}
 
             override fun onError(e: Throwable) {
-                e.printStackTrace()
-                Log.e(TAG, "onError:$e")
+                Log.e(TAG, "Unable to load Bark sender: ${e.javaClass.simpleName}")
             }
 
             override fun onSuccess(sender: Sender) {
@@ -154,9 +156,9 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
                 binding!!.etName.setText(sender.name)
                 binding!!.sbEnable.isChecked = sender.status == 1
                 val settingVo = Gson().fromJson(sender.jsonSetting, BarkSetting::class.java)
-                Log.d(TAG, settingVo.toString())
                 if (settingVo != null) {
                     binding!!.etServer.setText(settingVo.server)
+                    updateEndpointWarning(settingVo.server)
                     binding!!.etGroup.setText(settingVo.group)
                     binding!!.etIcon.setText(settingVo.icon)
                     binding!!.sbCall.isChecked = settingVo.call == "1"
@@ -183,6 +185,7 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
     }
 
     override fun initListeners() {
+        binding!!.etServer.doAfterTextChanged { updateEndpointWarning(it?.toString().orEmpty()) }
         binding!!.btnTest.setOnClickListener(this)
         binding!!.btnDel.setOnClickListener(this)
         binding!!.btnSave.setOnClickListener(this)
@@ -199,7 +202,6 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
                     Thread {
                         try {
                             val settingVo = checkSetting()
-                            Log.d(TAG, settingVo.toString())
                             val name = binding!!.etName.text.toString().trim().takeIf { it.isNotEmpty() } ?: getString(R.string.test_sender_name)
                             val msgInfo = MsgInfo(
                                 "app",
@@ -210,8 +212,7 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
                             )
                             BarkUtils.sendMsg(settingVo, msgInfo)
                         } catch (e: Exception) {
-                            e.printStackTrace()
-                            Log.e(TAG, "onClick error:$e")
+                            Log.e(TAG, "Bark test setup failed: ${e.javaClass.simpleName}")
                             LiveEventBus.get(EVENT_TOAST_ERROR, String::class.java).post(e.message.toString())
                         }
                         LiveEventBus.get(KEY_SENDER_TEST, String::class.java).post("finish")
@@ -243,7 +244,6 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
                     val settingVo = checkSetting()
                     if (isClone) senderId = 0
                     val senderNew = Sender(senderId, senderType, name, Gson().toJson(settingVo), status)
-                    Log.d(TAG, senderNew.toString())
 
                     viewModel.insertOrUpdate(senderNew)
                     XToastUtils.success(R.string.tipSaveSuccess)
@@ -253,13 +253,13 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
             }
         } catch (e: Exception) {
             XToastUtils.error(e.message.toString())
-            e.printStackTrace()
-            Log.e(TAG, "onClick error:$e")
+            Log.e(TAG, "Bark settings action failed: ${e.javaClass.simpleName}")
         }
     }
 
     private fun checkSetting(): BarkSetting {
         val server = binding!!.etServer.text.toString().trim()
+        updateEndpointWarning(server)
         if (!CommonUtils.checkUrl(server, false)) {
             throw Exception(getString(R.string.invalid_bark_server))
         }
@@ -293,6 +293,11 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
         }
 
         return BarkSetting(server, group, icon, sound, badge, url, barkLevel, title, transformation, key, iv, call, autoCopy)
+    }
+
+    private fun updateEndpointWarning(server: String) {
+        binding?.tvServerSecurityWarning?.visibility =
+            if (EndpointSecurity.classify(server) == EndpointTransport.HTTP_INSECURE) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

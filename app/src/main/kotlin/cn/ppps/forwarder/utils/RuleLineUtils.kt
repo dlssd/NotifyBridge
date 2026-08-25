@@ -29,7 +29,7 @@ object RuleLineUtils {
 
     private fun logg(msg: String?) {
         if (START_LOG) {
-            Log.i(TAG, msg!!)
+            Log.i(TAG, "Rule tree trace event")
         }
     }
 

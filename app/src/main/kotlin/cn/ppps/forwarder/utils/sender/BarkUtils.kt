@@ -6,13 +6,13 @@ import cn.ppps.forwarder.database.entity.Rule
 import cn.ppps.forwarder.entity.MsgInfo
 import cn.ppps.forwarder.entity.setting.BarkSetting
 import cn.ppps.forwarder.utils.CancellationHandle
+import cn.ppps.forwarder.utils.EndpointSecurity
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.RandomUtils
 import cn.ppps.forwarder.utils.SendUtils
 import cn.ppps.forwarder.utils.SettingUtils
 import cn.ppps.forwarder.utils.awaitCallback
 import cn.ppps.forwarder.utils.interceptor.BasicAuthInterceptor
-import cn.ppps.forwarder.utils.interceptor.LoggingInterceptor
 import com.google.gson.Gson
 import com.xuexiang.xhttp2.XHttp
 import com.xuexiang.xhttp2.callback.SimpleCallBack
@@ -41,7 +41,6 @@ class BarkUtils {
             msgId: Long = 0L,
             onResult: ((BarkSendResult) -> Unit)? = null,
         ): Disposable {
-            //Log.i(TAG, "sendMsg setting:$setting msgInfo:$msgInfo rule:$rule senderIndex:$senderIndex logId:$logId msgId:$msgId")
             val title: String = if (rule != null) {
                 msgInfo.getTitleForSend(setting.title, rule.regexReplace, rule.title)
             } else {
@@ -54,12 +53,15 @@ class BarkUtils {
             }
 
             val requestUrl: String = setting.server //推送地址
-            Log.i(TAG, "requestUrl:$requestUrl")
+            val redactedEndpoint = EndpointSecurity.redact(requestUrl)
+            Log.i(
+                TAG,
+                "Bark request started: endpoint=$redactedEndpoint transport=${EndpointSecurity.classify(requestUrl)}",
+            )
 
             //支持HTTP基本认证(Basic Authentication)
             val regex = "^(https?://)([^:]+):([^@]+)@(.+)"
             val matches = Regex(regex, RegexOption.IGNORE_CASE).findAll(requestUrl).toList().flatMap(MatchResult::groupValues)
-            Log.i(TAG, "matches = $matches")
             val request = if (matches.isNotEmpty()) {
                 XHttp.post(matches[1] + matches[4]).addInterceptor(BasicAuthInterceptor(matches[2], matches[3]))
             } else {
@@ -99,7 +101,6 @@ class BarkUtils {
             }
 
             val requestMsg: String = Gson().toJson(msgMap)
-            Log.i(TAG, "requestMsg:$requestMsg")
             //推送加密
             if (setting.transformation.isNullOrBlank() || "none" == setting.transformation || setting.key.isNullOrBlank()) {
                 request.upJson(requestMsg)
@@ -112,30 +113,27 @@ class BarkUtils {
                     request.params("iv", URLEncoder.encode(setting.iv, "UTF-8"))
                 }
                 val ciphertext = encrypt(requestMsg, transformation, setting.key, setting.iv)
-                //Log.d(TAG, "ciphertext: $ciphertext")
-                //val plainText = decrypt(ciphertext, transformation, setting.key, setting.iv)
-                //Log.d(TAG, "plainText: $plainText")
-                //request.params("ciphertext", URLEncoder.encode(ciphertext, "UTF-8"))
-                //request.params("iv", URLEncoder.encode(setting.iv, "UTF-8"))
                 request.params("ciphertext", ciphertext)
                 request.headers("Content-Type", "application/x-www-form-urlencoded")
             }
 
             val timeoutMillis = requestTimeoutMillis()
-            return request.ignoreHttpsCert() //忽略https证书
-                .keepJson(true)
+            return request.keepJson(true)
                 .timeOut(timeoutMillis)
                 // Bark has no idempotency key. A timeout may mean the server accepted the
                 // push but the response was lost, so automatic HTTP retries are unsafe.
                 .retryCount(0)
                 .timeStamp(true) //url自动追加时间戳，避免缓存
-                .addInterceptor(LoggingInterceptor(logId)) //增加一个log拦截器, 记录请求日志
                 .execute(object : SimpleCallBack<String>() {
 
                     override fun onError(e: ApiException) {
-                        Log.e(TAG, e.detailMessage)
+                        val result = classifyApiError(e)
+                        Log.e(
+                            TAG,
+                            "Bark request failed: endpoint=$redactedEndpoint outcome=${result.outcome} apiCode=${e.code}",
+                        )
                         deliverResult(
-                            classifyApiError(e),
+                            result,
                             msgInfo,
                             rule,
                             senderIndex,
@@ -146,9 +144,13 @@ class BarkUtils {
                     }
 
                     override fun onSuccess(response: String) {
-                        Log.i(TAG, response)
+                        val result = BarkSendResult.fromResponse(response)
+                        Log.i(
+                            TAG,
+                            "Bark response received: endpoint=$redactedEndpoint outcome=${result.outcome}",
+                        )
                         deliverResult(
-                            BarkSendResult.fromResponse(response),
+                            result,
                             msgInfo,
                             rule,
                             senderIndex,
@@ -209,17 +211,16 @@ class BarkUtils {
         }
 
         private fun classifyApiError(exception: ApiException): BarkSendResult = when (exception.code) {
-            ApiException.ERROR.TIMEOUT_ERROR -> BarkSendResult.timeout(exception.displayMessage)
-            ApiException.ERROR.REQUEST_CANCEL -> BarkSendResult.cancelled(exception.displayMessage)
-            ApiException.ERROR.PARSE_ERROR -> BarkSendResult.parseFailure(exception.displayMessage)
-            else -> BarkSendResult.networkFailure(exception.displayMessage)
+            ApiException.ERROR.TIMEOUT_ERROR -> BarkSendResult.timeout("Bark request timed out")
+            ApiException.ERROR.REQUEST_CANCEL -> BarkSendResult.cancelled("Bark request was cancelled")
+            ApiException.ERROR.PARSE_ERROR -> BarkSendResult.parseFailure("Bark response could not be parsed")
+            else -> BarkSendResult.networkFailure("Bark network request failed")
         }
 
         private fun requestTimeoutMillis(): Long =
             SettingUtils.requestTimeout.toLong().coerceIn(MIN_TIMEOUT_SECONDS, MAX_TIMEOUT_SECONDS) * 1000L
 
         fun encrypt(plainText: String, transformation: String, key: String, iv: String): String {
-            //Log.d(TAG, "plainText: $plainText, transformation: $transformation, key: $key, iv: $iv")
             val cipher = Cipher.getInstance(transformation)
             val keySpec = SecretKeySpec(key.toByteArray(), "AES")
             if (transformation.contains("ECB")) {
@@ -238,7 +239,6 @@ class BarkUtils {
         }
 
         fun decrypt(encryptedText: String, transformation: String, key: String, iv: String): String {
-            //Log.d(TAG, "encryptedText: $encryptedText, transformation: $transformation, key: $key, iv: $iv")
             val cipher = Cipher.getInstance(transformation)
             val keySpec = SecretKeySpec(key.toByteArray(), "AES")
             if (transformation.contains("ECB")) {

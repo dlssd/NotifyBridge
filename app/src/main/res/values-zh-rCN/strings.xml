@@ -302,6 +302,7 @@
     <string name="bark_server_tips">例：https://api.day.app/XXXXXXXX/</string>
     <string name="bark_server_regex">^https?://[^/]+/[^/]+/.*</string>
     <string name="bark_server_error">Url格式错误，例：https://api.day.app/XXXXXXXX/</string>
+    <string name="bark_http_insecure_warning">不安全连接：HTTP 不验证传输加密，Bark Key、认证信息和通知内容可能被截获。请优先使用 HTTPS。</string>
     <string name="bark_group">分组名称</string>
     <string name="bark_group_tips">可选，例：NotifyBridge</string>
     <string name="bark_icon">消息图标</string>

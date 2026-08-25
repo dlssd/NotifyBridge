@@ -303,6 +303,7 @@
     <string name="bark_server_tips">e.g. https://api.day.app/XXXXXXXX/</string>
     <string name="bark_server_regex">^https?://[^/]+/[^/]+/.*</string>
     <string name="bark_server_error">The Url format is wrong, e.g. https://api.day.app/XXXXXXXX/</string>
+    <string name="bark_http_insecure_warning">Insecure connection: HTTP does not protect transport. Your Bark key, credentials, and notification content may be intercepted. Prefer HTTPS.</string>
     <string name="bark_group">Group Name</string>
     <string name="bark_group_tips">Optional, e.g. NotifyBridge</string>
     <string name="bark_icon">Message Icon</string>

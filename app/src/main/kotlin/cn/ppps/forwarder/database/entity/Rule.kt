@@ -258,7 +258,7 @@ data class Rule(
                     val matcher = pattern.matcher(msgValue)
                     matcher.find()
                 } catch (e: PatternSyntaxException) {
-                    Log.i(TAG, "PatternSyntaxException: ${e.description}, Index: ${e.index}, Message: ${e.message}, Pattern: ${e.pattern}")
+                    Log.i(TAG, "Invalid rule regex: index=${e.index}")
                     false
                 }
 
@@ -284,7 +284,7 @@ data class Rule(
             evaluateCondition(value)
         }
 
-        Log.i(TAG, "checkValue $msgValue $check $value checked:$checked")
+        Log.i(TAG, "ruleId=$id conditionChecked=$checked")
         return checked
     }
 

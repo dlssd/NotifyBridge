@@ -13,7 +13,7 @@ import com.just.agentweb.core.client.MiddlewareWebChromeBase
  */
 open class MiddlewareChromeClient : MiddlewareWebChromeBase() {
     override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
-        Log.i("Info", "onJsAlert:$url")
+        Log.i("Info", "WebView JavaScript alert requested")
         return super.onJsAlert(view, url, message, result)
     }
 

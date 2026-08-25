@@ -129,7 +129,7 @@ data class MsgInfo(
             }
             newContent
         } catch (e: Exception) {
-            Log.e("RegexReplace", "Failed to get the receiving phone number:" + e.message)
+            Log.e("RegexReplace", "Failed to get the receiving phone number: ${e.javaClass.simpleName}")
             this
         }
     }
@@ -156,7 +156,7 @@ data class MsgInfo(
                     else -> this.replace(it.value, temp, ignoreCase)
                 }
             } catch (e: Exception) {
-                Log.e("MsgInfo", "Failed to replace tagRegex: ${e.message}")
+                Log.e("MsgInfo", "Failed to replace tagRegex: ${e.javaClass.simpleName}")
             }
         }
 
