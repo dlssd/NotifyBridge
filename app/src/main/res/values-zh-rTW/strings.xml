@@ -236,7 +236,7 @@
     <string name="sim2" tools:ignore="Typos">SIM2</string>
     <string name="mu_rule_sms_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 手機號 相等 10086\n[空格]或者 是 手機號 相等 10011\n並且 是 簡訊內容 包含 欠費\n\n以上規則表示：收到簡訊，並且（手機號是10086 或者 手機號是10010），並且 簡訊內容 包含 欠費 時轉發簡訊\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！</string>
     <string name="mu_rule_call_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 手機號 相等 10086\n[空格]或者 是 手機號 相等 10011\n並且 是 通話類型 相等 3\n\n以上規則表示：收到來電，並且（手機號是10086 或者 手機號是10010），並且 通話類型 是 未接來電 時轉發提醒\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！\n\n通話類型：1.來電掛機 2.去電掛機 3.未接來電 4.來電提醒 5.來電接通 6.去電撥出</string>
-    <string name="mu_rule_app_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 APP包名 相等 com.tencent.mm\n[空格]或者 是 APP包名 相等 com.tencent.mobileqq\n並且 是 通知內容 包含 欠費\n\n以上規則表示：收到APP通知，並且（APP包名是com.tencent.mm 或者 APP包名是com.tencent.mobileqq），並且 通知內容 包含 欠費 時轉發通知\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！</string>
+    <string name="mu_rule_app_tips">多重匹配規則示例：（語法參見wiki）\n\n並且 是 APP包名 相等 com.taobao.idlefish\n並且 是 UID 相等 10301\n\n僅填寫 APP 包名時匹配該包的所有實例；同時填寫包名和 UID 時只匹配指定實例。從應用下拉列表選擇時會自動填入這兩行。\n\n注意：每行開始的空格代表層級，太過複雜的多重規則可能導致內存占用很大！</string>
     <!--CloneActivity-->
     <string name="appicon">應用圖標</string>
     <string name="tips_get_installed_apps">請先授予獲取應用列表權限</string>

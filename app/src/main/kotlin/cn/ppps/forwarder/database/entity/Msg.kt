@@ -27,6 +27,7 @@ data class Msg(
     @ColumnInfo(name = "sub_id", defaultValue = "0") var subId: Int = 0,
     //通话类型：1.来电挂机 2.去电挂机 3.未接来电 4.来电提醒 5.来电接通 6.去电拨出
     @ColumnInfo(name = "call_type", defaultValue = "0") var callType: Int = 0,
+    @ColumnInfo(name = "app_uid", defaultValue = "-1") var appUid: Int = -1,
     @ColumnInfo(name = "time") var time: Date = Date(),
 ) : Parcelable {
 

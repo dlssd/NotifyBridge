@@ -81,7 +81,12 @@ class NotificationService : NotificationListenerService() {
     @SuppressLint("DiscouragedPrivateApi")
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         lastNotificationAt = System.currentTimeMillis()
-        Log.d(TAG, "notification received: package=${sbn?.packageName ?: "unknown"}")
+        val sourceUid = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            sbn?.uid ?: MsgInfo.UNKNOWN_UID
+        } else {
+            MsgInfo.UNKNOWN_UID
+        }
+        Log.d(TAG, "notification received: package=${sbn?.packageName ?: "unknown"} uid=$sourceUid")
         try {
             //异常通知跳过
             val notification = sbn?.notification ?: return
@@ -136,11 +141,7 @@ class NotificationService : NotificationListenerService() {
                 return
             }
 
-            val msgInfo = MsgInfo("app", from, text, Date(), title, -1)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                Log.d(TAG, "消息的UID====>" + sbn.uid)
-                msgInfo.uid = sbn.uid
-            }
+            val msgInfo = MsgInfo("app", from, text, Date(), title, -1, uid = sourceUid)
             //TODO：自动消除通知（临时方案，重复查询换取准确性）
             if (SettingUtils.enableCancelAppNotify) {
                 val ruleList: List<Rule> = Core.rule.getRuleList(msgInfo.type, 1, "SIM0")

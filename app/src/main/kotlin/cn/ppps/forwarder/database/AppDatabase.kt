@@ -28,7 +28,7 @@ import cn.ppps.forwarder.utils.TAG_LIST
 @Database(
     entities = [Frpc::class, Msg::class, Logs::class, Rule::class, Sender::class, Task::class],
     views = [LogsDetail::class],
-    version = 21,
+    version = 22,
     exportSchema = false
 )
 @TypeConverters(ConvertersDate::class)
@@ -76,6 +76,7 @@ abstract class AppDatabase : RoomDatabase() {
                     MIGRATION_18_19,
                     MIGRATION_19_20,
                     MIGRATION_20_21,
+                    MIGRATION_21_22,
                 )
 
             /*if (BuildConfig.DEBUG) {
@@ -429,6 +430,13 @@ CREATE TABLE "Task" (
         private val MIGRATION_20_21 = object : Migration(20, 21) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("Alter table rule add column title TEXT NOT NULL DEFAULT '' ")
+            }
+        }
+
+        //持久化 App 通知来源 UID；旧记录使用 -1 表示未知 UID。
+        private val MIGRATION_21_22 = object : Migration(21, 22) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE Msg ADD COLUMN app_uid INTEGER NOT NULL DEFAULT -1")
             }
         }
 

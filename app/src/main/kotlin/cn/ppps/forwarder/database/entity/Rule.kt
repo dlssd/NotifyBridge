@@ -230,14 +230,14 @@ data class Rule(
             when (this.filed) {
                 FILED_TRANSPOND_ALL -> mixChecked = true
                 FILED_PHONE_NUM, FILED_PACKAGE_NAME -> mixChecked = checkValue(msg.from)
-                FILED_UID -> mixChecked = checkValue(msg.uid.toString())
+                FILED_UID -> mixChecked = msg.uid != MsgInfo.UNKNOWN_UID && checkValue(msg.uid.toString())
                 FILED_CALL_TYPE -> mixChecked = checkValue(msg.callType.toString())
                 FILED_MSG_CONTENT, FILED_INFORM_CONTENT -> mixChecked = checkValue(msg.content)
                 FILED_MULTI_MATCH -> mixChecked = RuleLineUtils.checkRuleLines(msg, this.value)
                 else -> {}
             }
         }
-        Log.i(TAG, "rule:$this checkMsg:$msg checked:$mixChecked")
+        Log.i(TAG, "ruleId=$id package=${msg?.from} uid=${msg?.uid} checked=$mixChecked")
         return mixChecked
     }
 

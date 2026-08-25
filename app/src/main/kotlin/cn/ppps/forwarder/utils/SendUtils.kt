@@ -26,8 +26,8 @@ object SendUtils {
 
     //重新匹配规则并发送消息
     fun rematchSendMsg(item: MsgAndLogs) {
-        val msgInfo = MsgInfo(item.msg.type, item.msg.from, item.msg.content, item.msg.time, item.msg.simInfo, item.msg.simSlot, item.msg.subId)
-        Log.d(TAG, "msgInfo = $msgInfo")
+        val msgInfo = item.msg.toMsgInfo()
+        Log.d(TAG, "rematch: package=${msgInfo.from} uid=${msgInfo.uid}")
 
         val request = OneTimeWorkRequestBuilder<SendWorker>().setInputData(
             workDataOf(
@@ -40,8 +40,8 @@ object SendUtils {
     //重试发送消息
     fun retrySendMsg(logId: Long) {
         val item = Core.logs.getOne(logId)
-        val msgInfo = MsgInfo(item.msg.type, item.msg.from, item.msg.content, item.msg.time, item.msg.simInfo, item.msg.simSlot, item.msg.subId)
-        Log.d(TAG, "msgInfo = $msgInfo")
+        val msgInfo = item.msg.toMsgInfo()
+        Log.d(TAG, "retry: package=${msgInfo.from} uid=${msgInfo.uid}")
 
         val sender = item.rule.senderList.firstOrNull { it.id == item.logs.senderId && it.type == TYPE_BARK }
         if (sender == null) {
@@ -154,5 +154,17 @@ object SendUtils {
         ).build()
         WorkManager.getInstance(XUtil.getContext()).enqueue(request)
     }
+
+    private fun cn.ppps.forwarder.database.entity.Msg.toMsgInfo() = MsgInfo(
+        type = type,
+        from = from,
+        content = content,
+        date = time,
+        simInfo = simInfo,
+        simSlot = simSlot,
+        subId = subId,
+        callType = callType,
+        uid = appUid,
+    )
 
 }

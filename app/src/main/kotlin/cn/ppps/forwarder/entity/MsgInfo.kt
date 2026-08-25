@@ -29,8 +29,12 @@ data class MsgInfo(
     var simSlot: Int = -1, //卡槽id：-1=获取失败、0=卡槽1、1=卡槽2
     var subId: Int = 0, //卡槽主键
     var callType: Int = 0, //通话类型：1.来电挂机 2.去电挂机 3.未接来电 4.来电提醒 5.来电接通 6.去电拨出
-    var uid: Int = 0, //APP通知的UID
+    var uid: Int = UNKNOWN_UID, //APP通知的UID；-1 表示历史数据或旧系统未提供
 ) : Serializable {
+
+    companion object {
+        const val UNKNOWN_UID = -1
+    }
 
     val titleForSend = getTitleForSend()
 
@@ -142,11 +146,10 @@ data class MsgInfo(
         val tagRegex = "\\{\\{${tagName}###([^=]+)===(.*?)\\}\\}".toRegex()
         tagRegex.findAll(result).forEach {
             try {
-                Log.d("MsgInfo", "tagRegex: ${it.value}, ${it.groupValues}")
+                Log.d("MsgInfo", "Applying template regex replacement")
                 val regex = it.groupValues[1]
                 val replacement = it.groupValues[2]
                 val temp = info.replace(regex.toRegex(), replacement)
-                Log.d("MsgInfo", "tagRegex: regex=$regex, replacement=$replacement, temp=$temp")
                 result = when (encoderName) {
                     "Gson" -> this.replace(it.value, toJsonStr(temp), ignoreCase)
                     "URLEncoder" -> this.replace(it.value, URLEncoder.encode(temp, "UTF-8"), ignoreCase)
@@ -228,10 +231,10 @@ data class MsgInfo(
 
     override fun toString(): String {
         return "MsgInfo{" +
-                "mobile='" + from + '\'' +
-                ", content='" + content + '\'' +
+                "type='" + type + '\'' +
+                ", package='" + from + '\'' +
+                ", uid=" + uid +
                 ", date=" + date +
-                ", simInfo=" + simInfo +
                 '}'
     }
 }

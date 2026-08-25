@@ -15,6 +15,7 @@ import cn.ppps.forwarder.entity.MsgInfo
 import cn.ppps.forwarder.utils.DataProvider
 import cn.ppps.forwarder.utils.HistoryUtils
 import cn.ppps.forwarder.utils.Log
+import cn.ppps.forwarder.utils.NotificationDedupKey
 import cn.ppps.forwarder.utils.SendUtils
 import cn.ppps.forwarder.utils.SettingUtils
 import cn.ppps.forwarder.utils.TYPE_SMS
@@ -63,12 +64,19 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 // 过滤重复消息机制
                 val duplicateMessagesLimits = SettingUtils.duplicateMessagesLimits * 1000L
                 if (duplicateMessagesLimits > 0L) {
-                    val key = CipherUtils.md5(msgInfo.type + msgInfo.from + msgInfo.content)
+                    val identity = NotificationDedupKey.create(
+                        type = msgInfo.type,
+                        packageName = msgInfo.from,
+                        uid = msgInfo.uid,
+                        title = msgInfo.simInfo,
+                        text = msgInfo.content,
+                    )
+                    val key = CipherUtils.md5(identity)
                     val timestamp: Long = System.currentTimeMillis()
                     var timestampPrev: Long by HistoryUtils(key, timestamp)
-                    Log.d(TAG, "duplicateMessagesLimits=$duplicateMessagesLimits, timestamp=$timestamp, timestampPrev=$timestampPrev, msgInfo=$msgInfo")
-                    if (timestampPrev != timestamp && timestamp - timestampPrev <= duplicateMessagesLimits) {
-                        Log.e(TAG, "过滤重复消息机制")
+                    val isDuplicate = timestampPrev != timestamp && timestamp - timestampPrev <= duplicateMessagesLimits
+                    Log.d(TAG, "dedup decision: package=${msgInfo.from} uid=${msgInfo.uid} duplicate=$isDuplicate")
+                    if (isDuplicate) {
                         timestampPrev = timestamp
                         return@withContext Result.failure(workDataOf("send" to "failed"))
                     }
@@ -100,7 +108,17 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     return@withContext Result.failure(workDataOf("send" to "no supported sender"))
                 }
 
-                val msg = Msg(0, msgInfo.type, msgInfo.from, msgInfo.content, msgInfo.simSlot, msgInfo.simInfo, msgInfo.subId, msgInfo.callType)
+                val msg = Msg(
+                    id = 0,
+                    type = msgInfo.type,
+                    from = msgInfo.from,
+                    content = msgInfo.content,
+                    simSlot = msgInfo.simSlot,
+                    simInfo = msgInfo.simInfo,
+                    subId = msgInfo.subId,
+                    callType = msgInfo.callType,
+                    appUid = msgInfo.uid,
+                )
                 val msgId = Core.msg.insert(msg)
                 for (rule in ruleListExecutable) {
                     val sender = rule.senderList[0]

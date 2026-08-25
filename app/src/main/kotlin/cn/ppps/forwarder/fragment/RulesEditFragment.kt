@@ -59,6 +59,7 @@ import cn.ppps.forwarder.utils.KEY_RULE_ID
 import cn.ppps.forwarder.utils.KEY_RULE_TYPE
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.PhoneUtils
+import cn.ppps.forwarder.utils.RuleLine
 import cn.ppps.forwarder.utils.SENDER_LOGIC_ALL
 import cn.ppps.forwarder.utils.SENDER_LOGIC_UNTIL_FAIL
 import cn.ppps.forwarder.utils.SENDER_LOGIC_UNTIL_SUCCESS
@@ -507,13 +508,13 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
         if (SettingUtils.enableLoadUserAppList) {
             for (appInfo in App.UserAppList) {
                 if (TextUtils.isEmpty(appInfo.packageName)) continue
-                appListSpinnerList.add(AppListAdapterItem(appInfo.name, appInfo.icon, appInfo.packageName))
+                appListSpinnerList.add(AppListAdapterItem(appInfo.name, appInfo.icon, appInfo.packageName, appInfo.uid))
             }
         }
         if (SettingUtils.enableLoadSystemAppList) {
             for (appInfo in App.SystemAppList) {
                 if (TextUtils.isEmpty(appInfo.packageName)) continue
-                appListSpinnerList.add(AppListAdapterItem(appInfo.name, appInfo.icon, appInfo.packageName))
+                appListSpinnerList.add(AppListAdapterItem(appInfo.name, appInfo.icon, appInfo.packageName, appInfo.uid))
             }
         }
 
@@ -525,13 +526,25 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
         binding!!.spApp.setOnItemClickListener { _: AdapterView<*>, _: View, position: Int, _: Long ->
             try {
                 val appInfo = appListSpinnerAdapter.getItemSource(position) as AppListAdapterItem
-                CommonUtils.insertOrReplaceText2Cursor(binding!!.etValue, appInfo.packageName.toString())
+                val value = when (binding!!.rgFiled.checkedRadioButtonId) {
+                    R.id.rb_uid -> appInfo.uid.toString()
+                    R.id.rb_multi_match -> buildAppInstanceMultiMatch(appInfo)
+                    else -> appInfo.packageName.orEmpty()
+                }
+                CommonUtils.insertOrReplaceText2Cursor(binding!!.etValue, value)
             } catch (e: Exception) {
                 XToastUtils.error(e.message.toString())
             }
         }
         binding!!.layoutAppList.visibility = View.VISIBLE
 
+    }
+
+    private fun buildAppInstanceMultiMatch(appInfo: AppListAdapterItem): String {
+        val packageLine = "${RuleLine.CONJUNCTION_AND} ${RuleLine.SURE_YES} ${RuleLine.FILED_PACKAGE_NAME} ${RuleLine.CHECK_EQUALS} ${appInfo.packageName.orEmpty()}"
+        if (appInfo.uid < 0) return packageLine
+        val uidLine = "${RuleLine.CONJUNCTION_AND} ${RuleLine.SURE_YES} ${RuleLine.FILED_UID} ${RuleLine.CHECK_EQUALS} ${appInfo.uid}"
+        return "$packageLine\n$uidLine"
     }
 
     //初始化表单

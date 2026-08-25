@@ -97,6 +97,10 @@ class RuleLine(line: String, lineNum: Int, beforeRuleLine: RuleLine?) {
 
     //字段分支
     fun checkMsg(msg: MsgInfo): Boolean {
+        if (field == FILED_UID && msg.uid == MsgInfo.UNKNOWN_UID) {
+            logg("ruleLine package=${msg.from} uid=unknown checked=false")
+            return false
+        }
 
         //检查这一行和上一行合并的结果是否命中
         var mixChecked = false
@@ -113,7 +117,7 @@ class RuleLine(line: String, lineNum: Int, beforeRuleLine: RuleLine?) {
             SURE_NOT -> mixChecked = !mixChecked
             else -> mixChecked = false
         }
-        logg("rule:$this checkMsg:$msg checked:$mixChecked")
+        logg("ruleLine package=${msg.from} uid=${msg.uid} checked=$mixChecked")
         return mixChecked
     }
 
