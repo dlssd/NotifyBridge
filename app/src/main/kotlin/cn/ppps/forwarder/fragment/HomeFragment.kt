@@ -41,11 +41,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding?>() {
     ): FragmentHomeBinding = FragmentHomeBinding.inflate(inflater, container, false)
 
     override fun initTitle(): TitleBar? {
-        return super.initTitle()!!.setImmersive(false).apply {
-            setLeftImageResource(R.drawable.ic_action_menu)
-            setTitle(R.string.app_name)
-            setLeftClickListener { (activity as? MainActivity)?.openMenu() }
-        }
+        // The dashboard has its own branded header. Its root is a NestedScrollView,
+        // which cannot accept the dynamic TitleBar as a second direct child.
+        return null
     }
 
     override fun initViews() {
