@@ -47,6 +47,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding?>() {
     }
 
     override fun initViews() {
+        binding!!.buttonMenu.setOnClickListener {
+            (activity as? MainActivity)?.openMenu()
+        }
         binding!!.rowPermission.setOnClickListener { openRuntimeSettings() }
         binding!!.rowService.setOnClickListener { openRuntimeSettings() }
         binding!!.rowBattery.setOnClickListener { openRuntimeSettings() }

@@ -32,6 +32,8 @@ import kotlinx.coroutines.withContext
 @Page(name = "运行设置")
 class RuntimeSettingsFragment : BaseFragment<FragmentRuntimeSettingsBinding?>() {
 
+    private var updatingNotificationSwitch = false
+
     override fun viewBindingInflate(
         inflater: LayoutInflater,
         container: ViewGroup,
@@ -45,12 +47,18 @@ class RuntimeSettingsFragment : BaseFragment<FragmentRuntimeSettingsBinding?>() 
     }
 
     override fun initViews() {
-        binding!!.btnNotification.setOnClickListener { toggleNotificationBridge() }
-        binding!!.btnService.setOnClickListener { ensureForegroundService() }
-        binding!!.btnBattery.setOnClickListener {
-            KeepAliveUtils.ignoreBatteryOptimization(requireActivity())
+        binding!!.cardNotification.setOnClickListener { toggleNotificationBridge() }
+        binding!!.switchNotification.setOnCheckedChangeListener { _, isChecked ->
+            if (!updatingNotificationSwitch && isChecked != isNotificationBridgeEnabled()) {
+                toggleNotificationBridge()
+            }
         }
-        binding!!.btnBark.setOnClickListener {
+        binding!!.cardService.setOnClickListener { ensureForegroundService() }
+        binding!!.cardBattery.setOnClickListener {
+            runCatching { KeepAliveUtils.ignoreBatteryOptimization(requireActivity()) }
+                .onFailure { XToastUtils.error(R.string.unsupport) }
+        }
+        binding!!.cardBark.setOnClickListener {
             val intent = Intent(requireContext(), MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 putExtra(MainActivity.EXTRA_PRIMARY_PAGE, MainActivity.PRIMARY_BARK)
@@ -60,6 +68,10 @@ class RuntimeSettingsFragment : BaseFragment<FragmentRuntimeSettingsBinding?>() 
         }
         refreshStatus()
     }
+
+    private fun isNotificationBridgeEnabled(): Boolean =
+        CommonUtils.isNotificationListenerServiceEnabled(requireContext()) &&
+            SettingUtils.enableAppNotify
 
     override fun onResume() {
         super.onResume()
@@ -124,18 +136,31 @@ class RuntimeSettingsFragment : BaseFragment<FragmentRuntimeSettingsBinding?>() 
                 else -> R.string.runtime_notification_missing
             }
         )
-        binding!!.btnNotification.setText(
-            if (bridgeEnabled) R.string.runtime_pause_bridge else R.string.runtime_enable_bridge
+        updatingNotificationSwitch = true
+        binding!!.switchNotification.isChecked = bridgeEnabled
+        updatingNotificationSwitch = false
+        binding!!.notificationAction.setText(
+            if (bridgeEnabled) R.string.status_enabled else R.string.status_disabled
+        )
+        binding!!.notificationAction.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (bridgeEnabled) R.color.notifybridge_success else R.color.notifybridge_warning,
+            )
         )
         binding!!.serviceStatus.setText(
             if (ForegroundService.isRunning) R.string.runtime_service_running else R.string.runtime_service_stopped
         )
-        binding!!.btnService.isEnabled = !ForegroundService.isRunning
+        binding!!.serviceAction.setText(
+            if (ForegroundService.isRunning) R.string.status_running else R.string.runtime_start_service
+        )
         val batteryReady = KeepAliveUtils.isIgnoreBatteryOptimization(requireActivity())
         binding!!.batteryStatus.setText(
             if (batteryReady) R.string.runtime_battery_ready else R.string.runtime_battery_missing
         )
-        binding!!.btnBattery.isEnabled = !batteryReady
+        binding!!.batteryAction.setText(
+            if (batteryReady) R.string.status_enabled else R.string.action_check_settings
+        )
 
         viewLifecycleOwner.lifecycleScope.launch {
             val barkCount = withContext(Dispatchers.IO) {

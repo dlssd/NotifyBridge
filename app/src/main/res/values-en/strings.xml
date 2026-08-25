@@ -47,6 +47,11 @@
     <string name="home_background_service">Background service</string>
     <string name="home_bark_status">Bark configuration</string>
     <string name="home_battery_status">Battery / background</string>
+    <string name="home_notification_hint">Tap to check notification access and bridge</string>
+    <string name="home_service_hint">Tap to check background service</string>
+    <string name="action_open_navigation">Open navigation menu</string>
+    <string name="action_go_settings">Settings ›</string>
+    <string name="action_check_settings">Check settings ›</string>
     <string name="home_listening_apps">Listening apps</string>
     <string name="home_recent_forwards">Recent forwards</string>
     <string name="home_no_rules">No app notification rules yet</string>
@@ -55,6 +60,7 @@
     <string name="home_view_logs">View all logs ›</string>
     <string name="home_all_notifications">All app notifications</string>
     <string name="status_enabled">Enabled</string>
+    <string name="status_disabled">Off</string>
     <string name="status_authorized_paused">Authorized, listening paused</string>
     <string name="status_not_authorized">Not authorized</string>
     <string name="status_running">Running</string>

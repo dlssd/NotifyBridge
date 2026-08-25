@@ -47,6 +47,11 @@
     <string name="home_background_service">后台服务</string>
     <string name="home_bark_status">Bark 配置</string>
     <string name="home_battery_status">电池优化 / 后台运行</string>
+    <string name="home_notification_hint">点击检查通知读取与桥接</string>
+    <string name="home_service_hint">点击检查后台运行状态</string>
+    <string name="action_open_navigation">打开导航菜单</string>
+    <string name="action_go_settings">去设置 ›</string>
+    <string name="action_check_settings">检查设置 ›</string>
     <string name="home_listening_apps">监听应用</string>
     <string name="home_recent_forwards">最近转发</string>
     <string name="home_no_rules">尚未配置应用通知规则</string>
@@ -55,6 +60,7 @@
     <string name="home_view_logs">查看全部日志 ›</string>
     <string name="home_all_notifications">所有应用通知</string>
     <string name="status_enabled">已启用</string>
+    <string name="status_disabled">已关闭</string>
     <string name="status_authorized_paused">已授权，监听已暂停</string>
     <string name="status_not_authorized">未授权</string>
     <string name="status_running">运行中</string>
