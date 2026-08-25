@@ -1,10 +1,8 @@
 package cn.ppps.forwarder.utils
 
 import android.app.Dialog
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Build
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
@@ -28,7 +26,6 @@ import cn.ppps.forwarder.R
 import cn.ppps.forwarder.core.webview.AgentWebActivity
 import cn.ppps.forwarder.core.webview.AgentWebFragment
 import cn.ppps.forwarder.fragment.ServiceProtocolFragment
-import cn.ppps.forwarder.service.NotificationService
 import com.xuexiang.xpage.base.XPageFragment
 import com.xuexiang.xpage.core.PageOption
 import com.xuexiang.xui.utils.ColorUtils
@@ -243,17 +240,6 @@ class CommonUtils private constructor() {
         fun isNotificationListenerServiceEnabled(context: Context): Boolean {
             val packageNames = NotificationManagerCompat.getEnabledListenerPackages(context)
             return packageNames.contains(context.packageName)
-        }
-
-        //开关通知监听服务
-        fun toggleNotificationListenerService(context: Context) {
-            val pm = context.packageManager
-            pm.setComponentEnabledSetting(
-                ComponentName(context.applicationContext, NotificationService::class.java), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP
-            )
-            pm.setComponentEnabledSetting(
-                ComponentName(context.applicationContext, NotificationService::class.java), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP
-            )
         }
 
         //获取本机IP地址

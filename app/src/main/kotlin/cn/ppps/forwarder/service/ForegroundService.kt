@@ -19,7 +19,6 @@ import cn.ppps.forwarder.activity.MainActivity
 import cn.ppps.forwarder.utils.ACTION_START
 import cn.ppps.forwarder.utils.ACTION_STOP
 import cn.ppps.forwarder.utils.ACTION_UPDATE_NOTIFICATION
-import cn.ppps.forwarder.utils.CommonUtils
 import cn.ppps.forwarder.utils.EXTRA_UPDATE_NOTIFICATION
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_ID
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_NAME
@@ -87,11 +86,6 @@ class ForegroundService : Service() {
         startForeground(FRONT_NOTIFY_ID, notification)
 
         try {
-            //开关通知监听服务
-            if (SettingUtils.enableAppNotify && CommonUtils.isNotificationListenerServiceEnabled(this)) {
-                CommonUtils.toggleNotificationListenerService(this)
-            }
-
             //异步获取所有已安装 App 信息
             if (SettingUtils.enableLoadAppList) {
                 val request = OneTimeWorkRequestBuilder<LoadAppListWorker>().build()

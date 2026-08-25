@@ -90,7 +90,6 @@ class RuntimeSettingsFragment : BaseFragment<FragmentRuntimeSettingsBinding?>() 
                         XToastUtils.error(R.string.tips_notification_listener)
                     } else {
                         SettingUtils.enableAppNotify = true
-                        CommonUtils.toggleNotificationListenerService(requireContext())
                         ensureForegroundService()
                     }
                     refreshStatus()
@@ -119,7 +118,8 @@ class RuntimeSettingsFragment : BaseFragment<FragmentRuntimeSettingsBinding?>() 
         val bridgeEnabled = notificationGranted && SettingUtils.enableAppNotify
         binding!!.notificationStatus.text = getString(
             when {
-                bridgeEnabled -> R.string.runtime_notification_enabled
+                bridgeEnabled && NotificationService.listenerConnected -> R.string.runtime_notification_enabled
+                bridgeEnabled -> R.string.runtime_notification_disconnected
                 notificationGranted -> R.string.runtime_notification_paused
                 else -> R.string.runtime_notification_missing
             }

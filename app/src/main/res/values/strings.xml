@@ -91,7 +91,8 @@
     </plurals>
     <string name="runtime_intro">NotifyBridge 只保留通知桥接所需的运行设置。系统授权变化后，返回本页即可刷新状态。</string>
     <string name="runtime_notification_title">通知桥接</string>
-    <string name="runtime_notification_enabled">通知读取已授权，应用通知监听已启用。</string>
+    <string name="runtime_notification_enabled">通知读取已授权，通知监听已连接。</string>
+    <string name="runtime_notification_disconnected">通知读取已授权且桥接已启用，但监听当前未连接，系统将尝试恢复。</string>
     <string name="runtime_notification_paused">系统已授权，但应用通知监听当前暂停。</string>
     <string name="runtime_notification_missing">尚未授予通知读取权限。</string>
     <string name="runtime_enable_bridge">启用通知桥接</string>

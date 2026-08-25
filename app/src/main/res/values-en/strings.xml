@@ -76,7 +76,8 @@
     </plurals>
     <string name="runtime_intro">Only settings required for notification bridging are shown here. Return after changing system permissions to refresh status.</string>
     <string name="runtime_notification_title">Notification bridge</string>
-    <string name="runtime_notification_enabled">Notification access is granted and app notification listening is enabled.</string>
+    <string name="runtime_notification_enabled">Notification access is granted and the listener is connected.</string>
+    <string name="runtime_notification_disconnected">Notification access is granted and the bridge is enabled, but the listener is disconnected. Android will try to restore it.</string>
     <string name="runtime_notification_paused">Notification access is granted, but app notification listening is paused.</string>
     <string name="runtime_notification_missing">Notification access has not been granted.</string>
     <string name="runtime_enable_bridge">Enable notification bridge</string>

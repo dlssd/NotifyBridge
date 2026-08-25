@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.Notification
 import android.content.ComponentName
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.work.OneTimeWorkRequestBuilder
@@ -27,23 +29,59 @@ import java.util.Date
 class NotificationService : NotificationListenerService() {
 
     private val TAG: String = NotificationService::class.java.simpleName
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val requestRebindRunnable = Runnable {
+        if (listenerConnected) {
+            rebindPendingOrRequested = false
+            Log.d(TAG, "requestRebind skipped: listener already connected")
+            return@Runnable
+        }
+
+        val component = ComponentName(applicationContext, NotificationService::class.java)
+        try {
+            NotificationListenerService.requestRebind(component)
+            Log.d(TAG, "requestRebind requested: ${component.flattenToShortString()}")
+            // Keep this set until a successful connection (or an exception) so repeated
+            // disconnect callbacks cannot create a rapid requestRebind loop.
+        } catch (e: Exception) {
+            rebindPendingOrRequested = false
+            Log.e(
+                TAG,
+                "requestRebind failed: ${component.flattenToShortString()}, ${e.javaClass.simpleName}: ${e.message}",
+            )
+        }
+    }
 
     override fun onListenerConnected() {
-        Log.d(TAG, "onListenerConnected")
+        mainHandler.removeCallbacks(requestRebindRunnable)
+        rebindPendingOrRequested = false
+        listenerConnected = true
+        lastConnectedAt = System.currentTimeMillis()
+        val component = ComponentName(applicationContext, NotificationService::class.java)
+        Log.d(TAG, "Listener connected: ${component.flattenToShortString()}")
     }
 
     override fun onListenerDisconnected() {
-        //总开关
-        if (!SettingUtils.enableAppNotify) return
+        listenerConnected = false
+        lastDisconnectedAt = System.currentTimeMillis()
+        val component = ComponentName(applicationContext, NotificationService::class.java)
+        Log.d(TAG, "Listener disconnected: ${component.flattenToShortString()}")
 
-        Log.d(TAG, "通知侦听器断开连接 - 请求重新绑定")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            requestRebind(ComponentName(this, NotificationListenerService::class.java))
+            if (rebindPendingOrRequested) {
+                Log.d(TAG, "requestRebind already pending; duplicate disconnect ignored")
+                return
+            }
+            rebindPendingOrRequested = true
+            mainHandler.postDelayed(requestRebindRunnable, REBIND_DELAY_MS)
         }
     }
 
     @SuppressLint("DiscouragedPrivateApi")
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
+        lastNotificationAt = System.currentTimeMillis()
+        Log.d(TAG, "notification received: package=${sbn?.packageName ?: "unknown"}")
         try {
             //异常通知跳过
             val notification = sbn?.notification ?: return
@@ -94,7 +132,7 @@ class NotificationService : NotificationListenerService() {
 
             //关键词黑名单：一行一个，支持正则，命中标题或内容则不转发
             if (isInBlacklist(title, text)) {
-                Log.d(TAG, "命中APP通知关键词黑名单，跳过转发。title=$title, text=$text")
+                Log.d(TAG, "命中APP通知关键词黑名单，跳过转发。package=$from")
                 return
             }
 
@@ -147,7 +185,7 @@ class NotificationService : NotificationListenerService() {
                 }
             } catch (e: Exception) {
                 //正则表达式非法时，降级为普通包含匹配
-                Log.w(TAG, "黑名单关键词正则非法，降级为包含匹配：$keyword, ${e.message}")
+                Log.w(TAG, "黑名单关键词正则非法，降级为包含匹配：${e.javaClass.simpleName}")
                 if (title.contains(keyword) || text.contains(keyword)) {
                     return true
                 }
@@ -158,6 +196,29 @@ class NotificationService : NotificationListenerService() {
 
     override fun onNotificationRemoved(sbn: StatusBarNotification?) {
         Log.d(TAG, "Removed Package Name : ${sbn?.packageName}")
+    }
+
+    companion object {
+        private const val REBIND_DELAY_MS = 1_000L
+
+        @Volatile
+        var listenerConnected: Boolean = false
+            private set
+
+        @Volatile
+        var lastConnectedAt: Long = 0L
+            private set
+
+        @Volatile
+        var lastDisconnectedAt: Long = 0L
+            private set
+
+        @Volatile
+        var lastNotificationAt: Long = 0L
+            private set
+
+        @Volatile
+        private var rebindPendingOrRequested: Boolean = false
     }
 
 }
