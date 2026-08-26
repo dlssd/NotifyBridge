@@ -2,9 +2,11 @@ package cn.ppps.forwarder.utils.sender
 
 import android.text.TextUtils
 import android.util.Base64
+import cn.ppps.forwarder.R
 import cn.ppps.forwarder.database.entity.Rule
 import cn.ppps.forwarder.entity.MsgInfo
 import cn.ppps.forwarder.entity.setting.BarkSetting
+import cn.ppps.forwarder.utils.AppUtils
 import cn.ppps.forwarder.utils.CancellationHandle
 import cn.ppps.forwarder.utils.EndpointSecurity
 import cn.ppps.forwarder.utils.Log
@@ -17,6 +19,7 @@ import com.google.gson.Gson
 import com.xuexiang.xhttp2.XHttp
 import com.xuexiang.xhttp2.callback.SimpleCallBack
 import com.xuexiang.xhttp2.exception.ApiException
+import com.xuexiang.xutil.resource.ResUtils.getString
 import io.reactivex.disposables.Disposable
 import java.net.URLEncoder
 import javax.crypto.Cipher
@@ -41,15 +44,50 @@ class BarkUtils {
             msgId: Long = 0L,
             onResult: ((BarkSendResult) -> Unit)? = null,
         ): Disposable {
-            val title: String = if (rule != null) {
-                msgInfo.getTitleForSend(setting.title, rule.regexReplace, rule.title)
+            val title: String
+            val content: String
+            if (msgInfo.type == "app") {
+                val regexReplace = rule?.regexReplace.orEmpty()
+                val ruleTitle = rule?.title.orEmpty()
+                val display = NotificationDisplayFormatter.resolve(
+                    source = NotificationDisplaySource(
+                        appName = AppUtils.getAppDisplayName(msgInfo.from),
+                        packageName = msgInfo.from,
+                        uid = msgInfo.uid,
+                        notificationTitle = msgInfo.simInfo,
+                        text = msgInfo.content,
+                    ),
+                    fallbackAppName = getString(R.string.notification_default_app_name),
+                    titleTemplate = setting.title,
+                    ruleBodyTemplate = rule?.smsTemplate.orEmpty(),
+                    globalBodyTemplateEnabled = SettingUtils.enableSmsTemplate,
+                    globalBodyTemplate = SettingUtils.smsTemplate,
+                    renderTitleTemplate = {
+                        msgInfo.getTitleForSend(it, regexReplace, ruleTitle)
+                    },
+                    renderBodyTemplate = {
+                        msgInfo.getContentForSend(it, regexReplace, ruleTitle)
+                    },
+                    transformDefaultTitle = {
+                        if (regexReplace.isBlank()) it else msgInfo.getTitleForSend(it, regexReplace, ruleTitle)
+                    },
+                    transformDefaultBody = {
+                        if (regexReplace.isBlank()) it else msgInfo.getContentForSend(it, regexReplace, ruleTitle)
+                    },
+                )
+                title = display.title
+                content = display.body
             } else {
-                msgInfo.getTitleForSend(setting.title)
-            }
-            val content: String = if (rule != null) {
-                msgInfo.getContentForSend(rule.smsTemplate, rule.regexReplace, rule.title)
-            } else {
-                msgInfo.getContentForSend(SettingUtils.smsTemplate)
+                title = if (rule != null) {
+                    msgInfo.getTitleForSend(setting.title, rule.regexReplace, rule.title)
+                } else {
+                    msgInfo.getTitleForSend(setting.title)
+                }
+                content = if (rule != null) {
+                    msgInfo.getContentForSend(rule.smsTemplate, rule.regexReplace, rule.title)
+                } else {
+                    msgInfo.getContentForSend(SettingUtils.smsTemplate)
+                }
             }
 
             val requestUrl: String = setting.server //推送地址

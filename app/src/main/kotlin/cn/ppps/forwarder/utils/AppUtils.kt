@@ -22,6 +22,24 @@ data class AppInfo(
 @Suppress("DEPRECATION")
 object AppUtils {
 
+    fun getAppDisplayName(packageName: String): String {
+        if (packageName.isBlank()) return ""
+
+        (App.UserAppList + App.SystemAppList)
+            .firstOrNull { it.packageName == packageName }
+            ?.name
+            ?.takeIf { it.isNotBlank() }
+            ?.let { return it }
+
+        return try {
+            val packageManager = App.context.packageManager
+            val applicationInfo = packageManager.getApplicationInfo(packageName, 0)
+            applicationInfo.loadLabel(packageManager).toString()
+        } catch (_: PackageManager.NameNotFoundException) {
+            ""
+        }
+    }
+
     fun getAppsInfo(): List<AppInfo> {
         val packageManager = App.context.packageManager ?: return emptyList()
         val appsInfo = mutableListOf<AppInfo>()

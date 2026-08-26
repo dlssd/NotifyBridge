@@ -141,6 +141,7 @@
 
     <string name="app_name">NotifyBridge</string>
     <string name="notification_content">Android 通知 → Bark → iPhone</string>
+    <string name="notification_default_app_name">应用通知</string>
     <!--Common-->
     <string name="discard">丢弃</string>
     <string name="del">删除</string>

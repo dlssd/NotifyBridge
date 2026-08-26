@@ -184,6 +184,7 @@
 
     <string name="app_name">NotifyBridge</string>
     <string name="notification_content">Android notifications → Bark → iPhone</string>
+    <string name="notification_default_app_name">App notification</string>
     <!--Common-->
     <string name="discard">Discard</string>
     <string name="del">Delete</string>
@@ -199,9 +200,9 @@
     <string name="add_rule">Add rule</string>
     <string name="edit_rule">Edit rule</string>
     <string name="clone_rule">Clone rule</string>
-    <string name="add_sender">Add sender</string>
-    <string name="edit_sender">Edit sender</string>
-    <string name="clone_sender">Clone sender</string>
+    <string name="add_sender">Add Bark destination</string>
+    <string name="edit_sender">Edit Bark destination</string>
+    <string name="clone_sender">Duplicate Bark destination</string>
     <!--AboutActivity-->
     <!--MainActivity-->
     <string name="delete_log_toast">The log entry is deleted.</string>
@@ -209,18 +210,18 @@
     <string name="delete_type_log_toast">The category log record has been cleared!</string>
     <string name="delete_filter_log_tips">Are you sure you want to delete all log records for the current filter?</string>
     <string name="delete_filter_log_toast">All log records for the current filter have been deleted!</string>
-    <string name="resend_toast">Attempting to resend over the original sender</string>
+    <string name="resend_toast">Retrying with the original Bark destination</string>
     <string name="rematch_toast">Rematching rule sending</string>
     <string name="details">Details</string>
     <!--RuleActivity-->
     <string name="delete_rule_title">Delete confirmation</string>
     <string name="delete_rule_tips">Are you sure to delete this rule?</string>
     <string name="delete_rule_toast">The rule has deleted.</string>
-    <string name="new_sender_first">Please add a new sender and then choose it.</string>
-    <string name="add_sender_first">Please add a sender first.</string>
+    <string name="new_sender_first">Add a Bark destination, then select it.</string>
+    <string name="add_sender_first">Add a Bark destination first.</string>
     <string name="rule_title">Rule Alias</string>
     <string name="rule_title_tips">Optional, e.g. Delivery verification codes</string>
-    <string name="select_sender">Select Sender</string>
+    <string name="select_sender">Bark destination</string>
     <string name="rule_tester">Rule tester:</string>
     <string name="test_sim_slot">Test SIM Slot</string>
     <string name="test_phone_number">Test Phone Number</string>
@@ -262,8 +263,8 @@
     <string name="sun">SUN</string>
     <!--SenderActivity-->
     <string name="delete_sender_title">Delete confirmation</string>
-    <string name="delete_sender_tips">Are you sure to delete this sender?</string>
-    <string name="delete_sender_toast">The sender is deleted.</string>
+    <string name="delete_sender_tips">Delete this Bark destination?</string>
+    <string name="delete_sender_toast">Bark destination deleted.</string>
     <string name="invalid_name">Channel name cannot be empty</string>
     <string name="invalid_bark_icon">The bark-icon is not a valid URL</string>
     <string name="invalid_bark_url">The bark-url is not a valid URL</string>
@@ -304,7 +305,7 @@
     <string name="missed_call">Missed</string>
     <string name="unknown_call">Unknown</string>
     <string name="seconds_n">%d sec</string>
-    <string name="test_sender_sms">[%s] Congratulations, the sender test is successful, please continue to add forwarding rules!</string>
+    <string name="test_sender_sms">[%s] Test delivered successfully. You can now add a forwarding rule.</string>
     <string name="test_sender_name">Test Channel</string>
     <string name="resend">Resend</string>
     <string name="rematch">Rematch</string>
@@ -387,7 +388,7 @@
 
 
 
-    <string name="select_sender_type">Please select sender type</string>
+    <string name="select_sender_type">Select a destination type</string>
     <string name="choose_sender">Drop-down selection, keyword fuzzy match</string>
     <string name="choose_app">Installed Apps</string>
     <string name="choose_app_hint">Drop-down selection to get package name, keyword fuzzy matching APP name</string>
@@ -428,8 +429,8 @@
 
     <string name="battery_unlimited">unlimited</string>
 
-    <string name="sender_disabled_tips">[Note] The sender has been disabled, and its associated rules will not be sent even if they match!</string>
-    <string name="sender_contains_tips">[Note] The sender is already in the list, no need to add it again!</string>
+    <string name="sender_disabled_tips">This Bark destination is disabled, so matching rules will not send.</string>
+    <string name="sender_contains_tips">This Bark destination is already in the list.</string>
     <string name="contact_info" formatted="false">Name：%s\nPhone：%s</string>
     <string name="card_slot_does_not_match">Card slot does not match the rule</string>
     <string name="unmatched_rule">Unmatched rule</string>
@@ -440,7 +441,7 @@
     <string name="silent_time_period">Disable FW. Period</string>
     <string name="silent_time_period_tips">If the end time is less than the start time, it will span days; if it is equal, it will be disabled</string>
 
-    <string name="sender_disabled">Sender is disabled</string>
+    <string name="sender_disabled">Bark destination is disabled</string>
     <string name="loading_app_list">Loading the list of apps, please wait…</string>
 
 
