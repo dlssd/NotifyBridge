@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.paging.LoadState
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.RecycledViewPool
 import com.alibaba.android.vlayout.VirtualLayoutManager
@@ -84,22 +85,7 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
             @SuppressLint("InflateParams")
             @SingleClick
             override fun performAction(view: View) {
-                val bottomSheet: View = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_sender_bottom_sheet, null)
-                val recyclerView: RecyclerView = bottomSheet.findViewById(R.id.recyclerView)
-
-                WidgetUtils.initGridRecyclerView(recyclerView, 4, DensityUtils.dp2px(1f))
-                val widgetItemAdapter = WidgetItemAdapter(senderFragmentList)
-                widgetItemAdapter.setOnItemClickListener(that)
-                recyclerView.adapter = widgetItemAdapter
-
-                val bottomSheetCloseButton: XUIAlphaTextView = bottomSheet.findViewById(R.id.bottom_sheet_close_button)
-                bottomSheetCloseButton.setOnClickListener { dialog.dismiss() }
-
-                dialog.setContentView(bottomSheet)
-                dialog.setCancelable(true)
-                dialog.setCanceledOnTouchOutside(true)
-                dialog.show()
-                WidgetUtils.transparentBottomSheetDialogBackground(dialog)
+                openBarkEditor()
             }
         })
         return titleBar
@@ -121,17 +107,21 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
 
         binding!!.tabBar.setTabTitles(getStringArray(R.array.status_param_option))
         binding!!.tabBar.setOnTabClickListener { _, position ->
-            //XToastUtils.toast("点击了$title--$position")
-            //currentStatus = statusValueArray[position]
-            currentStatus = 1 - position //注意：这里刚好相反，可以取巧
+            currentStatus = 1 - position
             viewModel.setStatus(currentStatus)
             adapter.refresh()
             binding!!.recyclerView.scrollToPosition(0)
         }
+        binding!!.buttonAddBark.setOnClickListener { openBarkEditor() }
+        viewModel.setStatus(currentStatus)
     }
 
     override fun initListeners() {
         binding!!.recyclerView.adapter = adapter
+        adapter.addLoadStateListener { state ->
+            val empty = state.refresh is LoadState.NotLoading && adapter.itemCount == 0
+            binding?.emptyState?.visibility = if (empty) View.VISIBLE else View.GONE
+        }
 
         //下拉刷新
         binding!!.refreshLayout.setOnRefreshListener { refreshLayout: RefreshLayout ->
@@ -160,11 +150,7 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
             }
 
             R.id.iv_edit -> {
-                PageOption.to(getFragment())
-                    .setNewActivity(true)
-                    .putLong(KEY_SENDER_ID, item.id)
-                    .putInt(KEY_SENDER_TYPE, item.type)
-                    .open(this)
+                openBarkEditor(item)
             }
 
             R.id.iv_delete -> {
@@ -180,6 +166,7 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
                     .show()
             }
 
+            R.id.card_view -> openBarkEditor(item)
             else -> {}
         }
     }
@@ -202,5 +189,13 @@ class SendersFragment : BaseFragment<FragmentSendersBinding?>(),
     }
 
     private fun getFragment(): Class<out XPageFragment> = BarkFragment::class.java
+
+    private fun openBarkEditor(item: Sender? = null) {
+        PageOption.to(getFragment())
+            .setNewActivity(true)
+            .putLong(KEY_SENDER_ID, item?.id ?: 0L)
+            .putInt(KEY_SENDER_TYPE, item?.type ?: TYPE_BARK)
+            .open(this)
+    }
 
 }

@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.paging.LoadState
 import androidx.recyclerview.widget.RecyclerView.RecycledViewPool
 import com.alibaba.android.vlayout.VirtualLayoutManager
 import cn.ppps.forwarder.R
@@ -79,11 +80,16 @@ class RulesFragment : BaseFragment<FragmentRulesBinding?>(), RulePagingAdapter.O
 
         // NotifyBridge 第一版只管理 Android 应用通知规则。
         binding!!.tabBar.visibility = View.GONE
+        binding!!.buttonAddRule.setOnClickListener { openRuleEditor() }
         viewModel.setType(currentType)
     }
 
     override fun initListeners() {
         binding!!.recyclerView.adapter = adapter
+        adapter.addLoadStateListener { state ->
+            val empty = state.refresh is LoadState.NotLoading && adapter.itemCount == 0
+            binding?.emptyState?.visibility = if (empty) View.VISIBLE else View.GONE
+        }
 
         //下拉刷新
         binding!!.refreshLayout.setOnRefreshListener { refreshLayout: RefreshLayout ->
@@ -111,11 +117,7 @@ class RulesFragment : BaseFragment<FragmentRulesBinding?>(), RulePagingAdapter.O
             }
 
             R.id.iv_edit -> {
-                PageOption.to(RulesEditFragment::class.java)
-                    .setNewActivity(true)
-                    .putLong(KEY_RULE_ID, item.id)
-                    .putString(KEY_RULE_TYPE, item.type)
-                    .open(this)
+                openRuleEditor(item)
             }
 
             R.id.iv_delete -> {
@@ -131,8 +133,17 @@ class RulesFragment : BaseFragment<FragmentRulesBinding?>(), RulePagingAdapter.O
                     .show()
             }
 
+            R.id.card_view -> openRuleEditor(item)
             else -> {}
         }
+    }
+
+    private fun openRuleEditor(item: Rule? = null) {
+        PageOption.to(RulesEditFragment::class.java)
+            .setNewActivity(true)
+            .putLong(KEY_RULE_ID, item?.id ?: 0L)
+            .putString(KEY_RULE_TYPE, item?.type ?: currentType)
+            .open(this)
     }
 
     override fun onItemRemove(view: View?, id: Int) {}

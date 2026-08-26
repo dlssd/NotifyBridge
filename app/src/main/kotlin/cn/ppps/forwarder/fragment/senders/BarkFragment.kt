@@ -1,6 +1,8 @@
 package cn.ppps.forwarder.fragment.senders
 
 import android.text.TextUtils
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,6 +32,7 @@ import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.SettingUtils
 import cn.ppps.forwarder.utils.XToastUtils
 import cn.ppps.forwarder.utils.sender.BarkUtils
+import cn.ppps.forwarder.utils.sender.BarkSendOutcome
 import com.jeremyliao.liveeventbus.LiveEventBus
 import com.xuexiang.xaop.annotation.SingleClick
 import com.xuexiang.xpage.annotation.Page
@@ -57,6 +60,7 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
     private var mCountDownHelper: CountDownButtonHelper? = null
     private var barkLevel: String = "active" //通知级别
     private var transformation: String = "none" //加密算法
+    private var advancedExpanded = false
 
     @JvmField
     @AutoWired(name = KEY_SENDER_ID)
@@ -94,11 +98,11 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
         mCountDownHelper = CountDownButtonHelper(binding!!.btnTest, SettingUtils.requestTimeout)
         mCountDownHelper!!.setOnCountDownListener(object : OnCountDownListener {
             override fun onCountDown(time: Int) {
-                binding!!.btnTest.text = String.format(getString(R.string.seconds_n), time)
+                binding!!.btnTest.text = getString(R.string.bark_test_sending_countdown, time)
             }
 
             override fun onFinished() {
-                binding!!.btnTest.text = getString(R.string.test)
+                binding!!.btnTest.text = getString(R.string.bark_send_test)
             }
         })
 
@@ -129,6 +133,9 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
         //创建标签按钮
         CommonUtils.createTagButtons(requireContext(), binding!!.glTitleTemplate, binding!!.etTitleTemplate)
         CommonUtils.createTagButtons(requireContext(), binding!!.glAutoCopyTemplate, binding!!.etAutoCopyTemplate)
+        binding!!.configurationStatus.setText(
+            if (senderId > 0) R.string.bark_status_configured else R.string.bark_status_not_configured
+        )
 
         //新增
         if (senderId <= 0) {
@@ -178,6 +185,7 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
                     binding!!.etEncryptionKey.setText(settingVo.key)
                     binding!!.etEncryptionIv.setText(settingVo.iv)
                     binding!!.etAutoCopyTemplate.setText(settingVo.autoCopy)
+                    binding!!.configurationStatus.setText(R.string.bark_status_configured)
                 }
             }
         })
@@ -186,6 +194,15 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
 
     override fun initListeners() {
         binding!!.etServer.doAfterTextChanged { updateEndpointWarning(it?.toString().orEmpty()) }
+        binding!!.buttonAdvanced.setOnClickListener { toggleAdvancedSettings() }
+        binding!!.checkShowEndpoint.setOnCheckedChangeListener { _, checked ->
+            binding!!.etServer.transformationMethod = if (checked) {
+                HideReturnsTransformationMethod.getInstance()
+            } else {
+                PasswordTransformationMethod.getInstance()
+            }
+            binding!!.etServer.setSelection(binding!!.etServer.text?.length ?: 0)
+        }
         binding!!.btnTest.setOnClickListener(this)
         binding!!.btnDel.setOnClickListener(this)
         binding!!.btnSave.setOnClickListener(this)
@@ -199,24 +216,32 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
 
                 R.id.btn_test -> {
                     mCountDownHelper?.start()
-                    Thread {
-                        try {
-                            val settingVo = checkSetting()
-                            val name = binding!!.etName.text.toString().trim().takeIf { it.isNotEmpty() } ?: getString(R.string.test_sender_name)
-                            val msgInfo = MsgInfo(
-                                "app",
-                                requireContext().packageName,
-                                String.format(getString(R.string.test_sender_sms), name),
-                                Date(),
-                                getString(R.string.app_name)
-                            )
-                            BarkUtils.sendMsg(settingVo, msgInfo)
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Bark test setup failed: ${e.javaClass.simpleName}")
-                            LiveEventBus.get(EVENT_TOAST_ERROR, String::class.java).post(e.message.toString())
+                    val settingVo = checkSetting()
+                    val name = binding!!.etName.text.toString().trim().takeIf { it.isNotEmpty() }
+                        ?: getString(R.string.test_sender_name)
+                    val msgInfo = MsgInfo(
+                        "app",
+                        requireContext().packageName,
+                        String.format(getString(R.string.test_sender_sms), name),
+                        Date(),
+                        getString(R.string.app_name)
+                    )
+                    BarkUtils.sendMsg(settingVo, msgInfo, onResult = { result ->
+                        activity?.runOnUiThread {
+                            if (result.isSuccess) {
+                                XToastUtils.success(R.string.bark_test_sent)
+                            } else {
+                                XToastUtils.error(
+                                    when (result.outcome) {
+                                        BarkSendOutcome.TIMEOUT -> R.string.bark_test_timeout
+                                        BarkSendOutcome.NETWORK_FAILURE -> R.string.bark_test_network_failed
+                                        else -> R.string.bark_test_rejected
+                                    }
+                                )
+                            }
+                            LiveEventBus.get(KEY_SENDER_TEST, String::class.java).post("finish")
                         }
-                        LiveEventBus.get(KEY_SENDER_TEST, String::class.java).post("finish")
-                    }.start()
+                    })
                     return
                 }
 
@@ -252,6 +277,7 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
                 }
             }
         } catch (e: Exception) {
+            if (v.id == R.id.btn_test) mCountDownHelper?.finish()
             XToastUtils.error(e.message.toString())
             Log.e(TAG, "Bark settings action failed: ${e.javaClass.simpleName}")
         }
@@ -293,6 +319,14 @@ class BarkFragment : BaseFragment<FragmentSendersBarkBinding?>(), View.OnClickLi
         }
 
         return BarkSetting(server, group, icon, sound, badge, url, barkLevel, title, transformation, key, iv, call, autoCopy)
+    }
+
+    private fun toggleAdvancedSettings() {
+        advancedExpanded = !advancedExpanded
+        binding!!.layoutAdvanced.visibility = if (advancedExpanded) View.VISIBLE else View.GONE
+        binding!!.buttonAdvanced.setText(
+            if (advancedExpanded) R.string.advanced_settings_collapse else R.string.advanced_settings_expand
+        )
     }
 
     private fun updateEndpointWarning(server: String) {

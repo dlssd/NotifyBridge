@@ -1,470 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?attr/xui_config_color_background"
-    android:orientation="vertical">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/notifybridge_background" android:orientation="vertical">
 
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:overScrollMode="never">
-
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:orientation="vertical">
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
 
-            <LinearLayout
-                style="@style/BarStyle.Switch"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+            <TextView
+                android:id="@+id/configuration_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp" android:textColor="@color/notifybridge_success"
+                android:textSize="14sp" android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/sender_name_status"
-                    android:textStyle="bold" />
+            <androidx.cardview.widget.CardView style="@style/NotifyBridge.FormCard">
+                <LinearLayout style="@style/NotifyBridge.FormCardContent">
+                    <TextView style="@style/NotifyBridge.FormSectionTitle" android:text="@string/bark_basic_settings" />
+                    <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/sender_name_label" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/et_name" style="@style/NotifyBridge.FormInput"
+                        android:hint="@string/bark_name_hint" android:inputType="textCapSentences" android:singleLine="true" />
 
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:singleLine="true"
-                    app:met_clearButton="true" />
+                    <LinearLayout style="@style/NotifyBridge.FormSwitchRow">
+                        <TextView style="@style/NotifyBridge.FormSwitchLabel" android:text="@string/bark_enable_configuration" />
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/sb_enable" android:layout_width="wrap_content" android:layout_height="48dp"
+                            android:checked="true" app:thumbTint="@color/notifybridge_switch_thumb" app:trackTint="@color/notifybridge_switch_track" />
+                    </LinearLayout>
 
-                <com.xuexiang.xui.widget.button.switchbutton.SwitchButton
-                    android:id="@+id/sb_enable"
-                    style="@style/SwitchButtonStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
+                    <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_endpoint_label" />
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/bark_server"
-                        android:textStyle="bold" />
-
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp"
+                        android:text="@string/bark_endpoint_explanation" android:textColor="@color/notifybridge_text_secondary" android:textSize="12sp" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/et_server" style="@style/NotifyBridge.FormInput"
+                        android:hint="@string/bark_server_tips" android:inputType="textPassword|textUri" android:singleLine="true" />
+                    <androidx.appcompat.widget.AppCompatCheckBox
+                        android:id="@+id/check_show_endpoint" android:layout_width="wrap_content" android:layout_height="48dp"
+                        android:text="@string/bark_show_endpoint" android:textColor="@color/notifybridge_text_secondary" />
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:hint=""
-                        android:text="@string/bark_server_tips"
-                        android:textSize="@dimen/text_size_mini"
-                        tools:ignore="SmallSp" />
-
+                        android:id="@+id/tv_server_security_warning" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:background="#FFFFE5" android:padding="10dp" android:text="@string/bark_http_insecure_warning"
+                        android:textColor="@color/notifybridge_warning" android:textSize="12sp" android:visibility="gone" />
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_server"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:singleLine="true"
-                    app:met_errorMessage="@string/bark_server_error"
-                    app:met_passWordButton="true"
-                    app:met_regexp="@string/bark_server_regex"
-                    app:met_validateOnFocusLost="true" />
-
-                <TextView
-                    android:id="@+id/tv_server_security_warning"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/bark_http_insecure_warning"
-                    android:textColor="@color/red"
-                    android:textSize="@dimen/text_size_mini"
-                    android:visibility="gone"
-                    tools:visibility="visible" />
-
-            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/button_advanced" style="@style/NotifyBridge.SecondaryButton"
+                android:layout_marginTop="12dp" android:text="@string/advanced_settings_expand" />
 
             <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:id="@+id/layout_advanced" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <androidx.cardview.widget.CardView style="@style/NotifyBridge.FormCard" android:layout_marginTop="12dp">
+                    <LinearLayout style="@style/NotifyBridge.FormCardContent">
+                        <TextView style="@style/NotifyBridge.FormSectionTitle" android:text="@string/bark_delivery_options" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_group" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_group" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_group_tips" android:singleLine="true" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_icon" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_icon" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_icon_tips" android:inputType="textUri" android:singleLine="true" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_sound" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_sound" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_sound_tips" android:singleLine="true" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_badge" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_badge" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_badge_tips" android:inputType="number" android:singleLine="true" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_url" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_url" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_url_tips" android:inputType="textUri" android:singleLine="true" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_level" />
+                        <com.xuexiang.xui.widget.spinner.materialspinner.MaterialSpinner android:id="@+id/sp_level" style="@style/Material.SpinnerStyle" />
+                        <LinearLayout style="@style/NotifyBridge.FormSwitchRow">
+                            <TextView style="@style/NotifyBridge.FormSwitchLabel" android:text="@string/bark_call" />
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/sb_call" android:layout_width="wrap_content" android:layout_height="48dp"
+                                app:thumbTint="@color/notifybridge_switch_thumb" app:trackTint="@color/notifybridge_switch_track" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_group"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_group"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_group_tips"
-                    android:singleLine="true"
-                    app:met_clearButton="true" />
-
+                <androidx.cardview.widget.CardView style="@style/NotifyBridge.FormCard" android:layout_marginTop="12dp">
+                    <LinearLayout style="@style/NotifyBridge.FormCardContent">
+                        <TextView style="@style/NotifyBridge.FormSectionTitle" android:text="@string/bark_templates_encryption" />
+                        <LinearLayout android:id="@+id/layout_custom_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                            <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/title_template" />
+                            <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_title_template" style="@style/NotifyBridge.FormInput" android:singleLine="true" />
+                            <GridLayout android:id="@+id/gl_title_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="4" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/layout_auto_copy_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                            <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/auto_copy" />
+                            <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_auto_copy_template" style="@style/NotifyBridge.FormInput" android:singleLine="true" />
+                            <GridLayout android:id="@+id/gl_auto_copy_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="4" />
+                        </LinearLayout>
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_encryption_algorithm" />
+                        <com.xuexiang.xui.widget.spinner.materialspinner.MaterialSpinner android:id="@+id/sp_encryption_algorithm" style="@style/Material.SpinnerStyle" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_encryption_key" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_encryption_key" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_encryption_key_tips" android:inputType="textPassword" android:singleLine="true" />
+                        <TextView style="@style/NotifyBridge.FormLabel" android:text="@string/bark_encryption_iv" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_encryption_iv" style="@style/NotifyBridge.FormInput" android:hint="@string/bark_encryption_iv_tips" android:inputType="textPassword" android:singleLine="true" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
             </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_icon"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_icon"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_icon_tips"
-                    android:singleLine="true"
-                    app:met_clearButton="true"
-                    app:met_errorMessage="@string/bark_url_error"
-                    app:met_regexp="@string/bark_url_regex"
-                    app:met_validateOnFocusLost="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle.Switch"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="3"
-                    android:text="@string/bark_call"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.button.switchbutton.SwitchButton
-                    android:id="@+id/sb_call"
-                    style="@style/SwitchButtonStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_sound"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_sound"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_sound_tips"
-                    android:singleLine="true"
-                    app:met_clearButton="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_badge"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_badge"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_badge_tips"
-                    android:singleLine="true"
-                    app:met_clearButton="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_url"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_url"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_url_tips"
-                    android:singleLine="true"
-                    app:met_clearButton="true"
-                    app:met_errorMessage="@string/bark_url_error"
-                    app:met_regexp="@string/bark_url_regex2"
-                    app:met_validateOnFocusLost="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingTop="5dp"
-                    android:text="@string/bark_level"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.spinner.materialspinner.MaterialSpinner
-                    android:id="@+id/sp_level"
-                    style="@style/Material.SpinnerStyle"
-                    android:layout_marginStart="5dp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/layout_custom_template"
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/title_template"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:text="@string/custom_template_tips"
-                        android:textSize="@dimen/text_size_mini"
-                        tools:ignore="SmallSp" />
-
-                </LinearLayout>
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_title_template"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:singleLine="true"
-                    app:met_clearButton="true" />
-
-                <GridLayout
-                    android:id="@+id/gl_title_template"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:columnCount="4"
-                    android:orientation="horizontal" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/layout_auto_copy_template"
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/auto_copy"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:text="@string/custom_template_tips"
-                        android:textSize="@dimen/text_size_mini"
-                        tools:ignore="SmallSp" />
-
-                </LinearLayout>
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_auto_copy_template"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:singleLine="true"
-                    app:met_clearButton="true" />
-
-                <GridLayout
-                    android:id="@+id/gl_auto_copy_template"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:columnCount="4"
-                    android:orientation="horizontal" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingTop="5dp"
-                    android:text="@string/bark_encryption_algorithm"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.spinner.materialspinner.MaterialSpinner
-                    android:id="@+id/sp_encryption_algorithm"
-                    style="@style/Material.SpinnerStyle"
-                    android:layout_marginStart="5dp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_encryption_key"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_encryption_key"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_encryption_key_tips"
-                    android:inputType="textPassword"
-                    android:singleLine="true"
-                    app:met_clearButton="true"
-                    app:met_passWordButton="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/BarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/bark_encryption_iv"
-                    android:textStyle="bold" />
-
-                <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
-                    android:id="@+id/et_encryption_iv"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:hint="@string/bark_encryption_iv_tips"
-                    android:inputType="textPassword"
-                    android:singleLine="true"
-                    app:met_clearButton="true"
-                    app:met_passWordButton="true" />
-
-            </LinearLayout>
-
         </LinearLayout>
-
     </androidx.core.widget.NestedScrollView>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="10dp">
-
-        <com.xuexiang.xui.widget.textview.supertextview.SuperButton
-            android:id="@+id/btn_del"
-            style="@style/SuperButton.Gray.Icon.Spacing"
-            android:drawableStart="@drawable/ic_delete"
-            android:text="@string/del"
-            tools:ignore="RtlSymmetry,TextContrastCheck,TouchTargetSizeCheck" />
-
-        <com.xuexiang.xui.widget.textview.supertextview.SuperButton
-            android:id="@+id/btn_save"
-            style="@style/SuperButton.Blue.Icon.Spacing"
-            android:drawableStart="@drawable/ic_save"
-            android:text="@string/save"
-            tools:ignore="RtlSymmetry,TextContrastCheck,TouchTargetSizeCheck" />
-
-        <com.xuexiang.xui.widget.textview.supertextview.SuperButton
-            android:id="@+id/btn_test"
-            style="@style/SuperButton.Green.Icon.Spacing"
-            android:drawableStart="@drawable/ic_test"
-            android:text="@string/test"
-            tools:ignore="RtlSymmetry,TextContrastCheck,TouchTargetSizeCheck" />
-
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="10dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn_del" style="@style/NotifyBridge.FooterButton" android:text="@string/del" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn_save" style="@style/NotifyBridge.FooterButton.Primary" android:text="@string/save" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn_test" style="@style/NotifyBridge.FooterButton.Success" android:text="@string/bark_send_test" />
     </LinearLayout>
-
 </LinearLayout>

@@ -145,6 +145,8 @@ const val SP_RULE_TEST_CALL_TYPE = "rule_test_call_type_"
 
 
 const val EVENT_LOAD_APP_LIST = "EVENT_LOAD_APP_LIST"
+const val KEY_APP_SELECT_MODE = "key_app_select_mode"
+const val EVENT_APP_SELECTED = "EVENT_APP_SELECTED"
 
 const val EVENT_KEY_SIM_SLOT = "EVENT_KEY_SIM_SLOT"
 const val EVENT_KEY_PHONE_NUMBERS = "EVENT_KEY_PHONE_NUMBERS"

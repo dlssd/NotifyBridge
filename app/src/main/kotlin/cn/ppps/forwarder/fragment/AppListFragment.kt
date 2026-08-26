@@ -20,6 +20,8 @@ import cn.ppps.forwarder.core.BaseFragment
 import cn.ppps.forwarder.databinding.FragmentAppListBinding
 import cn.ppps.forwarder.utils.AppInfo
 import cn.ppps.forwarder.utils.EVENT_LOAD_APP_LIST
+import cn.ppps.forwarder.utils.EVENT_APP_SELECTED
+import cn.ppps.forwarder.utils.KEY_APP_SELECT_MODE
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.XToastUtils
 import cn.ppps.forwarder.workers.LoadAppListWorker
@@ -28,6 +30,8 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener
 import com.xuexiang.xaop.annotation.SingleClick
 import com.xuexiang.xpage.annotation.Page
+import com.xuexiang.xrouter.annotation.AutoWired
+import com.xuexiang.xrouter.launcher.XRouter
 import com.xuexiang.xui.XUI
 import com.xuexiang.xui.utils.DensityUtils
 import com.xuexiang.xui.utils.ThemeUtils
@@ -38,6 +42,14 @@ import com.xuexiang.xutil.resource.ResUtils.getStringArray
 @Suppress("PrivatePropertyName", "DEPRECATION")
 @Page(name = "应用列表")
 class AppListFragment : BaseFragment<FragmentAppListBinding?>() {
+
+    @JvmField
+    @AutoWired(name = KEY_APP_SELECT_MODE)
+    var selectMode: Boolean = false
+
+    override fun initArgs() {
+        XRouter.getInstance().inject(this)
+    }
 
     private val TAG: String = AppListFragment::class.java.simpleName
     private var appListAdapter: AppListAdapter? = null
@@ -102,6 +114,12 @@ class AppListFragment : BaseFragment<FragmentAppListBinding?>() {
             }
         })
         appListAdapter?.setOnItemClickListener { _, item, _ ->
+            if (selectMode && item != null) {
+                LiveEventBus.get(EVENT_APP_SELECTED, String::class.java)
+                    .post(listOf(item.packageName, item.uid.toString(), item.name).joinToString("\t"))
+                popToBack()
+                return@setOnItemClickListener
+            }
             val cm = requireContext().getSystemService(AppCompatActivity.CLIPBOARD_SERVICE) as ClipboardManager
             val mClipData = ClipData.newPlainText("pkgName", item?.packageName)
             cm.setPrimaryClip(mClipData)

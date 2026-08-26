@@ -2,47 +2,43 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?attr/xui_config_color_background"
-    android:orientation="vertical"
-    tools:ignore="Overdraw">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/notifybridge_background" android:orientation="vertical">
 
     <com.xuexiang.xui.widget.tabbar.EasyIndicator
-        android:id="@+id/tabBar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        app:indicator_height="42dp"
-        app:indicator_line_height="2dp"
-        app:indicator_line_show="true"
-        app:indicator_textSize="@dimen/text_size_medium"
-        app:indicator_width="0dp" />
+        android:id="@+id/tabBar" android:layout_width="match_parent" android:layout_height="wrap_content" />
 
-    <com.scwang.smartrefresh.layout.SmartRefreshLayout
-        android:id="@+id/refreshLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:srlEnableAutoLoadMore="true"
-        app:srlEnableLoadMore="false">
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="16dp" android:paddingTop="14dp" android:paddingEnd="16dp" android:paddingBottom="4dp"
+        android:text="@string/bark_list_intro" android:textColor="@color/notifybridge_text_secondary" android:textSize="14sp" />
 
-        <com.scwang.smartrefresh.header.MaterialHeader
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout
+            android:id="@+id/refreshLayout" android:layout_width="match_parent" android:layout_height="match_parent"
+            app:srlEnableLoadMore="false">
+            <com.scwang.smartrefresh.header.MaterialHeader android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:clipToPadding="false" android:overScrollMode="never" android:paddingBottom="12dp"
+                tools:listitem="@layout/adapter_senders_card_view_list_item" />
+            <cn.ppps.forwarder.widget.MaterialFooter android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:overScrollMode="never"
-            android:paddingBottom="@dimen/config_padding_5dp"
-            tools:listitem="@layout/adapter_senders_card_view_list_item" />
+        <LinearLayout
+            android:id="@+id/empty_state" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:orientation="vertical" android:padding="32dp" android:visibility="gone">
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bark_empty_title"
+                android:textColor="@color/notifybridge_text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="@string/bark_empty_hint" android:textColor="@color/notifybridge_text_secondary" android:textSize="14sp" />
+        </LinearLayout>
+    </FrameLayout>
 
-        <!-- TODO:注意修改包名时，这里也需要修改 -->
-        <cn.ppps.forwarder.widget.MaterialFooter
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
-
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_add_bark" style="@style/NotifyBridge.PrimaryButton"
+        android:layout_marginStart="16dp" android:layout_marginTop="10dp" android:layout_marginEnd="16dp" android:layout_marginBottom="12dp"
+        android:text="@string/bark_add_configuration" />
 </LinearLayout>

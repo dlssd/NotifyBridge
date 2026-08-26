@@ -45,6 +45,7 @@ import cn.ppps.forwarder.utils.CHECK_START_WITH
 import cn.ppps.forwarder.utils.CommonUtils
 import cn.ppps.forwarder.utils.DataProvider
 import cn.ppps.forwarder.utils.EVENT_LOAD_APP_LIST
+import cn.ppps.forwarder.utils.EVENT_APP_SELECTED
 import cn.ppps.forwarder.utils.EVENT_TOAST_ERROR
 import cn.ppps.forwarder.utils.FILED_CALL_TYPE
 import cn.ppps.forwarder.utils.FILED_INFORM_CONTENT
@@ -57,6 +58,7 @@ import cn.ppps.forwarder.utils.FILED_UID
 import cn.ppps.forwarder.utils.KEY_RULE_CLONE
 import cn.ppps.forwarder.utils.KEY_RULE_ID
 import cn.ppps.forwarder.utils.KEY_RULE_TYPE
+import cn.ppps.forwarder.utils.KEY_APP_SELECT_MODE
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.PhoneUtils
 import cn.ppps.forwarder.utils.RuleLine
@@ -79,6 +81,7 @@ import cn.ppps.forwarder.workers.LoadAppListWorker
 import com.jeremyliao.liveeventbus.LiveEventBus
 import com.xuexiang.xaop.annotation.SingleClick
 import com.xuexiang.xpage.annotation.Page
+import com.xuexiang.xpage.core.PageOption
 import com.xuexiang.xrouter.annotation.AutoWired
 import com.xuexiang.xrouter.launcher.XRouter
 import com.xuexiang.xrouter.utils.TextUtils
@@ -125,6 +128,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
     private var hiddenLegacySenderList = mutableListOf<Sender>()
     private lateinit var senderRecyclerView: RecyclerView
     private lateinit var senderRecyclerAdapter: SenderRecyclerAdapter
+    private var advancedExpanded = false
 
     //已安装App信息列表
     private val appListSpinnerList = ArrayList<AppListAdapterItem>()
@@ -175,6 +179,12 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                 binding!!.rbCallType.visibility = View.GONE
                 binding!!.rbContent.visibility = View.GONE
                 binding!!.tvMuRuleTips.setText(R.string.mu_rule_app_tips)
+                binding!!.rbPackageName.setText(R.string.rule_instance_all)
+                binding!!.rbMultiMatch.setText(R.string.rule_instance_current)
+                binding!!.rbUid.setText(R.string.rule_uid_only_advanced)
+                binding!!.rbUid.visibility = View.GONE
+                binding!!.rbInformContent.setText(R.string.rule_message_content)
+                binding!!.instanceScopeHint.visibility = View.VISIBLE
                 //初始化APP下拉列表
                 initAppSpinner()
                 //监听已安装App信息列表加载完成事件
@@ -233,6 +243,8 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
         binding!!.btnTest.setOnClickListener(this)
         binding!!.btnDel.setOnClickListener(this)
         binding!!.btnSave.setOnClickListener(this)
+        binding!!.buttonAdvanced.setOnClickListener { toggleAdvancedSettings() }
+        binding!!.buttonChooseApp.setOnClickListener { openAppPicker() }
 
         binding!!.sbStatus.setOnCheckedChangeListener(this)
         binding!!.sbSmsTemplate.setOnCheckedChangeListener(this)
@@ -277,6 +289,8 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                     binding!!.etValue.visibility = View.VISIBLE
                 }
             }
+            refreshSelectedAppPresentation()
+            updateAppValueFieldVisibility()
         }
 
         binding!!.rgCheck.setOnCheckedChangeListener { group: RadioGroup?, checkedId: Int ->
@@ -292,6 +306,99 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                 group.check(checkedId)
             }
         }
+
+        LiveEventBus.get(EVENT_APP_SELECTED, String::class.java).observe(this) { payload ->
+            val parts = payload.split('\t', limit = 3)
+            if (parts.size == 3) applySelectedApp(parts[0], parts[1].toIntOrNull() ?: -1, parts[2])
+        }
+
+        if (ruleType == "app" && ruleId <= 0) {
+            binding!!.rgFiled.check(R.id.rb_package_name)
+        }
+    }
+
+    private fun openAppPicker() {
+        PageOption.to(AppListFragment::class.java)
+            .setNewActivity(true)
+            .putBoolean(KEY_APP_SELECT_MODE, true)
+            .open(this)
+    }
+
+    private fun applySelectedApp(packageName: String, uid: Int, name: String) {
+        val selectedCurrentInstance = binding!!.rgFiled.checkedRadioButtonId == R.id.rb_multi_match
+        if (binding!!.rgFiled.checkedRadioButtonId !in listOf(R.id.rb_package_name, R.id.rb_multi_match, R.id.rb_uid)) {
+            binding!!.rgFiled.check(R.id.rb_package_name)
+        }
+        val value = when (binding!!.rgFiled.checkedRadioButtonId) {
+            R.id.rb_uid -> uid.takeIf { it >= 0 }?.toString().orEmpty()
+            R.id.rb_multi_match -> {
+                val appInfo = AppListAdapterItem(name, null, packageName, uid)
+                buildAppInstanceMultiMatch(appInfo)
+            }
+            else -> packageName
+        }
+        binding!!.etValue.setText(value)
+        binding!!.selectedAppName.text = name
+        binding!!.selectedAppPackage.text = buildString {
+            append(packageName)
+            if (selectedCurrentInstance && uid >= 0) append(" · UID ").append(uid)
+        }
+        binding!!.selectedAppIcon.setImageDrawable(
+            runCatching { requireContext().packageManager.getApplicationIcon(packageName) }
+                .getOrElse { getDrawable(R.drawable.ic_app) }
+        )
+        binding!!.selectedApp.visibility = View.VISIBLE
+    }
+
+    private fun refreshSelectedAppPresentation() {
+        if (ruleType != "app") return
+        val raw = binding!!.etValue.text?.toString().orEmpty()
+        val packageName = when (binding!!.rgFiled.checkedRadioButtonId) {
+            R.id.rb_package_name -> raw
+            R.id.rb_multi_match -> extractMultiMatchValue(raw, RuleLine.FILED_PACKAGE_NAME)
+            else -> ""
+        }.trim()
+        if (packageName.isBlank()) {
+            binding!!.selectedApp.visibility = View.GONE
+            return
+        }
+        val uid = if (binding!!.rgFiled.checkedRadioButtonId == R.id.rb_multi_match) {
+            extractMultiMatchValue(raw, RuleLine.FILED_UID).toIntOrNull() ?: -1
+        } else -1
+        val name = runCatching {
+            val info = requireContext().packageManager.getApplicationInfo(packageName, 0)
+            requireContext().packageManager.getApplicationLabel(info).toString()
+        }.getOrDefault(packageName)
+        applySelectedApp(packageName, uid, name)
+    }
+
+    private fun extractMultiMatchValue(value: String, field: String): String =
+        value.lineSequence().map { it.trim() }.firstNotNullOfOrNull { line ->
+            val parts = line.split(Regex("\\s+"), limit = 5)
+            if (parts.size == 5 && parts[2] == field) parts[4] else null
+        }.orEmpty()
+
+    private fun toggleAdvancedSettings() {
+        advancedExpanded = !advancedExpanded
+        binding!!.layoutAdvanced.visibility = if (advancedExpanded) View.VISIBLE else View.GONE
+        if (ruleType == "app") {
+            binding!!.rbUid.visibility = if (
+                advancedExpanded || binding!!.rgFiled.checkedRadioButtonId == R.id.rb_uid
+            ) View.VISIBLE else View.GONE
+            updateAppValueFieldVisibility()
+        }
+        binding!!.buttonAdvanced.setText(
+            if (advancedExpanded) R.string.advanced_settings_collapse else R.string.advanced_settings_expand
+        )
+    }
+
+    private fun updateAppValueFieldVisibility() {
+        if (ruleType != "app") return
+        val technicalAppField = binding!!.rgFiled.checkedRadioButtonId in listOf(
+            R.id.rb_package_name,
+            R.id.rb_multi_match,
+        )
+        binding!!.etValue.visibility = if (technicalAppField && !advancedExpanded) View.GONE else View.VISIBLE
     }
 
     override fun onCheckedChanged(buttonView: CompoundButton?, isChecked: Boolean) {
@@ -577,6 +684,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                 binding!!.rgSenderLogic.check(rule.getSenderLogicCheckId())
                 binding!!.rgSimSlot.check(rule.getSimSlotCheckId())
                 binding!!.rgFiled.check(rule.getFiledCheckId())
+                if (ruleType == "app" && rule.filed == FILED_UID) binding!!.rbUid.visibility = View.VISIBLE
                 val checkId = rule.getCheckCheckId()
                 if (checkId == R.id.rb_is || checkId == R.id.rb_contain || checkId == R.id.rb_not_contain) {
                     binding!!.rgCheck.check(checkId)
@@ -584,6 +692,7 @@ class RulesEditFragment : BaseFragment<FragmentRulesEditBinding?>(), View.OnClic
                     binding!!.rgCheck2.check(checkId)
                 }
                 binding!!.etValue.setText(rule.value)
+                binding!!.etValue.post { if (binding != null) refreshSelectedAppPresentation() }
                 if (ruleType == "call" && rule.filed == FILED_CALL_TYPE) {
                     callType = rule.value.toInt()
                     callTypeIndex = callType - 1

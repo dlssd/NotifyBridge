@@ -19,6 +19,8 @@
             android:layout_margin="5dp"
             android:orientation="vertical">
 
+            <TextView style="@style/NotifyBridge.SectionTitle" android:text="@string/rule_section_basic" />
+
             <LinearLayout
                 style="@style/BarStyle"
                 android:layout_width="match_parent"
@@ -42,6 +44,8 @@
                     app:met_clearButton="true" />
 
             </LinearLayout>
+
+            <TextView style="@style/NotifyBridge.SectionTitle" android:text="@string/rule_section_destination" />
 
             <LinearLayout
                 style="@style/BarStyle"
@@ -133,6 +137,8 @@
 
             </LinearLayout>
 
+            <TextView style="@style/NotifyBridge.SectionTitle" android:text="@string/rule_section_listen_match" />
+
             <LinearLayout
                 android:id="@+id/layout_sim_slot"
                 style="@style/BarStyle"
@@ -182,6 +188,16 @@
                     android:layout_height="wrap_content"
                     android:text="@string/match_field"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/instance_scope_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/rule_instance_explanation"
+                    android:textColor="@color/notifybridge_text_secondary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
 
                 <RadioGroup
                     android:id="@+id/rg_filed"
@@ -308,6 +324,46 @@
                     android:text="@string/match_value"
                     android:textStyle="bold" />
 
+                <LinearLayout
+                    android:id="@+id/selected_app"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@color/notifybridge_hero"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/selected_app_icon"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@string/appicon" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/selected_app_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/notifybridge_text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/selected_app_package"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:textColor="@color/notifybridge_text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <com.xuexiang.xui.widget.edittext.materialedittext.MaterialEditText
                     android:id="@+id/et_value"
                     android:layout_width="match_parent"
@@ -330,12 +386,12 @@
                     android:orientation="horizontal"
                     android:visibility="gone">
 
-                    <TextView
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/button_choose_app"
+                        style="@style/NotifyBridge.SecondaryButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/choose_app"
-                        android:textSize="@dimen/text_size_small"
-                        android:textStyle="bold" />
+                        android:minWidth="96dp"
+                        android:text="@string/rule_choose_app" />
 
                     <com.xuexiang.xui.widget.spinner.editspinner.EditSpinner
                         android:id="@+id/sp_app"
@@ -357,6 +413,19 @@
                     android:visibility="gone" />
 
             </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/button_advanced"
+                style="@style/NotifyBridge.SecondaryButton"
+                android:layout_margin="5dp"
+                android:text="@string/advanced_settings_expand" />
+
+            <LinearLayout
+                android:id="@+id/layout_advanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
 
             <LinearLayout
                 style="@style/BarStyle.Switch"
@@ -659,6 +728,8 @@
                             tools:ignore="SmallSp" />
                     </LinearLayout>
                 </HorizontalScrollView>
+
+            </LinearLayout>
 
             </LinearLayout>
 
