@@ -58,6 +58,8 @@
     <string name="menu_about">关于 NotifyBridge</string>
 
     <string name="notifybridge_flow">Android 通知 → Bark → iPhone</string>
+    <string name="about_product_subtitle">通知桥接工具</string>
+    <string name="about_product_description">用于将 Android 通知安全地桥接到 Bark。</string>
     <string name="home_intro">让重要通知轻量、可靠地抵达你的 iPhone。</string>
     <string name="home_runtime_status">运行状态</string>
     <string name="home_notification_access">通知读取权限</string>

@@ -12,6 +12,7 @@
 
             <androidx.cardview.widget.CardView android:id="@+id/card_notification" style="@style/NotifyBridge.RuntimeCard">
                 <LinearLayout style="@style/NotifyBridge.RuntimeCardContent">
+                    <ImageView style="@style/NotifyBridge.RuntimeIcon" android:src="@drawable/ic_runtime_notification" />
                     <LinearLayout style="@style/NotifyBridge.RuntimeTextGroup">
                         <TextView style="@style/NotifyBridge.RuntimeTitle" android:text="@string/runtime_notification_title" />
                         <TextView android:id="@+id/notification_status" style="@style/NotifyBridge.RuntimeDescription" />
@@ -32,6 +33,7 @@
 
             <androidx.cardview.widget.CardView android:id="@+id/card_service" style="@style/NotifyBridge.RuntimeCard">
                 <LinearLayout style="@style/NotifyBridge.RuntimeCardContent">
+                    <ImageView style="@style/NotifyBridge.RuntimeIcon" android:src="@drawable/ic_runtime_service" />
                     <LinearLayout style="@style/NotifyBridge.RuntimeTextGroup">
                         <TextView style="@style/NotifyBridge.RuntimeTitle" android:text="@string/runtime_service_title" />
                         <TextView android:id="@+id/service_status" style="@style/NotifyBridge.RuntimeDescription" />
@@ -42,6 +44,7 @@
 
             <androidx.cardview.widget.CardView android:id="@+id/card_battery" style="@style/NotifyBridge.RuntimeCard">
                 <LinearLayout style="@style/NotifyBridge.RuntimeCardContent">
+                    <ImageView style="@style/NotifyBridge.RuntimeIcon" android:src="@drawable/ic_runtime_battery" />
                     <LinearLayout style="@style/NotifyBridge.RuntimeTextGroup">
                         <TextView style="@style/NotifyBridge.RuntimeTitle" android:text="@string/runtime_battery_title" />
                         <TextView android:id="@+id/battery_status" style="@style/NotifyBridge.RuntimeDescription" />
@@ -52,6 +55,7 @@
 
             <androidx.cardview.widget.CardView android:id="@+id/card_bark" style="@style/NotifyBridge.RuntimeCard">
                 <LinearLayout style="@style/NotifyBridge.RuntimeCardContent">
+                    <ImageView style="@style/NotifyBridge.RuntimeIcon" android:src="@drawable/ic_notifybridge_bridge" />
                     <LinearLayout style="@style/NotifyBridge.RuntimeTextGroup">
                         <TextView style="@style/NotifyBridge.RuntimeTitle" android:text="@string/runtime_bark_title" />
                         <TextView android:id="@+id/bark_status" style="@style/NotifyBridge.RuntimeDescription" />

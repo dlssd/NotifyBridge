@@ -41,6 +41,8 @@
     <string name="menu_about">About NotifyBridge</string>
 
     <string name="notifybridge_flow">Android notifications → Bark → iPhone</string>
+    <string name="about_product_subtitle">Notification bridge</string>
+    <string name="about_product_description">Securely bridge Android notifications to Bark.</string>
     <string name="home_intro">A lightweight, reliable bridge for the notifications that matter.</string>
     <string name="home_runtime_status">Runtime status</string>
     <string name="home_notification_access">Notification access</string>

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/xui_config_color_background"
+    android:background="@color/notifybridge_background"
     android:orientation="vertical"
     tools:ignore="Overdraw">
 
@@ -35,7 +35,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:overScrollMode="never"
-            android:paddingBottom="@dimen/config_padding_5dp"
+            android:clipToPadding="false"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="12dp"
             tools:listitem="@layout/adapter_logs_card_view_list_item" />
 
         <!-- TODO:注意修改包名时，这里也需要修改 -->

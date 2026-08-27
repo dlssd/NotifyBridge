@@ -5,11 +5,14 @@
     <color name="colorAccent">#299EE3</color>
 
     <color name="notifybridge_background">#F5F8FA</color>
+    <color name="notifybridge_surface">#FFFFFF</color>
     <color name="notifybridge_hero">#E7F4FC</color>
     <color name="notifybridge_text_primary">#17212B</color>
     <color name="notifybridge_text_secondary">#617181</color>
+    <color name="notifybridge_text_disabled">#7A8793</color>
     <color name="notifybridge_success">#2E7D32</color>
     <color name="notifybridge_warning">#C77700</color>
+    <color name="notifybridge_error">#B3261E</color>
     <color name="notifybridge_action_background">#EAF5FC</color>
     <color name="notifybridge_action_pressed">#D2EAF8</color>
     <color name="notifybridge_action_border">#86C8EE</color>
