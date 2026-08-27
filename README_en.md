@@ -1,118 +1,91 @@
-![SmsForwarder](pic/SmsForwarder.png)
+# NotifyBridge
 
-# SmsForwarder
+[中文说明](README.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
-[中文版](README.md)
+NotifyBridge is an Android notification bridge. It reads Android notifications that you authorize, applies forwarding rules, and sends them to Bark so they can be received on an iPhone or another Apple device with Bark installed.
 
-[![GitHub release](https://img.shields.io/github/release/pppscn/SmsForwarder.svg)](https://github.com/pppscn/SmsForwarder/releases) [![GitHub stars](https://img.shields.io/github/stars/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/stargazers) [![GitHub forks](https://img.shields.io/github/forks/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/network/members) [![GitHub issues](https://img.shields.io/github/issues/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/issues) [![GitHub license](https://img.shields.io/github/license/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/blob/main/LICENSE)
+NotifyBridge focuses on the Android notification → Bark path. You need to prepare Bark and its receiving device yourself.
 
---------
+## Highlights
 
-SmsForwarder - Not only forwarding text messages, but also a must-have for backup devices!
+- Forward Android notifications to Bark
+- Create forwarding rules per app
+- Choose all app instances or one app instance by package and UID, including cloned-app scenarios
+- Manage multiple Bark destinations
+- Normalize default notification titles and bodies for daily reading
+- Keep advanced custom notification templates
+- Review forwarding logs, runtime status, and battery-optimization status
+- Redact Bark Device Keys, complete URLs, and Basic Auth from ordinary logs
 
-listens to SMS, incoming calls, and App notifications on Android mobile devices, and forward according to user defined rules to another App/device, including DingTalk, WeCom and WeCom Group Bot, Feishu App and Feishu Group Bot, E-mail, Bark, Webhook, Telegram Bot, ServerChan, PushPlus, SMS, etc.
+## Quick start
 
-Including active control of the server and client, allowing you to easily and remotely send text messages, check text messages, check calls, check the phone book, check the battery, etc. (New in v3.0+)
+1. Install NotifyBridge.
+2. Enable notification access from Home or Runtime Status.
+3. Open **Bark** and choose **Configure Bark**.
+4. Enter a name and complete push URL, then tap **Test notification**.
+5. Confirm that Bark receives the real test notification on your Apple device.
+6. Open **Rules** and choose **Add rule**.
+7. Select the Android app to listen to and, if needed, its instance scope.
+8. Select a Bark destination, save, and enable the rule.
+9. Generate a real notification from the Android app.
+10. Check **Logs** for the forwarding result.
 
-Automated Tasks & Quick Commands, effortlessly automate your life, doubling your efficiency, leaving more time to cherish family bonds! (New in v3.3+)
+## Default notification display
 
-> Notice: Starting from `2022-06-06`, the original `Java edition` code has been archived to the `v2.x` branch and will no longer be updated!
+Without a custom template, NotifyBridge turns an Android notification into a readable Bark notification:
 
-> `v3.x` is compatible with Android 4.4 ~ 13.0.
+```text
+WeChat｜Alice
 
->  `Join the SmsF Preview Program` (online weekly build updates, be the first to experience new versions & bug fixes).
+What time should we have dinner?
+```
 
-**Upgrade Instructions:**
-- After joining the SmsF Preview Experience Program, update online (available from `About Software` page, applicable for `v3.3.0_240305+`).
-- Manual download: [https://github.com/pppscn/SmsForwarder/actions/workflows/Weekly_Build.yml](https://github.com/pppscn/SmsForwarder/actions/workflows/Weekly_Build.yml)
+UIDs, package names, JSON, internal field labels, and Device Keys are not shown by default. Existing custom templates still take priority.
 
---------
+## App instances and UID
 
-## NOTE
+- **All instances of this app** matches every instance of the chosen app.
+- **Only this app instance** matches the instance selected from the app picker.
 
-* Any code/APK of `SmsForwarder` related to the this repository is for test, study, and research only, commercial use is **prohibited**. Legality, accuracy, completeness and validity of any code/APK of this repo is guaranteed by **NOBODY**, and shall only be determined by User.
+The latter uses the system-provided UID internally. Most users do not need to enter technical values manually.
 
-* `pppscn` and/or any other Contributor to this repo is **NOT** responsible for any consequences (including but not limited to privacy leakage) arising from any user's direct or indirect use or dissemination of any code or APK of `SmsForwarder`, regardless of whether such use is in accordance with the laws of the country or territory where such user locates or such use or dissemination occurs.
+## Privacy and security
 
-* Should any entity finds the code/APK of this repo infringing their rights, please provide notice and identity and proprietorship document, and we will delete relating code/APK after examining such document.
+- Device Keys are not written to ordinary logs; complete Bark URLs are redacted.
+- Basic Auth, HTTP request bodies, and notification bodies are not emitted as technical debug logs.
+- HTTPS does not use a trust-all certificate policy.
+- HTTP remains available only for compatibility with self-hosted Bark services. HTTPS is recommended.
 
-* Privacy: `SmsForwarder` collects absolutely **NO** any of your personal data!! Except 1) version information to umeng.com for stats as the App starts, and 2) version number when manually check for update, `SmsForwarder` is **NOT** sending any data without users' knowledge.
+NotifyBridge needs notification access to work. Use it only with devices and Bark services you trust.
 
---------
+## Platform and build status
 
-## Workflow:
+NotifyBridge currently targets Android, with Bark as the receiving endpoint. It has completed final testing on an OPPO / ColorOS device; this does not claim validation for every Android device or ROM.
 
-![Workflow](pic/working_principle_en.png "Workflow")
+Current version: **NotifyBridge 3.5.0**
 
---------
+- 23 JVM tests passed
+- `clean assembleDebug` passed
+- arm64-v8a debug APK generated
 
-## Screenshots :
+The debug APK is for testing and acceptance, not a formal release package.
 
-![Screenshots](pic/screenshots.jpg "screenshots.jpg")
+## Open source and attribution
 
-See more screenshots：https://github.com/pppscn/SmsForwarder/wiki
+NotifyBridge is a focused refactor based on the open-source [SmsForwarder](https://github.com/pppscn/SmsForwarder) project. Thanks to PPPSCN and all upstream contributors. It must not be represented as a project built from scratch.
 
---------
+The upstream origin, copyright, and [BSD 2-Clause License](LICENSE) are retained. Please follow the license terms and assess the legal and operational risks for your own use.
 
-## Download
+### Upstream acknowledgements
 
-> ⚠ Repo address: https://github.com/pppscn/SmsForwarder/releases
+The following projects and support, credited in the upstream README, are also retained here:
 
-> ⚠ Repo mirror in China: https://gitee.com/pp/SmsForwarder/releases
+- [TranspondSms](https://github.com/xiaoyuanhost/TranspondSms), [XUI](https://github.com/xuexiangjys/XUI), [XUpdate](https://github.com/xuexiangjys/XUpdate), and [XXPermissions](https://github.com/getActivity/XXPermissions)
+- [frpc_android](https://github.com/mainfunx/frpc_android), [Cactus](https://github.com/gyf-dev/Cactus), [AndServer](https://github.com/yanzhenjie/AndServer), and [Location](https://github.com/jenly1314/Location)
+- [kmnkt](https://gitee.com/xuankaicat/kmnkt) and [JetBrains Open Source Support](https://jb.gg/OpenSourceSupport)
 
-> ⚠ Internet storage: https://wws.lanzoui.com/b025yl86h, access password: `pppscn`
+## Further reading
 
-## Manual
-
-> ⚠ GitHub: https://github.com/pppscn/SmsForwarder/wiki
-
-> ⚠ Gitee: https://gitee.com/pp/SmsForwarder/wikis/pages
-
-![Troubleshooting_Process](pic/Troubleshooting_Process_en.png "Troubleshooting_Process_en.png")
-
---------
-
-## Feedback and suggestions:
-
-+ Submit an issue or Pull Request.
-+ Join group chat (only Chinese groups/channels available currently)
-
-|                   Telegram Group                    |
-|:---------------------------------------------------:|
-|   ![Telegram Group](pic/tg.png "Telegram Group")    |
-| [+QBZgnL_fxYM0NjE9](https://t.me/+QBZgnL_fxYM0NjE9) |
-
-## Acknowledgements
-
-> [Thanks to all the enthusiastic netizens who sponsored this project --> Reward list](https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4912193&doc_id=1821427)
-
-> Thanks to the projects below, `SmsForwarder` won't exists without them!
-
-+ https://github.com/xiaoyuanhost/TranspondSms (Foundation of `SmsForwarder`)
-+ https://github.com/xuexiangjys/XUI （UI Framework）
-+ https://github.com/xuexiangjys/XUpdate (online update)
-+ https://github.com/getActivity/XXPermissions (permission requiring)
-+ https://github.com/mainfunx/frpc_android (reverse proxy)
-+ https://github.com/gyf-dev/Cactus (Keep Alive)
-+ https://github.com/yanzhenjie/AndServer (HttpServer)
-+ https://github.com/jenly1314/Location (Location)
-+ https://gitee.com/xuankaicat/kmnkt (socket)
-+ [<img src="https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg" alt="GitHub license" style="width：159px; height: 32px" width="159" height="32" />](https://jb.gg/OpenSourceSupport)  (License Certificate for JetBrains All Products Pack)
-
---------
-
-## Star this repo if you find this application useful!
-
-<a href="https://star-history.com/#pppscn/SmsForwarder&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pppscn/SmsForwarder&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=pppscn/SmsForwarder&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=pppscn/SmsForwarder&type=Date" />
-  </picture>
-</a>
-
---------
-
-## LICENSE
-
-BSD
+- [NotifyBridge changelog](CHANGELOG.md)
+- [Historical architecture audit and refactor plan](REFACTOR_PLAN.md)
+- [Upstream SmsForwarder project](https://github.com/pppscn/SmsForwarder)

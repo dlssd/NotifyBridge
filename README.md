@@ -1,121 +1,98 @@
-![SmsForwarder](pic/SmsForwarder.png)
+# NotifyBridge
 
-# SmsForwarder-短信转发器
+[English](README_en.md) · [更新记录](CHANGELOG.md) · [许可证](LICENSE)
 
-[English Version](README_en.md)
+NotifyBridge 是一个 Android 通知桥接工具：它读取你授权的 Android 通知，按转发规则发送到 Bark，让你可在 iPhone 或其他安装 Bark 的 Apple 设备上接收通知。
 
-[![GitHub release](https://img.shields.io/github/release/pppscn/SmsForwarder.svg)](https://github.com/pppscn/SmsForwarder/releases) [![GitHub stars](https://img.shields.io/github/stars/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/stargazers) [![GitHub forks](https://img.shields.io/github/forks/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/network/members) [![GitHub issues](https://img.shields.io/github/issues/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/issues) [![GitHub license](https://img.shields.io/github/license/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/blob/main/LICENSE)
+NotifyBridge 专注于“Android 通知 → Bark”这一条链路，不把它包装成通用消息平台。Bark App 及其接收设备需要由你自行准备和配置。
 
---------
+## 核心功能
 
-短信转发器——不仅只转发短信，备用机必备神器！
+- 将 Android 通知转发到 Bark
+- 按应用创建通知转发规则
+- 支持按包名与 UID 选择“此应用的所有实例”或“仅当前应用实例”，适用于应用分身等场景
+- 管理多个 Bark destination（接收设备）
+- 将默认通知整理为适合日常阅读的标题与正文
+- 支持高级自定义通知模板
+- 提供转发日志、后台运行状态和电池优化检查
+- 普通日志会脱敏 Bark Device Key、完整 URL 与 Basic Auth；不会记录 HTTP body 或通知正文作为技术调试内容
 
-监控Android手机短信、来电、APP通知，并根据指定规则转发到其他手机：钉钉群自定义机器人、钉钉企业内机器人、企业微信群机器人、企业微信应用消息、飞书群机器人、飞书企业应用、邮箱、bark、webhook、Tele****机器人、Server酱、PushPlus、手机短信等。
+## 快速开始
 
-包括主动控制服务端与客户端，让你轻松远程发短信、查短信、查通话、查话簿、查电量等。（V3.0 新增）
+1. 安装 NotifyBridge。
+2. 在首页或“运行状态”中开启**通知读取**权限。
+3. 打开 **Bark**，选择“配置 Bark”。
+4. 填写名称和完整推送地址，然后点击**测试通知**。
+5. 确认 iPhone / Apple 设备上的 Bark 已收到真实测试推送。
+6. 打开 **规则**，选择“添加规则”。
+7. 选择需要监听的 Android 应用，并按需要选择应用实例范围。
+8. 选择要发送到的 Bark destination，保存并启用规则。
+9. 让该 Android 应用产生一条真实通知。
+10. 在 **Logs** 中确认转发状态。
 
-自动任务・快捷指令，轻松自动化，助您事半功倍，更多时间享受亲情陪伴！（v3.3 新增）
+如果通知无法稳定送达，请同时检查：通知读取权限、规则是否启用、Bark destination 是否启用、系统后台限制和电池优化设置。
 
-> 注意：从`2022-06-06`开始，原`Java版`的代码归档到`v2.x`分支，不再更新！
+## 默认通知展示
 
-> `v3.x` 适配 Android 4.4 ~ 13.0
+未设置自定义模板时，NotifyBridge 会整理 Android 原始通知，以便在 Bark 中直接阅读：
 
-> `加入SmsF预览体验计划`（在线更新每周构建版，率先体验新版&修复BUG）
+```text
+微信｜张三
 
-**升级操作提示：**
+今晚几点吃饭？
+```
 
-- `加入SmsF预览体验计划`后在线更新（`关于软件`页面开启，`v3.3.0_240305+`适用）
-- 手动下载：https://github.com/pppscn/SmsForwarder/actions/workflows/Weekly_Build.yml
+默认展示不会包含 UID、packageName、JSON、内部字段名、Bark Device Key 或其他技术调试字段。已有自定义模板仍然优先，并继续可以使用高级模板变量。
 
---------
+## 应用实例与 UID
 
-## 特别声明:
+部分 Android 系统可以同时运行同一应用的多个实例，例如应用分身。创建规则时可选择：
 
-* 本仓库发布的`SmsForwarder`项目中涉及的任何代码/APK，仅用于测试和学习研究，禁止用于商业用途，不能保证其合法性，准确性，完整性和有效性，请根据情况自行判断。
+- **此应用的所有实例**：该应用的全部实例都匹配此规则。
+- **仅当前应用实例**：仅匹配从应用选择器中选定的实例。
 
-* 任何用户直接或间接使用或传播`SmsForwarder`的任何代码或APK，无论该等使用是否符合其所在国家或地区，或该等使用或传播发生的国家或地区的法律，`pppscn`和/或代码仓库的任何其他贡献者均不对该等行为产生的任何后果（包括但不限于隐私泄露）负责。
+后者会使用系统提供的应用实例标识（UID）完成匹配；你通常不需要手动填写技术字段。
 
-* 如果任何单位或个人认为该项目的代码/APK可能涉嫌侵犯其权利，则应及时通知并提供身份证明，所有权证明，我们将在收到认证文件后删除相关代码/APK。
+## 隐私与安全
 
-* 隐私声明： **SmsForwarder 不会收集任何您的隐私数据！！！** APP启动时发送版本信息发送到友盟统计；手动检查新版本时发送版本号用于检查新版本；除此之外，没有任何数据！！！
+- Bark Device Key 不会进入普通日志；完整 Bark URL 会脱敏。
+- Basic Auth、HTTP request body 和通知正文不会作为技术调试日志输出。
+- HTTPS 不使用 trust-all 证书策略。
+- HTTP 仅用于兼容自建 Bark 服务；推荐优先使用 HTTPS。
+- NotifyBridge 需要通知读取权限才能工作。请只在你信任的设备和 Bark 服务上使用，并按自己的隐私要求评估通知内容。
 
-* 防诈提醒： `SmsForwarder`完全免费开源，请您在 [打赏](https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4912193&doc_id=1821427) 前务必确认是否出于自愿？本项目不参与任何刷单返利担保！**请您远离刷单返利陷阱，谨防网络诈骗！**
+## 平台与验证
 
---------
+NotifyBridge 当前主要面向 Android，Bark 作为 Apple 设备上的接收端。
 
-## 工作流程：
+本版本已在 OPPO / ColorOS 真机环境完成最终验收；这不代表所有 Android 设备、系统版本或第三方 ROM 均已逐一验证。
 
-![工作流程](pic/working_principle.png "working_principle.png")
+## 构建信息
 
---------
+当前版本：**NotifyBridge 3.5.0**
 
-## 界面预览：
+- 23 个 JVM tests 已通过
+- `clean assembleDebug` 已通过
+- 已生成 arm64-v8a debug APK
 
-![界面预览](pic/screenshots.jpg "screenshots.jpg")
+Debug APK 用于测试和验收，不等同于正式 Release 包。
 
-更多截图参见 https://github.com/pppscn/SmsForwarder/wiki
+## 开源来源与许可证
 
---------
+NotifyBridge 基于 [SmsForwarder](https://github.com/pppscn/SmsForwarder) 开源项目进行重构。感谢 PPPSCN 及原项目贡献者；本项目不应被描述为从零开发。
 
-## 下载地址
+原项目的真实来源、版权与 [BSD 2-Clause License](LICENSE) 均予以保留。使用、分发或修改时，请遵守许可证条款，并自行判断适用法律与使用风险。
 
-> ⚠ 首发地址：https://github.com/pppscn/SmsForwarder/releases
+### 原项目致谢
 
-> ⚠ 国内镜像：https://gitee.com/pp/SmsForwarder/releases
+上游项目 README 中列出的以下开源项目与支持亦予以保留致谢：
 
-> ⚠ 网盘下载：https://wws.lanzoui.com/b025yl86h 访问密码：`pppscn`
+- [TranspondSms](https://github.com/xiaoyuanhost/TranspondSms)、[XUI](https://github.com/xuexiangjys/XUI)、[XUpdate](https://github.com/xuexiangjys/XUpdate)、[XXPermissions](https://github.com/getActivity/XXPermissions)
+- [frpc_android](https://github.com/mainfunx/frpc_android)、[Cactus](https://github.com/gyf-dev/Cactus)、[AndServer](https://github.com/yanzhenjie/AndServer)、[Location](https://github.com/jenly1314/Location)
+- [kmnkt](https://gitee.com/xuankaicat/kmnkt) 与 [JetBrains Open Source Support](https://jb.gg/OpenSourceSupport)
 
---------
+## 相关文档
 
-## 使用文档【新用户必看！】
-
-> ⚠ GitHub Wiki：https://github.com/pppscn/SmsForwarder/wiki
-
-> ⚠ Gitee Wiki：https://gitee.com/pp/SmsForwarder/wikis/pages
-
-![使用流程与问题排查流程](pic/Troubleshooting_Process.png "Troubleshooting_Process.png")
-
---------
-
-## 反馈与建议：
-
-+ 提交issues 或 pr
-+ 加入交流群（群内都是机油互帮互助，禁止发任何与SmsForwarder使用无关的内容）
-
-|                      TG Group                       |
-|:---------------------------------------------------:|
-|         ![TG Group](pic/tg.png "TG Group")          |
-| [+QBZgnL_fxYM0NjE9](https://t.me/+QBZgnL_fxYM0NjE9) |
-
-## 感谢
-
-> [感谢所有赞助本项目的热心网友 --> 打赏名单](https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4912193&doc_id=1821427)
-
-> 本项目得到以下项目的支持与帮助，在此表示衷心的感谢！
-
-+ https://github.com/xiaoyuanhost/TranspondSms (项目原型)
-+ https://github.com/xuexiangjys/XUI （UI框架）
-+ https://github.com/xuexiangjys/XUpdate （在线升级）
-+ https://github.com/getActivity/XXPermissions (权限请求框架)
-+ https://github.com/mainfunx/frpc_android (内网穿透)
-+ https://github.com/gyf-dev/Cactus (保活措施)
-+ https://github.com/yanzhenjie/AndServer (HttpServer)
-+ https://github.com/jenly1314/Location (Location)
-+ https://gitee.com/xuankaicat/kmnkt (socket通信)
-+ [<img src="https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg" alt="GitHub license" style="width：159px; height: 32px" width="159" height="32" />](https://jb.gg/OpenSourceSupport)  (License Certificate for JetBrains All Products Pack)
-
---------
-
-## 如果您觉得本工具对您有帮助，不妨在右上角点亮一颗小星星，以示鼓励！
-
-<p align="center">
-  <a href="https://github.com/pppscn/SmsForwarder/tree/star-history">
-    <img alt="Star History Chart" src="https://raw.githubusercontent.com/pppscn/SmsForwarder/refs/heads/star-history/star-history.svg" />
-  </a>
-</p>
-
---------
-
-## LICENSE
-
-BSD
+- [NotifyBridge 产品化更新记录](CHANGELOG.md)
+- [历史架构审计与重构计划](REFACTOR_PLAN.md)
+- [上游 SmsForwarder 项目](https://github.com/pppscn/SmsForwarder)
