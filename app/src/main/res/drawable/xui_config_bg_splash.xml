@@ -6,17 +6,13 @@
 
     <item
         android:bottom="@dimen/xui_config_app_logo_bottom"
-        tools:ignore="PrivateResource">
-        <bitmap
-            android:gravity="center"
-            android:src="@drawable/ic_splash_app_logo" />
-    </item>
+        android:drawable="@drawable/ic_splash_app_logo"
+        android:gravity="center"
+        tools:ignore="PrivateResource" />
 
     <item
         android:bottom="@dimen/xui_config_company_logo_bottom"
-        tools:ignore="PrivateResource">
-        <bitmap
-            android:gravity="bottom"
-            android:src="@drawable/ic_splash_company_logo" />
-    </item>
+        android:drawable="@drawable/ic_splash_company_logo"
+        android:gravity="bottom"
+        tools:ignore="PrivateResource" />
 </layer-list>
